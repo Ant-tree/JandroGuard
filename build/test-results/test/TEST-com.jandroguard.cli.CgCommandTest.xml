@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cg CLI subcommand" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:51" hostname="hyunseokui-iMac.local" time="0.271">
+  <properties/>
+  <testcase name="Missing input shows usage and exits non-zero" classname="com.jandroguard.cli.CgCommandTest" time="0.02"/>
+  <testcase name="Filtering flags pass through to MethodAnalysis" classname="com.jandroguard.cli.CgCommandTest" time="0.132"/>
+  <testcase name="Unknown subcommand surfaces helpful message" classname="com.jandroguard.cli.CgCommandTest" time="0.001"/>
+  <testcase name="--output-type is honoured even when the filename has another suffix" classname="com.jandroguard.cli.CgCommandTest" time="0.104"/>
+  <testcase name="Default invocation produces a valid GML call graph" classname="com.jandroguard.cli.CgCommandTest" time="0.008"/>
+  <system-out><![CDATA[18:53:52.027 [Test worker] INFO com.jandroguard.core.apk.APK -- Starting analysis on AndroidManifest.xml
+18:53:52.033 [Test worker] WARN com.jandroguard.core.apk.APK -- Missing AndroidManifest.xml. Is this an APK file?
+18:53:52.036 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2B0, strings=12, types=6, protos=2, fields=1, methods=4, classes=1]
+18:53:52.046 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 12 strings, 6 types, 2 protos, 1 fields, 4 methods, 1 classes
+18:53:52.046 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.047 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/foobar/foo/Foobar; extends Ljava/lang/Object;, flags=public]
+18:53:52.048 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.049 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method somemethod
+18:53:52.049 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 3ms
+18:53:52.049 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2A0, strings=11, types=5, protos=2, fields=0, methods=5, classes=1]
+18:53:52.049 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 11 strings, 5 types, 2 protos, 0 fields, 5 methods, 1 classes
+18:53:52.049 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.050 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/blafoo/bar/Blafoo; extends Ljava/lang/Object;, flags=public]
+18:53:52.050 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.050 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method othermethod
+18:53:52.050 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+18:53:52.050 [Test worker] DEBUG com.jandroguard.core.analysis.Analysis -- Creating Crossreferences (XREF)
+18:53:52.054 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: <ExternalClass Ljava/lang/Object;>
+18:53:52.055 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: <ExternalClass Ljava/io/PrintStream;>
+18:53:52.056 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- End of creating XREF, run time: 6ms
+18:53:52.089 [Test worker] INFO com.jandroguard.core.apk.APK -- Starting analysis on AndroidManifest.xml
+18:53:52.089 [Test worker] WARN com.jandroguard.core.apk.APK -- Missing AndroidManifest.xml. Is this an APK file?
+18:53:52.089 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2B0, strings=12, types=6, protos=2, fields=1, methods=4, classes=1]
+18:53:52.089 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 12 strings, 6 types, 2 protos, 1 fields, 4 methods, 1 classes
+18:53:52.089 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.090 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/foobar/foo/Foobar; extends Ljava/lang/Object;, flags=public]
+18:53:52.090 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.090 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method somemethod
+18:53:52.090 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+18:53:52.090 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2A0, strings=11, types=5, protos=2, fields=0, methods=5, classes=1]
+18:53:52.090 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 11 strings, 5 types, 2 protos, 0 fields, 5 methods, 1 classes
+18:53:52.091 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.091 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/blafoo/bar/Blafoo; extends Ljava/lang/Object;, flags=public]
+18:53:52.091 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.091 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method othermethod
+18:53:52.091 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+18:53:52.091 [Test worker] DEBUG com.jandroguard.core.analysis.Analysis -- Creating Crossreferences (XREF)
+18:53:52.091 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: <ExternalClass Ljava/lang/Object;>
+18:53:52.092 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: <ExternalClass Ljava/io/PrintStream;>
+18:53:52.092 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- End of creating XREF, run time: 1ms
+18:53:52.195 [Test worker] INFO com.jandroguard.core.apk.APK -- Starting analysis on AndroidManifest.xml
+18:53:52.196 [Test worker] WARN com.jandroguard.core.apk.APK -- Missing AndroidManifest.xml. Is this an APK file?
+18:53:52.196 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2B0, strings=12, types=6, protos=2, fields=1, methods=4, classes=1]
+18:53:52.196 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 12 strings, 6 types, 2 protos, 1 fields, 4 methods, 1 classes
+18:53:52.197 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.197 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/foobar/foo/Foobar; extends Ljava/lang/Object;, flags=public]
+18:53:52.197 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.197 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method somemethod
+18:53:52.197 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+18:53:52.197 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2A0, strings=11, types=5, protos=2, fields=0, methods=5, classes=1]
+18:53:52.197 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 11 strings, 5 types, 2 protos, 0 fields, 5 methods, 1 classes
+18:53:52.197 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.198 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/blafoo/bar/Blafoo; extends Ljava/lang/Object;, flags=public]
+18:53:52.198 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.198 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method othermethod
+18:53:52.198 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+18:53:52.198 [Test worker] DEBUG com.jandroguard.core.analysis.Analysis -- Creating Crossreferences (XREF)
+18:53:52.198 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: <ExternalClass Ljava/lang/Object;>
+18:53:52.198 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: <ExternalClass Ljava/io/PrintStream;>
+18:53:52.198 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- End of creating XREF, run time: 0ms
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Variable Grouping Tests" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.001">
+  <properties/>
+  <testcase name="Group variables for GCD - c should have one group" classname="com.jandroguard.decompiler.dataflow.DataFlowTest$GroupVariablesTests" time="0.0"/>
+  <testcase name="Group variables for IfBool pattern - var may have multiple webs" classname="com.jandroguard.decompiler.dataflow.DataFlowTest$GroupVariablesTests" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

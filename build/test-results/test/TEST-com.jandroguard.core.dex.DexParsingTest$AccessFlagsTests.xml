@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Access Flags" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.006">
+  <properties/>
+  <testcase name="TestIfs class is public" classname="com.jandroguard.core.dex.DexParsingTest$AccessFlagsTests" time="0.0"/>
+  <testcase name="TestLoops methods have correct access flags" classname="com.jandroguard.core.dex.DexParsingTest$AccessFlagsTests" time="0.001"/>
+  <testcase name="TestIfs fields are private" classname="com.jandroguard.core.dex.DexParsingTest$AccessFlagsTests" time="0.001"/>
+  <testcase name="TestLoops class is public" classname="com.jandroguard.core.dex.DexParsingTest$AccessFlagsTests" time="0.001"/>
+  <testcase name="TestIfs methods have correct access flags" classname="com.jandroguard.core.dex.DexParsingTest$AccessFlagsTests" time="0.0"/>
+  <testcase name="TestLoops$Loop fields have correct access flags" classname="com.jandroguard.core.dex.DexParsingTest$AccessFlagsTests" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

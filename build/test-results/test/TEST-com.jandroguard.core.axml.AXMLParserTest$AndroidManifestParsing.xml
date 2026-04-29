@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="AndroidManifest Parsing" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.058">
+  <properties/>
+  <testcase name="Parse standard AndroidManifest.xml" classname="com.jandroguard.core.axml.AXMLParserTest$AndroidManifestParsing" time="0.039"/>
+  <testcase name="Parse non-manifest XML files" classname="com.jandroguard.core.axml.AXMLParserTest$AndroidManifestParsing" time="0.019"/>
+  <system-out><![CDATA[18:53:53.139 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.140 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.140 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.143 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.143 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.143 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.148 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.148 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.149 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.154 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.154 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.154 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.157 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.157 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.158 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.165 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.165 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.165 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.167 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.167 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.167 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.167 [Test worker] WARN com.jandroguard.core.axml.AXMLPrinter -- Null byte found in attribute value at position 3
+18:53:53.169 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.169 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.169 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.171 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.171 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.172 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.179 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.179 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.179 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.184 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.184 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.185 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.188 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.188 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.189 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.192 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.192 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.193 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,22 @@
+public class LStringTests {
+
+    public StringTests()
+    {
+        return;
+    }
+
+    public static varargs void main(String[] p10)
+    {
+        System.out.println("this is a quite normal string");
+        System.out.println("\u0000 \u0001 \u1234");
+        System.out.println("\u4f7f\u7528\u5728\u7dda\u5de5\u5177\u5c07\u5b57\u7b26\u4e32\u7ffb\u8b6f\u70ba\u4e2d\u6587");
+        System.out.println("\u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u0441\u0442\u0440\u043e\u043a\u0438 \u043d\u0430 \u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u043e\u043d\u043b\u0430\u0439\u043d-\u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u043e\u0432");
+        System.out.println("\u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u0441\u0442\u0440\u043e\u043a\u0438 \u043d\u0430 \u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u043e\u043d\u043b\u0430\u0439\u043d-\u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u043e\u0432");
+        System.out.println("\u30aa\u30f3\u30e9\u30a4\u30f3\u30c4\u30fc\u30eb\u3092\u4f7f\u7528\u3057\u3066\u6587\u5b57\u5217\u3092\u65e5\u672c\u8a9e\u306b\u7ffb\u8a33");
+        System.out.println("This is \u1f64f, an emoji.");
+        System.out.println("\u2713 check this string");
+        System.out.println("\uffff \u0000 \uff00");
+        System.out.println("\u0420\u043e\u0441\u0441\u0438\u044f");
+        return;
+    }
+}

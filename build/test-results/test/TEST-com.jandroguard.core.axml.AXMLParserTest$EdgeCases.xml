@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Edge Cases" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.066">
+  <properties/>
+  <testcase name="Handle non-zero style offset in string section" classname="com.jandroguard.core.axml.AXMLParserTest$EdgeCases" time="0.009"/>
+  <testcase name="Detect non-null-terminated strings" classname="com.jandroguard.core.axml.AXMLParserTest$EdgeCases" time="0.005"/>
+  <testcase name="Handle extra namespaces" classname="com.jandroguard.core.axml.AXMLParserTest$EdgeCases" time="0.01"/>
+  <testcase name="Reject broken filesize" classname="com.jandroguard.core.axml.AXMLParserTest$EdgeCases" time="0.001"/>
+  <testcase name="Handle double namespace" classname="com.jandroguard.core.axml.AXMLParserTest$EdgeCases" time="0.017"/>
+  <testcase name="Handle namespace masking" classname="com.jandroguard.core.axml.AXMLParserTest$EdgeCases" time="0.012"/>
+  <testcase name="Handle text chunks containing XML" classname="com.jandroguard.core.axml.AXMLParserTest$EdgeCases" time="0.006"/>
+  <testcase name="Handle strings with null bytes" classname="com.jandroguard.core.axml.AXMLParserTest$EdgeCases" time="0.004"/>
+  <system-out><![CDATA[18:53:53.073 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.073 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.074 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.083 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.083 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.083 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.087 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.087 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.087 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.098 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.098 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.098 [Test worker] ERROR com.jandroguard.core.axml.AXMLParser -- Declared filesize does not match real size: 1111638594 vs 9256
+18:53:53.099 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.099 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.100 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.116 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.116 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.116 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.129 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.129 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.130 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.135 [Test worker] DEBUG com.jandroguard.core.axml.AXMLPrinter -- AXMLPrinter
+18:53:53.135 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXMLParser
+18:53:53.136 [Test worker] DEBUG com.jandroguard.core.axml.AXMLParser -- AXML contains a RESOURCE MAP
+18:53:53.136 [Test worker] WARN com.jandroguard.core.axml.AXMLPrinter -- Null byte found in attribute value at position 3
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

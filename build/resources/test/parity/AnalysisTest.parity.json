@@ -1,0 +1,222 @@
+{
+  "call_graph": {
+    "default": {
+      "edges_sample_first": [
+        "LAnalysisTest; <init> ()V -> Ljava/lang/Object; <init> ()V",
+        "LAnalysisTest; testCast (Ljava/lang/Object;)V -> Ljava/math/BigInteger; doubleValue ()D",
+        "LAnalysisTest; testObjectCalls ()V -> Ljava/math/BigDecimal; <init> (I)V",
+        "LAnalysisTest; testStaticCalls ()V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V"
+      ],
+      "edges_sample_last": [
+        "LAnalysisTest; <init> ()V -> Ljava/lang/Object; <init> ()V",
+        "LAnalysisTest; testCast (Ljava/lang/Object;)V -> Ljava/math/BigInteger; doubleValue ()D",
+        "LAnalysisTest; testObjectCalls ()V -> Ljava/math/BigDecimal; <init> (I)V",
+        "LAnalysisTest; testStaticCalls ()V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V"
+      ],
+      "edges_sha256": "17d4b5bf06c415399d4c7e8bd800964a7467929dccddeae9c9afba4aa169b26f",
+      "edges_total": 4,
+      "filter": {},
+      "nodes_external": 4,
+      "nodes_internal": 4,
+      "nodes_total": 8
+    },
+    "filtered": [
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": "Ltests/androguard/.*",
+          "descriptor": ".*",
+          "methodname": ".*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "Test.*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [
+          "LAnalysisTest; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sample_last": [
+          "LAnalysisTest; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sha256": "3b565608edab1442f4d381cdee7df900a34fc3c5e055b54ff893c81d569376cc",
+        "edges_total": 1,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<init>"
+        },
+        "nodes_external": 2,
+        "nodes_internal": 1,
+        "nodes_total": 3
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<clinit>"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      }
+    ]
+  },
+  "classes_external": 4,
+  "classes_internal": 1,
+  "classes_total": 5,
+  "decompiler": {
+    "class_count": 1,
+    "classes_first_25": [
+      {
+        "method_count": 4,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/Object;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "testCast",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              23
+            ],
+            "name": "testObjectCalls",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "testStaticCalls",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "Hello world"
+            ]
+          }
+        ],
+        "name": "LAnalysisTest;"
+      }
+    ],
+    "classes_with_payloads": [],
+    "method_count": 4,
+    "methods_with_return": 4,
+    "payload_count": 0
+  },
+  "find_methods": [
+    {
+      "count": 8,
+      "count_external": 4,
+      "count_internal": 4,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    },
+    {
+      "count": 3,
+      "count_external": 2,
+      "count_internal": 1,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<init>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<clinit>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": "Ltests/androguard/.*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    }
+  ],
+  "input": "AnalysisTest.dex",
+  "type": "dex",
+  "xref_summary": {
+    "field_xref_read_total": 0,
+    "field_xref_write_total": 0,
+    "method_xref_from_total": 4,
+    "method_xref_to_total": 4,
+    "string_pool_raw_sample_first": [
+      "3c696e69743e",
+      "416e616c79736973546573742e6a617661",
+      "44",
+      "48656c6c6f20776f726c64",
+      "49"
+    ],
+    "string_pool_raw_sample_last": [
+      "6f7574",
+      "7072696e746c6e",
+      "7465737443617374",
+      "746573744f626a65637443616c6c73",
+      "7465737453746174696343616c6c73"
+    ],
+    "string_pool_raw_sha256": "37da8dbe9f5583a8fcd380534bbbdf27a3318bcc1aa4f09e43c061afcf86c901",
+    "string_pool_size": 21
+  }
+}

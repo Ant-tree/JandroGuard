@@ -1,0 +1,259 @@
+{
+  "apk_metadata": {
+    "activities": [],
+    "libraries": [],
+    "main_activity": null,
+    "min_sdk": null,
+    "package": "",
+    "permissions_declared": [],
+    "providers": [],
+    "receivers": [],
+    "services": [],
+    "target_sdk": null
+  },
+  "call_graph": {
+    "default": {
+      "edges_sample_first": [
+        "Lcom/blafoo/bar/Blafoo; <init> ()V -> Ljava/lang/Object; <init> ()V",
+        "Lcom/blafoo/bar/Blafoo; othermethod ()V -> Lcom/foobar/foo/Foobar; <init> ()V",
+        "Lcom/blafoo/bar/Blafoo; othermethod ()V -> Lcom/foobar/foo/Foobar; somemethod (Ljava/lang/String;)V",
+        "Lcom/foobar/foo/Foobar; <init> ()V -> Ljava/lang/Object; <init> ()V",
+        "Lcom/foobar/foo/Foobar; somemethod (Ljava/lang/String;)V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V"
+      ],
+      "edges_sample_last": [
+        "Lcom/blafoo/bar/Blafoo; <init> ()V -> Ljava/lang/Object; <init> ()V",
+        "Lcom/blafoo/bar/Blafoo; othermethod ()V -> Lcom/foobar/foo/Foobar; <init> ()V",
+        "Lcom/blafoo/bar/Blafoo; othermethod ()V -> Lcom/foobar/foo/Foobar; somemethod (Ljava/lang/String;)V",
+        "Lcom/foobar/foo/Foobar; <init> ()V -> Ljava/lang/Object; <init> ()V",
+        "Lcom/foobar/foo/Foobar; somemethod (Ljava/lang/String;)V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V"
+      ],
+      "edges_sha256": "5b6525fade661891fd4a6173e6cfce5c69a6f4d36ae82cbf7e03fc688c67148c",
+      "edges_total": 5,
+      "filter": {},
+      "nodes_external": 2,
+      "nodes_internal": 4,
+      "nodes_total": 6
+    },
+    "filtered": [
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": "Ltests/androguard/.*",
+          "descriptor": ".*",
+          "methodname": ".*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "Test.*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [
+          "Lcom/blafoo/bar/Blafoo; <init> ()V -> Ljava/lang/Object; <init> ()V",
+          "Lcom/foobar/foo/Foobar; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sample_last": [
+          "Lcom/blafoo/bar/Blafoo; <init> ()V -> Ljava/lang/Object; <init> ()V",
+          "Lcom/foobar/foo/Foobar; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sha256": "da09246182b3a2085827ac0177036a3db7465f084e5aa39fb41ff5119179570a",
+        "edges_total": 2,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<init>"
+        },
+        "nodes_external": 1,
+        "nodes_internal": 2,
+        "nodes_total": 3
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<clinit>"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      }
+    ]
+  },
+  "classes_external": 2,
+  "classes_internal": 2,
+  "classes_total": 4,
+  "decompiler": {
+    "class_count": 2,
+    "classes_first_25": [
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "othermethod",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "hello world"
+            ]
+          }
+        ],
+        "name": "Lcom/blafoo/bar/Blafoo;"
+      },
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "somemethod",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Lcom/foobar/foo/Foobar;"
+      }
+    ],
+    "classes_with_payloads": [],
+    "method_count": 4,
+    "methods_with_return": 4,
+    "payload_count": 0
+  },
+  "find_methods": [
+    {
+      "count": 6,
+      "count_external": 2,
+      "count_internal": 4,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    },
+    {
+      "count": 3,
+      "count_external": 1,
+      "count_internal": 2,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<init>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<clinit>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": "Ltests/androguard/.*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    }
+  ],
+  "input": "multidex.apk",
+  "permissions": {
+    "16": {
+      "pair_count": 0,
+      "targeted_permission_usage": {},
+      "unique_permissions": []
+    },
+    "21": {
+      "pair_count": 0,
+      "targeted_permission_usage": {},
+      "unique_permissions": []
+    },
+    "25": {
+      "pair_count": 0,
+      "targeted_permission_usage": {},
+      "unique_permissions": []
+    }
+  },
+  "type": "apk",
+  "xref_summary": {
+    "field_xref_read_total": 0,
+    "field_xref_write_total": 0,
+    "method_xref_from_total": 5,
+    "method_xref_to_total": 5,
+    "string_pool_raw_sample_first": [
+      "3c696e69743e",
+      "3c696e69743e",
+      "426c61666f6f2e6a617661",
+      "466f6f6261722e6a617661",
+      "4c636f6d2f626c61666f6f2f6261722f426c61666f6f3b"
+    ],
+    "string_pool_raw_sample_last": [
+      "6f746865726d6574686f64",
+      "6f7574",
+      "7072696e746c6e",
+      "736f6d656d6574686f64",
+      "736f6d656d6574686f64"
+    ],
+    "string_pool_raw_sha256": "815e538dc04b0e1f7c5e5963e6118a88f7bac5862a4ada921d8a9d2ae40f9244",
+    "string_pool_size": 23
+  }
+}

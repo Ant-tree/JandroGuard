@@ -1,0 +1,214 @@
+{
+  "call_graph": {
+    "default": {
+      "edges_sample_first": [
+        "LInterfaceCls; <init> ()V -> Ljava/lang/Object; <init> ()V"
+      ],
+      "edges_sample_last": [
+        "LInterfaceCls; <init> ()V -> Ljava/lang/Object; <init> ()V"
+      ],
+      "edges_sha256": "54528ce73955311d20ba256f2cc5be61de48eb4da936780195d784b9d57b84c8",
+      "edges_total": 1,
+      "filter": {},
+      "nodes_external": 1,
+      "nodes_internal": 4,
+      "nodes_total": 5
+    },
+    "filtered": [
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": "Ltests/androguard/.*",
+          "descriptor": ".*",
+          "methodname": ".*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "Test.*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [
+          "LInterfaceCls; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sample_last": [
+          "LInterfaceCls; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sha256": "54528ce73955311d20ba256f2cc5be61de48eb4da936780195d784b9d57b84c8",
+        "edges_total": 1,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<init>"
+        },
+        "nodes_external": 1,
+        "nodes_internal": 1,
+        "nodes_total": 2
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<clinit>"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      }
+    ]
+  },
+  "classes_external": 1,
+  "classes_internal": 1,
+  "classes_total": 2,
+  "decompiler": {
+    "class_count": 1,
+    "classes_first_25": [
+      {
+        "method_count": 4,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "([Ljava/security/cert/X509Certificate; Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "checkClientTrusted",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "([Ljava/security/cert/X509Certificate; Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "checkServerTrusted",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()[Ljava/security/cert/X509Certificate;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "getAcceptedIssuers",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "LInterfaceCls;"
+      }
+    ],
+    "classes_with_payloads": [],
+    "method_count": 4,
+    "methods_with_return": 4,
+    "payload_count": 0
+  },
+  "find_methods": [
+    {
+      "count": 5,
+      "count_external": 1,
+      "count_internal": 4,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    },
+    {
+      "count": 2,
+      "count_external": 1,
+      "count_internal": 1,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<init>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<clinit>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": "Ltests/androguard/.*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    }
+  ],
+  "input": "InterfaceCls.dex",
+  "type": "dex",
+  "xref_summary": {
+    "field_xref_read_total": 0,
+    "field_xref_write_total": 0,
+    "method_xref_from_total": 1,
+    "method_xref_to_total": 1,
+    "string_pool_raw_sample_first": [
+      "3c696e69743e",
+      "496e74657266616365436c732e6a617661",
+      "4c",
+      "4c496e74657266616365436c733b",
+      "4c6a6176612f6c616e672f4f626a6563743b"
+    ],
+    "string_pool_raw_sample_last": [
+      "564c4c",
+      "5b4c6a6176612f73656375726974792f636572742f5835303943657274696669636174653b",
+      "636865636b436c69656e7454727573746564",
+      "636865636b53657276657254727573746564",
+      "676574416363657074656449737375657273"
+    ],
+    "string_pool_raw_sha256": "a3ed4b82f6369f257e5d22e47279d04f51ac03777c8dd48d9cc80c06a39788ee",
+    "string_pool_size": 13
+  }
+}

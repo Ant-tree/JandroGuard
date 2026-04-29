@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Multidex External Tests" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:52" hostname="hyunseokui-iMac.local" time="0.006">
+  <properties/>
+  <testcase name="Single DEX - class external if not in that DEX" classname="com.jandroguard.core.analysis.AnalysisTest$MultidexExternalTests" time="0.002"/>
+  <testcase name="After createXref - referenced class becomes external" classname="com.jandroguard.core.analysis.AnalysisTest$MultidexExternalTests" time="0.001"/>
+  <testcase name="Both DEXes added - both classes internal" classname="com.jandroguard.core.analysis.AnalysisTest$MultidexExternalTests" time="0.001"/>
+  <system-out><![CDATA[18:53:52.685 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2B0, strings=12, types=6, protos=2, fields=1, methods=4, classes=1]
+18:53:52.685 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 12 strings, 6 types, 2 protos, 1 fields, 4 methods, 1 classes
+18:53:52.685 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2A0, strings=11, types=5, protos=2, fields=0, methods=5, classes=1]
+18:53:52.685 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 11 strings, 5 types, 2 protos, 0 fields, 5 methods, 1 classes
+18:53:52.685 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.685 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/foobar/foo/Foobar; extends Ljava/lang/Object;, flags=public]
+18:53:52.685 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.685 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method somemethod
+18:53:52.685 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+18:53:52.685 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.685 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/blafoo/bar/Blafoo; extends Ljava/lang/Object;, flags=public]
+18:53:52.685 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.685 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method othermethod
+18:53:52.685 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+18:53:52.687 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2A0, strings=11, types=5, protos=2, fields=0, methods=5, classes=1]
+18:53:52.687 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 11 strings, 5 types, 2 protos, 0 fields, 5 methods, 1 classes
+18:53:52.687 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.687 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/blafoo/bar/Blafoo; extends Ljava/lang/Object;, flags=public]
+18:53:52.687 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.687 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method othermethod
+18:53:52.687 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+18:53:52.687 [Test worker] DEBUG com.jandroguard.core.analysis.Analysis -- Creating Crossreferences (XREF)
+18:53:52.687 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: <ExternalClass Ljava/lang/Object;>
+18:53:52.687 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: <ExternalClass Lcom/foobar/foo/Foobar;>
+18:53:52.687 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- End of creating XREF, run time: 0ms
+18:53:52.689 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2B0, strings=12, types=6, protos=2, fields=1, methods=4, classes=1]
+18:53:52.689 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 12 strings, 6 types, 2 protos, 1 fields, 4 methods, 1 classes
+18:53:52.689 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x2A0, strings=11, types=5, protos=2, fields=0, methods=5, classes=1]
+18:53:52.689 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 11 strings, 5 types, 2 protos, 0 fields, 5 methods, 1 classes
+18:53:52.689 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.689 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/foobar/foo/Foobar; extends Ljava/lang/Object;, flags=public]
+18:53:52.689 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.689 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method somemethod
+18:53:52.689 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+18:53:52.689 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.689 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[Lcom/blafoo/bar/Blafoo; extends Ljava/lang/Object;, flags=public]
+18:53:52.689 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.689 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method othermethod
+18:53:52.689 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

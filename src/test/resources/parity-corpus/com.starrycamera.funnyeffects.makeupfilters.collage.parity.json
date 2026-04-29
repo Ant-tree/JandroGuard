@@ -1,0 +1,745 @@
+{
+  "apk_metadata": {
+    "activities": [
+      "com.android.billingclient.api.ProxyBillingActivity",
+      "com.google.android.gms.ads.AdActivity",
+      "com.google.android.gms.common.api.GoogleApiActivity",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.page.AnimationActivity",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.page.BillPayActivity",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.page.CleanAllEndActivity",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.page.HomePageActivity",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.page.LanguagePageActivity",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.page.ListPageActivity",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.page.MasterOverActivity",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.page.NativeAdActivity",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.page.WaitPageActivity"
+    ],
+    "libraries": [],
+    "main_activity": "com.starrycamera.funnyeffects.makeupfilters.collage.page.WaitPageActivity",
+    "min_sdk": "19",
+    "package": "com.starrycamera.funnyeffects.makeupfilters.collage",
+    "permissions_declared": [
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.INTERNET",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.WAKE_LOCK",
+      "com.android.launcher.permission.INSTALL_SHORTCUT",
+      "com.android.launcher.permission.UNINSTALL_SHORTCUT",
+      "com.android.vending.BILLING",
+      "com.google.android.c2dm.permission.RECEIVE",
+      "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"
+    ],
+    "providers": [
+      "androidx.work.impl.WorkManagerInitializer",
+      "com.google.android.gms.ads.MobileAdsInitProvider",
+      "com.google.firebase.provider.FirebaseInitProvider"
+    ],
+    "receivers": [
+      "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+      "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+      "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+      "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+      "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+      "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+      "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+      "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+      "com.google.android.gms.measurement.AppMeasurementReceiver",
+      "com.google.firebase.iid.FirebaseInstanceIdReceiver"
+    ],
+    "services": [
+      "androidx.room.MultiInstanceInvalidationService",
+      "androidx.work.impl.background.systemalarm.SystemAlarmService",
+      "androidx.work.impl.background.systemjob.SystemJobService",
+      "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
+      "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
+      "com.google.android.gms.ads.AdService",
+      "com.google.android.gms.measurement.AppMeasurementJobService",
+      "com.google.android.gms.measurement.AppMeasurementService",
+      "com.google.firebase.components.ComponentDiscoveryService",
+      "com.google.firebase.messaging.FirebaseMessagingService",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.service.MasterService",
+      "com.starrycamera.funnyeffects.makeupfilters.collage.service.MessagingService"
+    ],
+    "target_sdk": "30"
+  },
+  "call_graph": {
+    "default": {
+      "edges_sample_first": [
+        "Lcom/qihoo/util/Configuration; <init> ()V -> Ljava/lang/Object; <init> ()V",
+        "Lcom/qihoo/util/QHClassLoader; <init> (Ljava/lang/String; Ljava/lang/ClassLoader;)V -> Ldalvik/system/PathClassLoader; <init> (Ljava/lang/String; Ljava/lang/ClassLoader;)V",
+        "Lcom/qihoo/util/QHClassLoader; <init> (Ljava/lang/String; Ljava/lang/String; Ljava/lang/ClassLoader;)V -> Ldalvik/system/PathClassLoader; <init> (Ljava/lang/String; Ljava/lang/String; Ljava/lang/ClassLoader;)V",
+        "Lcom/qihoo/util/QHClassLoader; loadClass (Ljava/lang/String; Z)Ljava/lang/Class; -> Lcom/qihoo/util/QHClassLoader; interface23 (Ljava/lang/String;)V",
+        "Lcom/qihoo/util/QHClassLoader; loadClass (Ljava/lang/String; Z)Ljava/lang/Class; -> Ldalvik/system/PathClassLoader; loadClass (Ljava/lang/String; Z)Ljava/lang/Class;"
+      ],
+      "edges_sample_last": [
+        "Lcom/stub/StubApp; onCreate ()V -> Ljava/lang/Class; forName (Ljava/lang/String;)Ljava/lang/Class;",
+        "Lcom/stub/StubApp; onCreate ()V -> Ljava/lang/Class; getDeclaredMethod (Ljava/lang/String; [Ljava/lang/Class;)Ljava/lang/reflect/Method;",
+        "Lcom/stub/StubApp; onCreate ()V -> Ljava/lang/System; currentTimeMillis ()J",
+        "Lcom/stub/StubApp; onCreate ()V -> Ljava/lang/reflect/Method; invoke (Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lcom/stub/StubApp; onCreate ()V -> Ljava/lang/reflect/Method; setAccessible (Z)V"
+      ],
+      "edges_sha256": "5f43c6f4fcd652446ce61c1fab4f387e4b9f50043726a9066eed5c81912dad35",
+      "edges_total": 132,
+      "filter": {},
+      "nodes_external": 89,
+      "nodes_internal": 95,
+      "nodes_total": 184
+    },
+    "filtered": [
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": "Ltests/androguard/.*",
+          "descriptor": ".*",
+          "methodname": ".*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "Test.*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [
+          "Lcom/qihoo/util/Configuration; <init> ()V -> Ljava/lang/Object; <init> ()V",
+          "Lcom/qihoo/util/QHClassLoader; <init> (Ljava/lang/String; Ljava/lang/ClassLoader;)V -> Ldalvik/system/PathClassLoader; <init> (Ljava/lang/String; Ljava/lang/ClassLoader;)V",
+          "Lcom/qihoo/util/QHClassLoader; <init> (Ljava/lang/String; Ljava/lang/String; Ljava/lang/ClassLoader;)V -> Ldalvik/system/PathClassLoader; <init> (Ljava/lang/String; Ljava/lang/String; Ljava/lang/ClassLoader;)V",
+          "Lcom/qihoo/util/QHDialog; <init> ()V -> Ljava/lang/Object; <init> ()V",
+          "Lcom/qihoo/util/a; <init> (Landroid/content/Context; Ljava/lang/String;)V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sample_last": [
+          "Lcom/qihoo/util/QHClassLoader; <init> (Ljava/lang/String; Ljava/lang/String; Ljava/lang/ClassLoader;)V -> Ldalvik/system/PathClassLoader; <init> (Ljava/lang/String; Ljava/lang/String; Ljava/lang/ClassLoader;)V",
+          "Lcom/qihoo/util/QHDialog; <init> ()V -> Ljava/lang/Object; <init> ()V",
+          "Lcom/qihoo/util/a; <init> (Landroid/content/Context; Ljava/lang/String;)V -> Ljava/lang/Object; <init> ()V",
+          "Lcom/qihoo/util/b; <init> (Lcom/qihoo/util/a;)V -> Ljava/lang/Object; <init> ()V",
+          "Lcom/stub/StubApp; <init> ()V -> Landroid/app/Application; <init> ()V"
+        ],
+        "edges_sha256": "d2e28e74e5ae0a884403ec1cdfbd9d4ba168a0d721cac28110bb65003b38b3c4",
+        "edges_total": 7,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<init>"
+        },
+        "nodes_external": 15,
+        "nodes_internal": 7,
+        "nodes_total": 22
+      },
+      {
+        "edges_sample_first": [
+          "Lcom/stub/StubApp; <clinit> ()V -> Ljava/util/concurrent/ConcurrentHashMap; <init> ()V"
+        ],
+        "edges_sample_last": [
+          "Lcom/stub/StubApp; <clinit> ()V -> Ljava/util/concurrent/ConcurrentHashMap; <init> ()V"
+        ],
+        "edges_sha256": "0f7e0f77998541350650baac2797b3ec09dd065b6abaf1104f82db1ee953c37c",
+        "edges_total": 1,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<clinit>"
+        },
+        "nodes_external": 1,
+        "nodes_internal": 2,
+        "nodes_total": 3
+      }
+    ]
+  },
+  "classes_external": 33,
+  "classes_internal": 7,
+  "classes_total": 40,
+  "decompiler": {
+    "class_count": 7,
+    "classes_first_25": [
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "<clinit>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Lcom/qihoo/util/Configuration;"
+      },
+      {
+        "method_count": 4,
+        "methods": [
+          {
+            "descriptor": "(Ljava/lang/String; Ljava/lang/ClassLoader;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String; Ljava/lang/String; Ljava/lang/ClassLoader;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String; Z)Ljava/lang/Class;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "loadClass",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String;)Ljava/lang/Class;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "loadClass",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Lcom/qihoo/util/QHClassLoader;"
+      },
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/Context; Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              19,
+              3000
+            ],
+            "name": "showDialog",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Lcom/qihoo/util/QHDialog;"
+      },
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "(Landroid/content/Context; Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              2005
+            ],
+            "name": "run",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "\u786e\u5b9a"
+            ]
+          }
+        ],
+        "name": "Lcom/qihoo/util/a;"
+      },
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "(Lcom/qihoo/util/a;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/DialogInterface; I)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              19
+            ],
+            "name": "onClick",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Lcom/qihoo/util/b;"
+      },
+      {
+        "method_count": 7,
+        "methods": [
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 17,
+            "literals_sample": [
+              3,
+              0,
+              0,
+              1,
+              20,
+              20,
+              0,
+              127
+            ],
+            "name": "a",
+            "payloads": [],
+            "strings_count": 14,
+            "strings_sample": [
+              "x86",
+              "x86",
+              "x86",
+              "/system/build.prop",
+              "r",
+              "ro.product.cpu.abi",
+              "x86",
+              "/system/bin/ls"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/content/Context; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Z",
+            "has_return": true,
+            "literals_count": 5,
+            "literals_sample": [
+              1,
+              0,
+              0,
+              7168,
+              0
+            ],
+            "name": "a",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "/"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/content/Context;)Z",
+            "has_return": true,
+            "literals_count": 8,
+            "literals_sample": [
+              1,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "name": "a",
+            "payloads": [],
+            "strings_count": 3,
+            "strings_sample": [
+              "q~tb\u007fyt>q``>QsdyfydiDxbuqt",
+              "sebbu~dQsdyfydiDxbuqt",
+              "wud@b\u007fsucc^q}u"
+            ]
+          },
+          {
+            "descriptor": "(Ljava/io/BufferedInputStream; Ljava/io/BufferedInputStream;)Z",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              1
+            ],
+            "name": "a",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/io/Closeable;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "a",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "a",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              ""
+            ]
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 10,
+            "literals_sample": [
+              28,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ],
+            "name": "b",
+            "payloads": [],
+            "strings_count": 4,
+            "strings_sample": [
+              "q~tb\u007fyt>s\u007f~du~d>`}>@qs{qwu@qbcub4@qs{qwu",
+              "q~tb\u007fyt>q``>QsdyfydiDxbuqt",
+              "sebbu~dQsdyfydiDxbuqt",
+              "}Xyttu~Q`yGqb~y~wCx\u007fg~"
+            ]
+          }
+        ],
+        "name": "Lcom/qihoo/util/c;"
+      },
+      {
+        "method_count": 13,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 6,
+            "literals_sample": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "name": "<clinit>",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "entryRunApplication",
+              "libjiagu"
+            ]
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/Context;)Landroid/app/Application;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "a",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String; Z Z)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              23
+            ],
+            "name": "a",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "_64.so",
+              ".so"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/content/Context;)V",
+            "has_return": true,
+            "literals_count": 7,
+            "literals_sample": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0
+            ],
+            "name": "attachBaseContext",
+            "payloads": [],
+            "strings_count": 18,
+            "strings_sample": [
+              "64",
+              "64",
+              "mips",
+              "mips",
+              "X86Bridge",
+              "jiagu_x86",
+              "attach",
+              "jiagu"
+            ]
+          },
+          {
+            "descriptor": "()Landroid/content/Context;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getAppContext",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getDir",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/Context;)Landroid/content/Context;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getOrigApplicationContext",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getSoPath1",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getSoPath2",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getString2",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "getString2",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 6,
+            "literals_sample": [
+              1,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "name": "onCreate",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "s\u007f}>zw>rx>Bu`\u007fbdcDy}u",
+              "BuwycdubQsdyfydiSq||Rqs{c"
+            ]
+          }
+        ],
+        "name": "Lcom/stub/StubApp;"
+      }
+    ],
+    "classes_with_payloads": [],
+    "method_count": 32,
+    "methods_with_return": 32,
+    "payload_count": 0
+  },
+  "find_methods": [
+    {
+      "count": 184,
+      "count_external": 89,
+      "count_internal": 95,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    },
+    {
+      "count": 22,
+      "count_external": 15,
+      "count_internal": 7,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<init>"
+      }
+    },
+    {
+      "count": 2,
+      "count_external": 0,
+      "count_internal": 2,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<clinit>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": "Ltests/androguard/.*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    }
+  ],
+  "input": "com.starrycamera.funnyeffects.makeupfilters.collage.apk",
+  "permissions": {
+    "16": {
+      "pair_count": 0,
+      "targeted_permission_usage": {},
+      "unique_permissions": []
+    },
+    "21": {
+      "pair_count": 0,
+      "targeted_permission_usage": {},
+      "unique_permissions": []
+    },
+    "25": {
+      "pair_count": 0,
+      "targeted_permission_usage": {},
+      "unique_permissions": []
+    }
+  },
+  "type": "apk",
+  "xref_summary": {
+    "field_xref_read_total": 50,
+    "field_xref_write_total": 26,
+    "method_xref_from_total": 267,
+    "method_xref_to_total": 267,
+    "string_pool_raw_sample_first": [
+      "",
+      "28",
+      "29",
+      "2e736f",
+      "2f"
+    ],
+    "string_pool_raw_sample_last": [
+      "7772697465",
+      "77756440627f737563635e717d75",
+      "783836",
+      "7d58797474757e5160794771627e797e7743787f677e",
+      "e7a1aee5ae9a"
+    ],
+    "string_pool_raw_sha256": "b185e50e9ae7c31da6597979fc9a72cb5ec621c076ecd5770ceeb878580b275f",
+    "string_pool_size": 302
+  }
+}

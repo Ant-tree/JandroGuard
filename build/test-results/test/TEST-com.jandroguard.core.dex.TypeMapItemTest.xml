@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="TypeMapItem Load Order Tests" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.003">
+  <properties/>
+  <testcase name="Load order indices are unique and sequential" classname="com.jandroguard.core.dex.TypeMapItemTest" time="0.001"/>
+  <testcase name="All TypeMapItem values are present in load order" classname="com.jandroguard.core.dex.TypeMapItemTest" time="0.0"/>
+  <testcase name="Load order respects all dependencies" classname="com.jandroguard.core.dex.TypeMapItemTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

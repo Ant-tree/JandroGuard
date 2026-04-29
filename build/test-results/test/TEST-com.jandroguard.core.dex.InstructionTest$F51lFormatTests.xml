@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="F51l Format Tests (const-wide)" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.001">
+  <properties/>
+  <testcase name="testConstWide_Register7_AllBits: [0x18, 0x07, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF] → register=7, literal=-1L" classname="com.jandroguard.core.dex.InstructionTest$F51lFormatTests" time="0.0"/>
+  <testcase name="testConstWide_Zero: [0x18, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00] → literal=0" classname="com.jandroguard.core.dex.InstructionTest$F51lFormatTests" time="0.001"/>
+  <testcase name="testConstWide_Register15_PositiveValue: [0x18, 0x0F, 0x00, 0x10, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00] → register=15, literal=0x1000L" classname="com.jandroguard.core.dex.InstructionTest$F51lFormatTests" time="0.0"/>
+  <testcase name="testConstWide_LargeValue: [0x18, 0x00, 0x12, 0x34, 0x56, 0x78, 0x90, 0x12, 0x34, 0x70] → literal=0x7034129078563412L" classname="com.jandroguard.core.dex.InstructionTest$F51lFormatTests" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

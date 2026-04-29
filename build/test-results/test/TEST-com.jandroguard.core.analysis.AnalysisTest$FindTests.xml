@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Find Methods" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:52" hostname="hyunseokui-iMac.local" time="0.004">
+  <properties/>
+  <testcase name="findStrings with regex" classname="com.jandroguard.core.analysis.AnalysisTest$FindTests" time="0.002"/>
+  <testcase name="findClasses with regex filter" classname="com.jandroguard.core.analysis.AnalysisTest$FindTests" time="0.001"/>
+  <system-out><![CDATA[18:53:52.693 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x3FC, strings=21, types=10, protos=5, fields=1, methods=8, classes=1]
+18:53:52.693 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 21 strings, 10 types, 5 protos, 1 fields, 8 methods, 1 classes
+18:53:52.693 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.693 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[LAnalysisTest; extends Ljava/lang/Object;, flags=]
+18:53:52.693 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.693 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method testCast
+18:53:52.693 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method testObjectCalls
+18:53:52.693 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method testStaticCalls
+18:53:52.693 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+18:53:52.695 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x3FC, strings=21, types=10, protos=5, fields=1, methods=8, classes=1]
+18:53:52.695 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 21 strings, 10 types, 5 protos, 1 fields, 8 methods, 1 classes
+18:53:52.695 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Adding DEX file version 35
+18:53:52.695 [Test worker] INFO com.jandroguard.core.analysis.ClassAnalysis -- Adding new ClassAnalysis: ClassDefItem[LAnalysisTest; extends Ljava/lang/Object;, flags=]
+18:53:52.695 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method <init>
+18:53:52.695 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method testCast
+18:53:52.695 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method testObjectCalls
+18:53:52.695 [Test worker] DEBUG com.jandroguard.core.analysis.MethodAnalysis -- Creating basic blocks for method testStaticCalls
+18:53:52.695 [Test worker] INFO com.jandroguard.core.analysis.Analysis -- Added DEX in 0ms
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

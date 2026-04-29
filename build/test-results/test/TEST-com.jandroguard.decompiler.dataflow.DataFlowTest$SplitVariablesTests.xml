@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Variable Splitting Tests" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.004">
+  <properties/>
+  <testcase name="Split variables for IfBool - creates new variables for disjoint webs" classname="com.jandroguard.decompiler.dataflow.DataFlowTest$SplitVariablesTests" time="0.003"/>
+  <testcase name="Split variables for GCD - no splitting needed (single web)" classname="com.jandroguard.decompiler.dataflow.DataFlowTest$SplitVariablesTests" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

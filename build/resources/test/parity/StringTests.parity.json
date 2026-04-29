@@ -1,0 +1,203 @@
+{
+  "call_graph": {
+    "default": {
+      "edges_sample_first": [
+        "LStringTests; <init> ()V -> Ljava/lang/Object; <init> ()V",
+        "LStringTests; main ([Ljava/lang/String;)V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V"
+      ],
+      "edges_sample_last": [
+        "LStringTests; <init> ()V -> Ljava/lang/Object; <init> ()V",
+        "LStringTests; main ([Ljava/lang/String;)V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V"
+      ],
+      "edges_sha256": "01c95ddd872175485418c5bd8c0c23d337e3d789b4c322ccdeb2ad767b0ea1ca",
+      "edges_total": 2,
+      "filter": {},
+      "nodes_external": 2,
+      "nodes_internal": 2,
+      "nodes_total": 4
+    },
+    "filtered": [
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": "Ltests/androguard/.*",
+          "descriptor": ".*",
+          "methodname": ".*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "Test.*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [
+          "LStringTests; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sample_last": [
+          "LStringTests; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sha256": "9a1940c0187ba0cb92337c090eb419dc3ddbe16fafed03123e9ab54ad3e3d17a",
+        "edges_total": 1,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<init>"
+        },
+        "nodes_external": 1,
+        "nodes_internal": 1,
+        "nodes_total": 2
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<clinit>"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      }
+    ]
+  },
+  "classes_external": 2,
+  "classes_internal": 1,
+  "classes_total": 3,
+  "decompiler": {
+    "class_count": 1,
+    "classes_first_25": [
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "([Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "main",
+            "payloads": [],
+            "strings_count": 10,
+            "strings_sample": [
+              "this is a quite normal string",
+              "\u0000 \u0001 \u1234",
+              "\u4f7f\u7528\u5728\u7dda\u5de5\u5177\u5c07\u5b57\u7b26\u4e32\u7ffb\u8b6f\u70ba\u4e2d\u6587",
+              "\u043f\u0435\u0440\u0435\u0432\u043e\u0434 \u0441\u0442\u0440\u043e\u043a\u0438 \u043d\u0430 \u0440\u0443\u0441\u0441\u043a\u0438\u0439 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u043e\u043d\u043b\u0430\u0439\u043d-\u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u043e\u0432",
+              "\uc628\ub77c\uc778 \ub3c4\uad6c\ub97c \uc0ac\uc6a9\ud558\uc5ec \ubb38\uc790\uc5f4\uc744 \ud55c\uad6d\uc5b4\ub85c \ubc88\uc5ed",
+              "\u30aa\u30f3\u30e9\u30a4\u30f3\u30c4\u30fc\u30eb\u3092\u4f7f\u7528\u3057\u3066\u6587\u5b57\u5217\u3092\u65e5\u672c\u8a9e\u306b\u7ffb\u8a33",
+              "This is \ud83d\ude4f, an emoji.",
+              "\u2713 check this string"
+            ]
+          }
+        ],
+        "name": "LStringTests;"
+      }
+    ],
+    "classes_with_payloads": [],
+    "method_count": 2,
+    "methods_with_return": 2,
+    "payload_count": 0
+  },
+  "find_methods": [
+    {
+      "count": 4,
+      "count_external": 2,
+      "count_internal": 2,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    },
+    {
+      "count": 2,
+      "count_external": 1,
+      "count_internal": 1,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<init>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<clinit>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": "Ltests/androguard/.*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    }
+  ],
+  "input": "StringTests.dex",
+  "type": "dex",
+  "xref_summary": {
+    "field_xref_read_total": 0,
+    "field_xref_write_total": 0,
+    "method_xref_from_total": 11,
+    "method_xref_to_total": 11,
+    "string_pool_raw_sample_first": [
+      "3c696e69743e",
+      "4c537472696e6754657374733b",
+      "4c6a6176612f696f2f5072696e7453747265616d3b",
+      "4c6a6176612f6c616e672f4f626a6563743b",
+      "4c6a6176612f6c616e672f537472696e673b"
+    ],
+    "string_pool_raw_sample_last": [
+      "e29c9320636865636b207468697320737472696e67",
+      "e382aae383b3e383a9e382a4e383b3e38384e383bce383abe38292e4bdbfe794a8e38197e381a6e69687e5ad97e58897e38292e697a5e69cace8aa9ee381abe7bfbbe8a8b3",
+      "e4bdbfe794a8e59ca8e7b79ae5b7a5e585b7e5b087e5ad97e7aca6e4b8b2e7bfbbe8adafe782bae4b8ade69687",
+      "ec98a8eb9dbcec9db820eb8f84eab5aceba5bc20ec82acec9aa9ed9598ec97ac20ebacb8ec9e90ec97b4ec9d8420ed959ceab5adec96b4eba19c20ebb288ec97ad",
+      "efbfbf20c08020efbc80"
+    ],
+    "string_pool_raw_sha256": "14ab05d80839298112ff67c57e1826705df35af3b4385db6022521bea76bf40e",
+    "string_pool_size": 23
+  }
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="F21s Format Tests (const/16)" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.002">
+  <properties/>
+  <testcase name="testConst16_Negative: [0x13, 0x03, 0xFF, 0xFF] → register=3, literal=-1" classname="com.jandroguard.core.dex.InstructionTest$F21sFormatTests" time="0.0"/>
+  <testcase name="testConst16_Register1Literal14: [0x13, 0x01, 0x0E, 0x00] → register=1, literal=14" classname="com.jandroguard.core.dex.InstructionTest$F21sFormatTests" time="0.0"/>
+  <testcase name="testConst16_Register2LiteralMinus1000: [0x13, 0x02, 0x18, 0xFC] → register=2, literal=-1000" classname="com.jandroguard.core.dex.InstructionTest$F21sFormatTests" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

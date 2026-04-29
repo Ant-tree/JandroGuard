@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Broken DEX Headers" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.004">
+  <properties/>
+  <testcase name="Parse minimal valid DEX" classname="com.jandroguard.core.dex.DexParsingTest$BrokenDexTests" time="0.002"/>
+  <testcase name="Reject too-small header" classname="com.jandroguard.core.dex.DexParsingTest$BrokenDexTests" time="0.001"/>
+  <system-out><![CDATA[18:53:53.324 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x70, strings=0, types=0, protos=0, fields=0, methods=0, classes=0]
+18:53:53.325 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 0 strings, 0 types, 0 protos, 0 fields, 0 methods, 0 classes
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

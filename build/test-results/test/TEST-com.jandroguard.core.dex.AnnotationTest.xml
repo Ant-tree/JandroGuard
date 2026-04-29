@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Annotation Tests" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.027">
+  <properties/>
+  <testcase name="Class annotations are parsed correctly" classname="com.jandroguard.core.dex.AnnotationTest" time="0.027"/>
+  <system-out><![CDATA[18:53:53.215 [Test worker] DEBUG com.jandroguard.core.dex.DEX -- Parsed DEX header: HeaderItem[magic=dex
+035, version=35, fileSize=0x28302C, strings=19085, types=1957, protos=3010, fields=9286, methods=14796, classes=1280]
+18:53:53.236 [Test worker] INFO com.jandroguard.core.dex.DEX -- Loaded DEX: 19085 strings, 1957 types, 3010 protos, 9286 fields, 14796 methods, 1280 classes
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

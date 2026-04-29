@@ -1,0 +1,337 @@
+{
+  "call_graph": {
+    "default": {
+      "edges_sample_first": [
+        "LFillArrays; <init> ()V -> Ljava/lang/Object; <init> ()V"
+      ],
+      "edges_sample_last": [
+        "LFillArrays; <init> ()V -> Ljava/lang/Object; <init> ()V"
+      ],
+      "edges_sha256": "3860bc504aae5f245fcf516d509c9443ff9950f6704ec9f9aca34a947f0952a9",
+      "edges_total": 1,
+      "filter": {},
+      "nodes_external": 1,
+      "nodes_internal": 2,
+      "nodes_total": 3
+    },
+    "filtered": [
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": "Ltests/androguard/.*",
+          "descriptor": ".*",
+          "methodname": ".*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "Test.*"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      },
+      {
+        "edges_sample_first": [
+          "LFillArrays; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sample_last": [
+          "LFillArrays; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sha256": "3860bc504aae5f245fcf516d509c9443ff9950f6704ec9f9aca34a947f0952a9",
+        "edges_total": 1,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<init>"
+        },
+        "nodes_external": 1,
+        "nodes_internal": 1,
+        "nodes_total": 2
+      },
+      {
+        "edges_sample_first": [],
+        "edges_sample_last": [],
+        "edges_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "edges_total": 0,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<clinit>"
+        },
+        "nodes_external": 0,
+        "nodes_internal": 0,
+        "nodes_total": 0
+      }
+    ]
+  },
+  "classes_external": 1,
+  "classes_internal": 1,
+  "classes_total": 2,
+  "decompiler": {
+    "class_count": 1,
+    "classes_first_25": [
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 6,
+            "literals_sample": [
+              4,
+              7,
+              5,
+              2,
+              0,
+              1
+            ],
+            "name": "someArrays",
+            "payloads": [
+              {
+                "element_width": 1,
+                "kind": "fill-array-data-payload",
+                "size": 4,
+                "values": [
+                  20,
+                  30,
+                  40,
+                  50
+                ]
+              },
+              {
+                "element_width": 4,
+                "kind": "fill-array-data-payload",
+                "size": 7,
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  999,
+                  10324234
+                ]
+              },
+              {
+                "element_width": 2,
+                "kind": "fill-array-data-payload",
+                "size": 5,
+                "values": [
+                  97,
+                  98,
+                  120,
+                  122,
+                  99
+                ]
+              },
+              {
+                "element_width": 2,
+                "kind": "fill-array-data-payload",
+                "size": 4,
+                "values": [
+                  5,
+                  10,
+                  15,
+                  20
+                ]
+              }
+            ],
+            "strings_count": 2,
+            "strings_sample": [
+              "hello",
+              "world"
+            ]
+          }
+        ],
+        "name": "LFillArrays;"
+      }
+    ],
+    "classes_with_payloads": [
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 6,
+            "literals_sample": [
+              4,
+              7,
+              5,
+              2,
+              0,
+              1
+            ],
+            "name": "someArrays",
+            "payloads": [
+              {
+                "element_width": 1,
+                "kind": "fill-array-data-payload",
+                "size": 4,
+                "values": [
+                  20,
+                  30,
+                  40,
+                  50
+                ]
+              },
+              {
+                "element_width": 4,
+                "kind": "fill-array-data-payload",
+                "size": 7,
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  999,
+                  10324234
+                ]
+              },
+              {
+                "element_width": 2,
+                "kind": "fill-array-data-payload",
+                "size": 5,
+                "values": [
+                  97,
+                  98,
+                  120,
+                  122,
+                  99
+                ]
+              },
+              {
+                "element_width": 2,
+                "kind": "fill-array-data-payload",
+                "size": 4,
+                "values": [
+                  5,
+                  10,
+                  15,
+                  20
+                ]
+              }
+            ],
+            "strings_count": 2,
+            "strings_sample": [
+              "hello",
+              "world"
+            ]
+          }
+        ],
+        "name": "LFillArrays;"
+      }
+    ],
+    "method_count": 2,
+    "methods_with_return": 2,
+    "payload_count": 4
+  },
+  "find_methods": [
+    {
+      "count": 3,
+      "count_external": 1,
+      "count_internal": 2,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    },
+    {
+      "count": 2,
+      "count_external": 1,
+      "count_internal": 1,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<init>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<clinit>"
+      }
+    },
+    {
+      "count": 0,
+      "count_external": 0,
+      "count_internal": 0,
+      "filter": {
+        "accessflags": ".*",
+        "classname": "Ltests/androguard/.*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    }
+  ],
+  "input": "FillArrays.dex",
+  "type": "dex",
+  "xref_summary": {
+    "field_xref_read_total": 0,
+    "field_xref_write_total": 5,
+    "method_xref_from_total": 1,
+    "method_xref_to_total": 1,
+    "string_pool_raw_sample_first": [
+      "3c696e69743e",
+      "46696c6c4172726179732e6a617661",
+      "4c46696c6c4172726179733b",
+      "4c6a6176612f6c616e672f4f626a6563743b",
+      "56"
+    ],
+    "string_pool_raw_sample_last": [
+      "68656c6c6f",
+      "6961",
+      "7361",
+      "736f6d65417272617973",
+      "776f726c64"
+    ],
+    "string_pool_raw_sha256": "6c992ef7842641a016bee51a17d22a6ef0b87a192b19826a2442b4e7135f7854",
+    "string_pool_size": 18
+  }
+}

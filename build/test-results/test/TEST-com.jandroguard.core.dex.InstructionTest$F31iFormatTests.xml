@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="F31i Format Tests (const)" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.002">
+  <properties/>
+  <testcase name="testConst32Bit: [0x14, 0x00, 0xFF, 0xFF, 0xFF, 0x1F] → literal=0x1FFFFFFF" classname="com.jandroguard.core.dex.InstructionTest$F31iFormatTests" time="0.0"/>
+  <testcase name="testConst32Bit_Register10: [0x14, 0x0A, 0x34, 0x12, 0x00, 0x00] → register=10, literal=0x1234" classname="com.jandroguard.core.dex.InstructionTest$F31iFormatTests" time="0.001"/>
+  <testcase name="testConst32Bit_NegativeValue: [0x14, 0x00, 0xFF, 0xFF, 0xFF, 0xFF] → literal=-1" classname="com.jandroguard.core.dex.InstructionTest$F31iFormatTests" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

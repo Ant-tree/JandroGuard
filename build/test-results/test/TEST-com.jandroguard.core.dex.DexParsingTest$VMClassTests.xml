@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="VMClass Item Counts" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.002">
+  <properties/>
+  <testcase name="FieldIdItem count = 865" classname="com.jandroguard.core.dex.DexParsingTest$VMClassTests" time="0.0"/>
+  <testcase name="StringDataItem count = 4329" classname="com.jandroguard.core.dex.DexParsingTest$VMClassTests" time="0.0"/>
+  <testcase name="Single DEX file in APK" classname="com.jandroguard.core.dex.DexParsingTest$VMClassTests" time="0.0"/>
+  <testcase name="ClassDefItem count = 340" classname="com.jandroguard.core.dex.DexParsingTest$VMClassTests" time="0.001"/>
+  <testcase name="MethodIdItem count = 3602" classname="com.jandroguard.core.dex.DexParsingTest$VMClassTests" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

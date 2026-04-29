@@ -1,0 +1,4182 @@
+{
+  "call_graph": {
+    "default": {
+      "edges_sample_first": [
+        "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; <init> (LTestDefaultPackage$TestInnerClass; I I LTestDefaultPackage$TestInnerClass$TestInnerInnerClass;)V -> LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; <init> (LTestDefaultPackage$TestInnerClass; I I)V",
+        "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; <init> (LTestDefaultPackage$TestInnerClass; I I)V -> Ljava/lang/Object; <init> ()V",
+        "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; Test (I)V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V",
+        "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; Test (I)V -> Ljava/lang/StringBuilder; <init> (Ljava/lang/String;)V",
+        "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; Test (I)V -> Ljava/lang/StringBuilder; append (I)Ljava/lang/StringBuilder;"
+      ],
+      "edges_sample_last": [
+        "Ltests/androguard/TestSynthetic; TestSynthetic3 ()V -> Ltests/androguard/TestSynthetic$3; start ()V",
+        "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V",
+        "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ljava/lang/Object; <init> ()V",
+        "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ltests/androguard/TestSynthetic$4; <init> (Ljava/lang/Object; I)V",
+        "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ltests/androguard/TestSynthetic$4; start ()V"
+      ],
+      "edges_sha256": "66ee7224f834eb0fd33b5b937c404a712f7fb4f2c5c61c42b0077b24b12e330c",
+      "edges_total": 4490,
+      "filter": {},
+      "nodes_external": 1000,
+      "nodes_internal": 2600,
+      "nodes_total": 3600
+    },
+    "filtered": [
+      {
+        "edges_sample_first": [
+          "Ltests/androguard/BuildConfig; <init> ()V -> Ljava/lang/Object; <init> ()V",
+          "Ltests/androguard/Eratosthene; <init> ()V -> Ljava/lang/Object; <init> ()V",
+          "Ltests/androguard/Eratosthene; eratosthenes (I)[I -> Ljava/lang/Math; sqrt (D)D",
+          "Ltests/androguard/Lzss; <init> ()V -> Ljava/lang/Object; <init> ()V",
+          "Ltests/androguard/R$attr; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sample_last": [
+          "Ltests/androguard/TestSynthetic; TestSynthetic3 ()V -> Ltests/androguard/TestSynthetic$3; start ()V",
+          "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V",
+          "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ljava/lang/Object; <init> ()V",
+          "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ltests/androguard/TestSynthetic$4; <init> (Ljava/lang/Object; I)V",
+          "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ltests/androguard/TestSynthetic$4; start ()V"
+        ],
+        "edges_sha256": "61eaebc73419f75d8373dcf33dfdad910168b792c2f627bda21c5d9a7d930565",
+        "edges_total": 197,
+        "filter": {
+          "accessflags": ".*",
+          "classname": "Ltests/androguard/.*",
+          "descriptor": ".*",
+          "methodname": ".*"
+        },
+        "nodes_external": 41,
+        "nodes_internal": 124,
+        "nodes_total": 165
+      },
+      {
+        "edges_sample_first": [
+          "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; Test (I)V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V",
+          "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; Test (I)V -> Ljava/lang/StringBuilder; <init> (Ljava/lang/String;)V",
+          "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; Test (I)V -> Ljava/lang/StringBuilder; append (I)Ljava/lang/StringBuilder;",
+          "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; Test (I)V -> Ljava/lang/StringBuilder; toString ()Ljava/lang/String;",
+          "LTestDefaultPackage$TestInnerClass; Test (I)V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V"
+        ],
+        "edges_sample_last": [
+          "Ltests/androguard/TestSynthetic; TestSynthetic3 ()V -> Ltests/androguard/TestSynthetic$3; start ()V",
+          "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V",
+          "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ljava/lang/Object; <init> ()V",
+          "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ltests/androguard/TestSynthetic$4; <init> (Ljava/lang/Object; I)V",
+          "Ltests/androguard/TestSynthetic; TestSynthetic4 (I)V -> Ltests/androguard/TestSynthetic$4; start ()V"
+        ],
+        "edges_sha256": "7651451c9664749b098bb8fa8f3cdc2893e921f2df59e8258834ee2d6cea87ea",
+        "edges_total": 42,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "Test.*"
+        },
+        "nodes_external": 12,
+        "nodes_internal": 24,
+        "nodes_total": 36
+      },
+      {
+        "edges_sample_first": [
+          "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; <init> (LTestDefaultPackage$TestInnerClass; I I LTestDefaultPackage$TestInnerClass$TestInnerInnerClass;)V -> LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; <init> (LTestDefaultPackage$TestInnerClass; I I)V",
+          "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass; <init> (LTestDefaultPackage$TestInnerClass; I I)V -> Ljava/lang/Object; <init> ()V",
+          "LTestDefaultPackage$TestInnerClass; <init> (LTestDefaultPackage; I I LTestDefaultPackage$TestInnerClass;)V -> LTestDefaultPackage$TestInnerClass; <init> (LTestDefaultPackage; I I)V",
+          "LTestDefaultPackage$TestInnerClass; <init> (LTestDefaultPackage; I I)V -> Ljava/lang/Object; <init> ()V",
+          "LTestDefaultPackage; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sample_last": [
+          "Ltests/androguard/TestSynthetic$3; <init> ()V -> Ljava/lang/Thread; <init> ()V",
+          "Ltests/androguard/TestSynthetic$4; <init> (Ljava/lang/Object; I)V -> Ljava/lang/Thread; <init> ()V",
+          "Ltests/androguard/TestSynthetic$Bridge; <init> (Ltests/androguard/TestSynthetic;)V -> Ljava/lang/Object; <init> ()V",
+          "Ltests/androguard/TestSynthetic$BridgeExt; <init> (Ltests/androguard/TestSynthetic;)V -> Ltests/androguard/TestSynthetic$Bridge; <init> (Ltests/androguard/TestSynthetic;)V",
+          "Ltests/androguard/TestSynthetic; <init> ()V -> Ljava/lang/Object; <init> ()V"
+        ],
+        "edges_sha256": "ac363c4011094902fb8859dc3cecf553cbe01c15da3caa80c7c3d6bcbb22dd31",
+        "edges_total": 514,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<init>"
+        },
+        "nodes_external": 178,
+        "nodes_internal": 351,
+        "nodes_total": 529
+      },
+      {
+        "edges_sample_first": [
+          "Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat; <clinit> ()V -> Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat$AccessibilityServiceInfoIcsImpl; <init> ()V",
+          "Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat; <clinit> ()V -> Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat$AccessibilityServiceInfoStubImpl; <init> ()V",
+          "Landroid/support/v4/app/BackStackState; <clinit> ()V -> Landroid/support/v4/app/BackStackState$1; <init> ()V",
+          "Landroid/support/v4/app/Fragment$SavedState; <clinit> ()V -> Landroid/support/v4/app/Fragment$SavedState$1; <init> ()V",
+          "Landroid/support/v4/app/Fragment; <clinit> ()V -> Ljava/util/HashMap; <init> ()V"
+        ],
+        "edges_sample_last": [
+          "Landroid/support/v4/widget/EdgeEffectCompat; <clinit> ()V -> Landroid/support/v4/widget/EdgeEffectCompat$BaseEdgeEffectImpl; <init> ()V",
+          "Landroid/support/v4/widget/EdgeEffectCompat; <clinit> ()V -> Landroid/support/v4/widget/EdgeEffectCompat$EdgeEffectIcsImpl; <init> ()V",
+          "Landroid/support/v4/widget/SearchViewCompat; <clinit> ()V -> Landroid/support/v4/widget/SearchViewCompat$SearchViewCompatHoneycombImpl; <init> ()V",
+          "Landroid/support/v4/widget/SearchViewCompat; <clinit> ()V -> Landroid/support/v4/widget/SearchViewCompat$SearchViewCompatStubImpl; <init> ()V",
+          "Ltests/androguard/TestActivity; <clinit> ()V -> Ljava/io/PrintStream; println (Ljava/lang/String;)V"
+        ],
+        "edges_sha256": "3730dc24c480cd69af0bb797a9d278c3aa453529dcb7dce011be817809dda378",
+        "edges_total": 93,
+        "filter": {
+          "accessflags": ".*",
+          "classname": ".*",
+          "descriptor": ".*",
+          "methodname": "<clinit>"
+        },
+        "nodes_external": 11,
+        "nodes_internal": 124,
+        "nodes_total": 135
+      }
+    ]
+  },
+  "classes_external": 152,
+  "classes_internal": 340,
+  "classes_total": 492,
+  "decompiler": {
+    "class_count": 340,
+    "classes_first_25": [
+      {
+        "method_count": 3,
+        "methods": [
+          {
+            "descriptor": "(LTestDefaultPackage$TestInnerClass; I I LTestDefaultPackage$TestInnerClass$TestInnerInnerClass;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(LTestDefaultPackage$TestInnerClass; I I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "Test",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "Test: "
+            ]
+          }
+        ],
+        "name": "LTestDefaultPackage$TestInnerClass$TestInnerInnerClass;"
+      },
+      {
+        "method_count": 4,
+        "methods": [
+          {
+            "descriptor": "(LTestDefaultPackage; I I LTestDefaultPackage$TestInnerClass;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(LTestDefaultPackage; I I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "Test",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "Test2: "
+            ]
+          },
+          {
+            "descriptor": "(LTestDefaultPackage$TestInnerClass;)I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "access$1",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "LTestDefaultPackage$TestInnerClass;"
+      },
+      {
+        "method_count": 3,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 16,
+            "literals_sample": [
+              -8,
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ],
+            "name": "const4",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "([Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 4,
+            "literals_sample": [
+              0,
+              4,
+              3,
+              5
+            ],
+            "name": "main",
+            "payloads": [],
+            "strings_count": 5,
+            "strings_sample": [
+              "4",
+              "t.a = ",
+              "1 || 2",
+              "3 || ",
+              "5"
+            ]
+          }
+        ],
+        "name": "LTestDefaultPackage;"
+      },
+      {
+        "method_count": 0,
+        "methods": [],
+        "name": "Landroid/annotation/SuppressLint;"
+      },
+      {
+        "method_count": 0,
+        "methods": [],
+        "name": "Landroid/annotation/TargetApi;"
+      },
+      {
+        "method_count": 6,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getCanRetrieveWindowContent",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getDescription",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getId",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Landroid/content/pm/ResolveInfo;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getResolveInfo",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getSettingsActivityName",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat$AccessibilityServiceInfoIcsImpl;"
+      },
+      {
+        "method_count": 6,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Z",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "getCanRetrieveWindowContent",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "getDescription",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "getId",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Landroid/content/pm/ResolveInfo;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "getResolveInfo",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "getSettingsActivityName",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat$AccessibilityServiceInfoStubImpl;"
+      },
+      {
+        "method_count": 0,
+        "methods": [],
+        "name": "Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat$AccessibilityServiceInfoVersionImpl;"
+      },
+      {
+        "method_count": 9,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              14
+            ],
+            "name": "<clinit>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "feedbackTypeToString",
+            "payloads": [],
+            "strings_count": 8,
+            "strings_sample": [
+              "[",
+              ", ",
+              "FEEDBACK_SPOKEN",
+              "FEEDBACK_AUDIBLE",
+              "FEEDBACK_HAPTIC",
+              "FEEDBACK_GENERIC",
+              "FEEDBACK_VISUAL",
+              "]"
+            ]
+          },
+          {
+            "descriptor": "(I)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "flagToString",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "DEFAULT"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getCanRetrieveWindowContent",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getDescription",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getId",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Landroid/content/pm/ResolveInfo;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getResolveInfo",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getSettingsActivityName",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompat;"
+      },
+      {
+        "method_count": 6,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getCanRetrieveWindowContent",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getDescription",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getId",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Landroid/content/pm/ResolveInfo;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getResolveInfo",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/accessibilityservice/AccessibilityServiceInfo;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getSettingsActivityName",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/accessibilityservice/AccessibilityServiceInfoCompatIcs;"
+      },
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/app/Activity;)Z",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              11,
+              1,
+              0
+            ],
+            "name": "invalidateOptionsMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/ActivityCompat;"
+      },
+      {
+        "method_count": 3,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/app/Activity; Ljava/lang/String; Ljava/io/FileDescriptor; Ljava/io/PrintWriter; [Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "dump",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/app/Activity;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "invalidateOptionsMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/ActivityCompatHoneycomb;"
+      },
+      {
+        "method_count": 1,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/BackStackRecord$Op;"
+      },
+      {
+        "method_count": 42,
+        "methods": [
+          {
+            "descriptor": "(Landroid/support/v4/app/FragmentManagerImpl;)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1,
+              -1
+            ],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I Landroid/support/v4/app/Fragment; Ljava/lang/String;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "add",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I Landroid/support/v4/app/Fragment;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              1
+            ],
+            "name": "add",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/Fragment; Ljava/lang/String;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              1
+            ],
+            "name": "add",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/BackStackRecord$Op;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "addOp",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "addToBackStack",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "This FragmentTransaction is not allowed to be added to the back stack."
+            ]
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/Fragment;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              7
+            ],
+            "name": "attach",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "bumpBackStackNesting",
+            "payloads": [],
+            "strings_count": 9,
+            "strings_sample": [
+              "FragmentManager",
+              "Bump nesting in ",
+              " by ",
+              "FragmentManager",
+              "Bump nesting of ",
+              " to ",
+              "FragmentManager",
+              "Bump nesting of "
+            ]
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "commit",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "commitAllowingStateLoss",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Z)I",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              0,
+              1,
+              -1
+            ],
+            "name": "commitInternal",
+            "payloads": [],
+            "strings_count": 5,
+            "strings_sample": [
+              "commit already called",
+              "FragmentManager",
+              "Commit: ",
+              "FragmentManager",
+              "  "
+            ]
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/Fragment;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              6
+            ],
+            "name": "detach",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "disallowAddToBackStack",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "This transaction is already being added to the back stack"
+            ]
+          },
+          {
+            "descriptor": "(I Landroid/support/v4/app/Fragment; Ljava/lang/String; I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "doAddOp",
+            "payloads": [],
+            "strings_count": 6,
+            "strings_sample": [
+              "Can't change tag of fragment ",
+              ": was ",
+              " now ",
+              "Can't change container ID of fragment ",
+              ": was ",
+              " now "
+            ]
+          },
+          {
+            "descriptor": "(Ljava/lang/String; Ljava/io/FileDescriptor; Ljava/io/PrintWriter; [Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "dump",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String; Ljava/io/PrintWriter; Z)V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              0,
+              0,
+              1
+            ],
+            "name": "dump",
+            "payloads": [],
+            "strings_count": 35,
+            "strings_sample": [
+              "mName=",
+              " mIndex=",
+              " mCommitted=",
+              "mTransition=#",
+              " mTransitionStyle=#",
+              "mEnterAnim=#",
+              " mExitAnim=#",
+              "mPopEnterAnim=#"
+            ]
+          },
+          {
+            "descriptor": "()Ljava/lang/CharSequence;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getBreadCrumbShortTitle",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getBreadCrumbShortTitleRes",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Ljava/lang/CharSequence;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getBreadCrumbTitle",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getBreadCrumbTitleRes",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getId",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getName",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getTransition",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getTransitionStyle",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/Fragment;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              4
+            ],
+            "name": "hide",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "isAddToBackStackAllowed",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1,
+              0
+            ],
+            "name": "isEmpty",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Z)V",
+            "has_return": true,
+            "literals_count": 5,
+            "literals_sample": [
+              0,
+              0,
+              -1,
+              0,
+              1
+            ],
+            "name": "popFromBackStack",
+            "payloads": [],
+            "strings_count": 5,
+            "strings_sample": [
+              "FragmentManager",
+              "popFromBackStack: ",
+              "FragmentManager",
+              "  ",
+              "Unknown cmd: "
+            ]
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/Fragment;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              3
+            ],
+            "name": "remove",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I Landroid/support/v4/app/Fragment; Ljava/lang/String;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              2
+            ],
+            "name": "replace",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "Must use non-zero containerViewId"
+            ]
+          },
+          {
+            "descriptor": "(I Landroid/support/v4/app/Fragment;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "replace",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 4,
+            "literals_sample": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "name": "run",
+            "payloads": [],
+            "strings_count": 10,
+            "strings_sample": [
+              "FragmentManager",
+              "Run: ",
+              "addToBackStack() called after commit()",
+              "Unknown cmd: ",
+              "FragmentManager",
+              "OP_REPLACE: adding=",
+              " old=",
+              "FragmentManager"
+            ]
+          },
+          {
+            "descriptor": "(I)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "setBreadCrumbShortTitle",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/CharSequence;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "setBreadCrumbShortTitle",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "setBreadCrumbTitle",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/CharSequence;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "setBreadCrumbTitle",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I I I)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setCustomAnimations",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "setCustomAnimations",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setTransition",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setTransitionStyle",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/Fragment;)Landroid/support/v4/app/FragmentTransaction;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              5
+            ],
+            "name": "show",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              128
+            ],
+            "name": "toString",
+            "payloads": [],
+            "strings_count": 4,
+            "strings_sample": [
+              "BackStackEntry{",
+              " #",
+              " ",
+              "}"
+            ]
+          }
+        ],
+        "name": "Landroid/support/v4/app/BackStackRecord;"
+      },
+      {
+        "method_count": 5,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Parcel;)Landroid/support/v4/app/BackStackState;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "createFromParcel",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Parcel;)Ljava/lang/Object;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "createFromParcel",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)[Landroid/support/v4/app/BackStackState;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "newArray",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)[Ljava/lang/Object;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "newArray",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/BackStackState$1;"
+      },
+      {
+        "method_count": 6,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<clinit>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Parcel;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/FragmentManagerImpl; Landroid/support/v4/app/BackStackRecord;)V",
+            "has_return": true,
+            "literals_count": 5,
+            "literals_sample": [
+              0,
+              0,
+              0,
+              -1,
+              0
+            ],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "Not on back stack"
+            ]
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "describeContents",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/FragmentManagerImpl;)Landroid/support/v4/app/BackStackRecord;",
+            "has_return": true,
+            "literals_count": 5,
+            "literals_sample": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "name": "instantiate",
+            "payloads": [],
+            "strings_count": 7,
+            "strings_sample": [
+              "FragmentManager",
+              "Instantiate ",
+              " op #",
+              " base fragment #",
+              "FragmentManager",
+              "Instantiate ",
+              " set remove fragment #"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/os/Parcel; I)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "writeToParcel",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/BackStackState;"
+      },
+      {
+        "method_count": 25,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              1,
+              0,
+              -1
+            ],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "dismiss",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "dismissAllowingStateLoss",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Z)V",
+            "has_return": true,
+            "literals_count": 4,
+            "literals_sample": [
+              1,
+              0,
+              0,
+              -1
+            ],
+            "name": "dismissInternal",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Landroid/app/Dialog;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getDialog",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)Landroid/view/LayoutInflater;",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              24,
+              1
+            ],
+            "name": "getLayoutInflater",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "layout_inflater",
+              "layout_inflater"
+            ]
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getShowsDialog",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getTheme",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "isCancelable",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onActivityCreated",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "DialogFragment can not be attached to a container view",
+              "android:savedDialogState"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/app/Activity;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "onAttach",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/DialogInterface;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onCancel",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              1,
+              0,
+              -1
+            ],
+            "name": "onCreate",
+            "payloads": [],
+            "strings_count": 5,
+            "strings_sample": [
+              "android:style",
+              "android:theme",
+              "android:cancelable",
+              "android:showsDialog",
+              "android:backStackId"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)Landroid/app/Dialog;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onCreateDialog",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1,
+              0
+            ],
+            "name": "onDestroyView",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onDetach",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/DialogInterface;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onDismiss",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              -1
+            ],
+            "name": "onSaveInstanceState",
+            "payloads": [],
+            "strings_count": 6,
+            "strings_sample": [
+              "android:savedDialogState",
+              "android:style",
+              "android:theme",
+              "android:cancelable",
+              "android:showsDialog",
+              "android:backStackId"
+            ]
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "onStart",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onStop",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Z)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setCancelable",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Z)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setShowsDialog",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I)V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              2,
+              3,
+              16973913
+            ],
+            "name": "setStyle",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/FragmentManager; Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              1
+            ],
+            "name": "show",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/FragmentTransaction; Ljava/lang/String;)I",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              1
+            ],
+            "name": "show",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/DialogFragment;"
+      },
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "(Landroid/support/v4/app/Fragment;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)Landroid/view/View;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "findViewById",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "Fragment does not have a view"
+            ]
+          }
+        ],
+        "name": "Landroid/support/v4/app/Fragment$1;"
+      },
+      {
+        "method_count": 1,
+        "methods": [
+          {
+            "descriptor": "(Ljava/lang/String; Ljava/lang/Exception;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/Fragment$InstantiationException;"
+      },
+      {
+        "method_count": 5,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Parcel;)Landroid/support/v4/app/Fragment$SavedState;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "createFromParcel",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Parcel;)Ljava/lang/Object;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "createFromParcel",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)[Landroid/support/v4/app/Fragment$SavedState;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "newArray",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)[Ljava/lang/Object;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "newArray",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/Fragment$SavedState$1;"
+      },
+      {
+        "method_count": 5,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<clinit>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Parcel; Ljava/lang/ClassLoader;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "describeContents",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Parcel; I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "writeToParcel",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/Fragment$SavedState;"
+      },
+      {
+        "method_count": 95,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<clinit>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              1,
+              -1,
+              0
+            ],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String; Ljava/io/FileDescriptor; Ljava/io/PrintWriter; [Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "dump",
+            "payloads": [],
+            "strings_count": 38,
+            "strings_sample": [
+              "mFragmentId=#",
+              " mContainerId=#",
+              " mTag=",
+              "mState=",
+              " mIndex=",
+              " mWho=",
+              " mBackStackNesting=",
+              "mAdded="
+            ]
+          },
+          {
+            "descriptor": "(Ljava/lang/Object;)Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "equals",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Ljava/lang/String;)Landroid/support/v4/app/Fragment;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "findFragmentByWho",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Landroid/support/v4/app/FragmentActivity;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getActivity",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Landroid/os/Bundle;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getArguments",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Landroid/support/v4/app/FragmentManager;",
+            "has_return": true,
+            "literals_count": 4,
+            "literals_sample": [
+              5,
+              4,
+              2,
+              1
+            ],
+            "name": "getChildFragmentManager",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Landroid/support/v4/app/FragmentManager;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getFragmentManager",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getId",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)Landroid/view/LayoutInflater;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getLayoutInflater",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Landroid/support/v4/app/LoaderManager;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "getLoaderManager",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " not attached to Activity"
+            ]
+          },
+          {
+            "descriptor": "()Landroid/support/v4/app/Fragment;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getParentFragment",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Landroid/content/res/Resources;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getResources",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " not attached to Activity"
+            ]
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getRetainInstance",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I [Ljava/lang/Object;)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getString",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getString",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getTag",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Landroid/support/v4/app/Fragment;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getTargetFragment",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getTargetRequestCode",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)Ljava/lang/CharSequence;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getText",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getUserVisibleHint",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Landroid/view/View;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getView",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "hashCode",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              0,
+              0,
+              -1
+            ],
+            "name": "initState",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/Context; Ljava/lang/String; Landroid/os/Bundle;)Landroid/support/v4/app/Fragment;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "instantiate",
+            "payloads": [],
+            "strings_count": 9,
+            "strings_sample": [
+              "Unable to instantiate fragment ",
+              ": make sure class name exists, is public, and has an",
+              " empty constructor that is public",
+              "Unable to instantiate fragment ",
+              ": make sure class name exists, is public, and has an",
+              " empty constructor that is public",
+              "Unable to instantiate fragment ",
+              ": make sure class name exists, is public, and has an"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/content/Context; Ljava/lang/String;)Landroid/support/v4/app/Fragment;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "instantiate",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "instantiateChildFragmentManager",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1,
+              0
+            ],
+            "name": "isAdded",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "isDetached",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "isHidden",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1,
+              0
+            ],
+            "name": "isInBackStack",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "isInLayout",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "isRemoving",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "isResumed",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()Z",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1,
+              0
+            ],
+            "name": "isVisible",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onActivityCreated",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I Landroid/content/Intent;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onActivityResult",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/app/Activity;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onAttach",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/res/Configuration;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onConfigurationChanged",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/MenuItem;)Z",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "onContextItemSelected",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onCreate",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I Z I)Landroid/view/animation/Animation;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "onCreateAnimation",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/ContextMenu; Landroid/view/View; Landroid/view/ContextMenu$ContextMenuInfo;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onCreateContextMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/Menu; Landroid/view/MenuInflater;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onCreateOptionsMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/LayoutInflater; Landroid/view/ViewGroup; Landroid/os/Bundle;)Landroid/view/View;",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "onCreateView",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1,
+              0
+            ],
+            "name": "onDestroy",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onDestroyOptionsMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onDestroyView",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onDetach",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Z)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onHiddenChanged",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/app/Activity; Landroid/util/AttributeSet; Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onInflate",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onLowMemory",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/MenuItem;)Z",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "onOptionsItemSelected",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/Menu;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onOptionsMenuClosed",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onPause",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/Menu;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onPrepareOptionsMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onResume",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onSaveInstanceState",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1,
+              0
+            ],
+            "name": "onStart",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onStop",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/View; Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "onViewCreated",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              1
+            ],
+            "name": "onViewStateRestored",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "performActivityCreated",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " did not call through to super.onActivityCreated()"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/content/res/Configuration;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "performConfigurationChanged",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/MenuItem;)Z",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1,
+              0
+            ],
+            "name": "performContextItemSelected",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              0
+            ],
+            "name": "performCreate",
+            "payloads": [],
+            "strings_count": 3,
+            "strings_sample": [
+              "Fragment ",
+              " did not call through to super.onCreate()",
+              "android:support:fragments"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/view/Menu; Landroid/view/MenuInflater;)Z",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              1
+            ],
+            "name": "performCreateOptionsMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/LayoutInflater; Landroid/view/ViewGroup; Landroid/os/Bundle;)Landroid/view/View;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "performCreateView",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "performDestroy",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " did not call through to super.onDestroy()"
+            ]
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "performDestroyView",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " did not call through to super.onDestroyView()"
+            ]
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "performLowMemory",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/MenuItem;)Z",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1,
+              0
+            ],
+            "name": "performOptionsItemSelected",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/view/Menu;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "performOptionsMenuClosed",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "performPause",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " did not call through to super.onPause()"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/view/Menu;)Z",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              1
+            ],
+            "name": "performPrepareOptionsMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              1
+            ],
+            "name": "performReallyStop",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "performResume",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " did not call through to super.onResume()"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "performSaveInstanceState",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "android:support:fragments"
+            ]
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "performStart",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " did not call through to super.onStart()"
+            ]
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "performStop",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " did not call through to super.onStop()"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/view/View;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "registerForContextMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              0
+            ],
+            "name": "restoreViewState",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " did not call through to super.onViewStateRestored()"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setArguments",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "Fragment already active"
+            ]
+          },
+          {
+            "descriptor": "(Z)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setHasOptionsMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I Landroid/support/v4/app/Fragment;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setIndex",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              ":",
+              "android:fragment:"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/Fragment$SavedState;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "setInitialSavedState",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "Fragment already active"
+            ]
+          },
+          {
+            "descriptor": "(Z)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setMenuVisibility",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Z)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setRetainInstance",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "Can't retain fragements that are nested in other fragments"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/support/v4/app/Fragment; I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setTargetFragment",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Z)V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              4,
+              1,
+              0
+            ],
+            "name": "setUserVisibleHint",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/Intent;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              -1
+            ],
+            "name": "startActivity",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " not attached to Activity"
+            ]
+          },
+          {
+            "descriptor": "(Landroid/content/Intent; I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "startActivityForResult",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "Fragment ",
+              " not attached to Activity"
+            ]
+          },
+          {
+            "descriptor": "()Ljava/lang/String;",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              128,
+              125
+            ],
+            "name": "toString",
+            "payloads": [],
+            "strings_count": 3,
+            "strings_sample": [
+              " #",
+              " id=0x",
+              " "
+            ]
+          },
+          {
+            "descriptor": "(Landroid/view/View;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "unregisterForContextMenu",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/Fragment;"
+      },
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "(Landroid/support/v4/app/FragmentActivity;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/os/Message;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "handleMessage",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/FragmentActivity$1;"
+      },
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "(Landroid/support/v4/app/FragmentActivity;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)Landroid/view/View;",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "findViewById",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/FragmentActivity$2;"
+      },
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              3
+            ],
+            "name": "<clinit>",
+            "payloads": [
+              {
+                "element_width": 4,
+                "kind": "fill-array-data-payload",
+                "size": 3,
+                "values": [
+                  16842755,
+                  16842960,
+                  16842961
+                ]
+              }
+            ],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/FragmentActivity$FragmentTag;"
+      }
+    ],
+    "classes_with_payloads": [
+      {
+        "method_count": 2,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              3
+            ],
+            "name": "<clinit>",
+            "payloads": [
+              {
+                "element_width": 4,
+                "kind": "fill-array-data-payload",
+                "size": 3,
+                "values": [
+                  16842755,
+                  16842960,
+                  16842961
+                ]
+              }
+            ],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/app/FragmentActivity$FragmentTag;"
+      },
+      {
+        "method_count": 20,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 5,
+            "literals_sample": [
+              4,
+              1,
+              0,
+              16843660,
+              14
+            ],
+            "name": "<clinit>",
+            "payloads": [
+              {
+                "element_width": 4,
+                "kind": "fill-array-data-payload",
+                "size": 4,
+                "values": [
+                  16842804,
+                  16842901,
+                  16842904,
+                  16842927
+                ]
+              }
+            ],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/Context; Landroid/util/AttributeSet;)V",
+            "has_return": true,
+            "literals_count": 11,
+            "literals_sample": [
+              2,
+              0,
+              -1,
+              -1082130432,
+              0,
+              1,
+              3,
+              80
+            ],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/content/Context;)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/support/v4/view/PagerTitleStrip;)F",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "access$100",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "getMinHeight",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "getTextSpacing",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "onAttachedToWindow",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "PagerTitleStrip must be a direct child of a ViewPager."
+            ]
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              0
+            ],
+            "name": "onDetachedFromWindow",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Z I I I I)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              0,
+              1
+            ],
+            "name": "onLayout",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I)V",
+            "has_return": true,
+            "literals_count": 6,
+            "literals_sample": [
+              1073741824,
+              0,
+              1061997773,
+              -2147483648,
+              -2147483648,
+              1073741824
+            ],
+            "name": "onMeasure",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "Must measure with an exact width"
+            ]
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "requestLayout",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setGravity",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(F)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              1132396544,
+              16777215
+            ],
+            "name": "setNonPrimaryAlpha",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/widget/TextView;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setSingleLineAllCaps",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              16777215
+            ],
+            "name": "setTextColor",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I F)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setTextSize",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "setTextSpacing",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(Landroid/support/v4/view/PagerAdapter; Landroid/support/v4/view/PagerAdapter;)V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              0,
+              -1,
+              -1082130432
+            ],
+            "name": "updateAdapter",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I Landroid/support/v4/view/PagerAdapter;)V",
+            "has_return": true,
+            "literals_count": 7,
+            "literals_sample": [
+              1,
+              -2147483648,
+              0,
+              0,
+              0,
+              1061997773,
+              0
+            ],
+            "name": "updateText",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I F Z)V",
+            "has_return": true,
+            "literals_count": 5,
+            "literals_sample": [
+              1,
+              1056964608,
+              1065353216,
+              1065353216,
+              0
+            ],
+            "name": "updateTextPositions",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Landroid/support/v4/view/PagerTitleStrip;"
+      },
+      {
+        "method_count": 24,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              5
+            ],
+            "name": "<clinit>",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "foobar"
+            ]
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 4,
+            "literals_sample": [
+              10,
+              30,
+              100,
+              200
+            ],
+            "name": "<init>",
+            "payloads": [
+              {
+                "element_width": 4,
+                "kind": "fill-array-data-payload",
+                "size": 10,
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ]
+              }
+            ],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(D D)V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              10,
+              30,
+              5
+            ],
+            "name": "<init>",
+            "payloads": [
+              {
+                "element_width": 4,
+                "kind": "fill-array-data-payload",
+                "size": 10,
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ]
+              }
+            ],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              10,
+              30
+            ],
+            "name": "<init>",
+            "payloads": [
+              {
+                "element_width": 4,
+                "kind": "fill-array-data-payload",
+                "size": 10,
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ]
+              }
+            ],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I)I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              10
+            ],
+            "name": "foo",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I)I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              10
+            ],
+            "name": "foo2",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I)I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              10
+            ],
+            "name": "foo4",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I)I",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              10,
+              10
+            ],
+            "name": "foobis",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              500,
+              3
+            ],
+            "name": "go",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              " test_base(500, 3) "
+            ]
+          },
+          {
+            "descriptor": "(Landroid/os/Bundle;)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              2130903040,
+              1
+            ],
+            "name": "onCreate",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "this is a test ! 42"
+            ]
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "pouet",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 4,
+            "literals_sample": [
+              0,
+              10,
+              90,
+              10
+            ],
+            "name": "pouet2",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "test"
+            ]
+          },
+          {
+            "descriptor": "()I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              80
+            ],
+            "name": "pouet3",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              16
+            ],
+            "name": "test1",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              2,
+              5,
+              99
+            ],
+            "name": "testAccessField",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "test :"
+            ]
+          },
+          {
+            "descriptor": "(F)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "testCall1",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "k"
+            ]
+          },
+          {
+            "descriptor": "(J)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "testCall2",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              "k"
+            ]
+          },
+          {
+            "descriptor": "(Ltests/androguard/TestIfs;)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              3,
+              5
+            ],
+            "name": "testCalls",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 85,
+            "literals_sample": [
+              -4606056518893174784,
+              -4607182418800017408,
+              -4609434218613702656,
+              -4611686018427387904,
+              -4616189618054758400,
+              0,
+              4607182418800017408,
+              4611686018427387904
+            ],
+            "name": "testDouble",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(D)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              4621819117588971520,
+              4611686018427387904
+            ],
+            "name": "testLoop",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "testString",
+            "payloads": [],
+            "strings_count": 2,
+            "strings_sample": [
+              "foo",
+              "bar"
+            ]
+          },
+          {
+            "descriptor": "(I [J [Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "testVarArgs",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I C)V",
+            "has_return": true,
+            "literals_count": 8,
+            "literals_sample": [
+              3,
+              4,
+              122,
+              10,
+              5,
+              2,
+              10,
+              10
+            ],
+            "name": "testVars",
+            "payloads": [],
+            "strings_count": 1,
+            "strings_sample": [
+              " meh "
+            ]
+          },
+          {
+            "descriptor": "(I I)I",
+            "has_return": true,
+            "literals_count": 20,
+            "literals_sample": [
+              0,
+              -4604930618986332160,
+              -4606056518893174784,
+              -4607182418800017408,
+              -4609434218613702656,
+              -4611686018427387904,
+              -4616189618054758400,
+              0
+            ],
+            "name": "test_base",
+            "payloads": [],
+            "strings_count": 3,
+            "strings_sample": [
+              "VALUE = ",
+              " VALUE 2 = ",
+              "boom"
+            ]
+          }
+        ],
+        "name": "Ltests/androguard/TestActivity;"
+      },
+      {
+        "method_count": 7,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              5
+            ],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              5
+            ],
+            "name": "<init>",
+            "payloads": [
+              {
+                "element_width": 1,
+                "kind": "fill-array-data-payload",
+                "size": 5,
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "([B)V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              5
+            ],
+            "name": "testEmptyArrayByte",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              5
+            ],
+            "name": "testFullArrayByte",
+            "payloads": [
+              {
+                "element_width": 1,
+                "kind": "fill-array-data-payload",
+                "size": 5,
+                "values": [
+                  1,
+                  2,
+                  4,
+                  39,
+                  20
+                ]
+              }
+            ],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              5,
+              2,
+              40
+            ],
+            "name": "testInstanceInternArrayByte",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              2000000,
+              2
+            ],
+            "name": "testModifArrayByte",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          }
+        ],
+        "name": "Ltests/androguard/TestArr$ays;"
+      },
+      {
+        "method_count": 8,
+        "methods": [
+          {
+            "descriptor": "()V",
+            "has_return": true,
+            "literals_count": 0,
+            "literals_sample": [],
+            "name": "<init>",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)V",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              15,
+              4,
+              12
+            ],
+            "name": "testCatch1",
+            "payloads": [],
+            "strings_count": 4,
+            "strings_sample": [
+              "mmm",
+              "qqq",
+              "test",
+              "test2 "
+            ]
+          },
+          {
+            "descriptor": "(I)I",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              5,
+              3
+            ],
+            "name": "testException1",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I I)I",
+            "has_return": true,
+            "literals_count": 4,
+            "literals_sample": [
+              10,
+              0,
+              0,
+              5
+            ],
+            "name": "testException2",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I [I)I",
+            "has_return": true,
+            "literals_count": 3,
+            "literals_sample": [
+              0,
+              1337,
+              0
+            ],
+            "name": "testException3",
+            "payloads": [],
+            "strings_count": 0,
+            "strings_sample": []
+          },
+          {
+            "descriptor": "(I)I",
+            "has_return": true,
+            "literals_count": 1,
+            "literals_sample": [
+              15
+            ],
+            "name": "testException4",
+            "payloads": [],
+            "strings_count": 5,
+            "strings_sample": [
+              "end",
+              "runtime ",
+              "runtime ",
+              "exception e ",
+              "exception e "
+            ]
+          },
+          {
+            "descriptor": "([Ljava/lang/String;)V",
+            "has_return": true,
+            "literals_count": 7,
+            "literals_sample": [
+              9,
+              5,
+              10,
+              5,
+              10,
+              8,
+              7
+            ],
+            "name": "testExceptions",
+            "payloads": [
+              {
+                "element_width": 4,
+                "kind": "fill-array-data-payload",
+                "size": 10,
+                "values": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ]
+              }
+            ],
+            "strings_count": 8,
+            "strings_sample": [
+              "Result test1 : ",
+              "=================================",
+              "Result test2 : ",
+              "=================================",
+              "Result test3 : ",
+              "Result test3 : ",
+              "Result test3 : ",
+              "Result test2 : "
+            ]
+          },
+          {
+            "descriptor": "(I)V",
+            "has_return": true,
+            "literals_count": 2,
+            "literals_sample": [
+              15,
+              4
+            ],
+            "name": "testTry1",
+            "payloads": [],
+            "strings_count": 3,
+            "strings_sample": [
+              "lll",
+              "ppp",
+              "oupla"
+            ]
+          }
+        ],
+        "name": "Ltests/androguard/TestExceptions;"
+      }
+    ],
+    "method_count": 2291,
+    "methods_with_return": 2285,
+    "payload_count": 8
+  },
+  "find_methods": [
+    {
+      "count": 3600,
+      "count_external": 1000,
+      "count_internal": 2600,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    },
+    {
+      "count": 420,
+      "count_external": 93,
+      "count_internal": 327,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<init>"
+      }
+    },
+    {
+      "count": 45,
+      "count_external": 0,
+      "count_internal": 45,
+      "filter": {
+        "accessflags": ".*",
+        "classname": ".*",
+        "descriptor": ".*",
+        "methodname": "<clinit>"
+      }
+    },
+    {
+      "count": 129,
+      "count_external": 5,
+      "count_internal": 124,
+      "filter": {
+        "accessflags": ".*",
+        "classname": "Ltests/androguard/.*",
+        "descriptor": ".*",
+        "methodname": ".*"
+      }
+    }
+  ],
+  "input": "classes.dex",
+  "type": "dex",
+  "xref_summary": {
+    "field_xref_read_total": 3549,
+    "field_xref_write_total": 1225,
+    "method_xref_from_total": 6032,
+    "method_xref_to_total": 6032,
+    "string_pool_raw_sample_first": [
+      "",
+      "20",
+      "2020",
+      "20202020",
+      "202023"
+    ],
+    "string_pool_raw_sample_last": [
+      "7a737475",
+      "7a767778",
+      "7a7a",
+      "7d",
+      "7d7d"
+    ],
+    "string_pool_raw_sha256": "af968e07396fbdbcdec85beb61cc8cab0a5ece91a4cf82cee12d6f2ffbc1c108",
+    "string_pool_size": 4329
+  }
+}

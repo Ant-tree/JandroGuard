@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="BytecodeUtil Tests" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.013">
+  <properties/>
+  <testcase name="Many array dimensions with no package" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.001"/>
+  <testcase name="Reject dotted name" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.001"/>
+  <testcase name="Reject name with dots and L prefix but no proper format" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.001"/>
+  <testcase name="Reject array with dots" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.001"/>
+  <testcase name="Empty class and package: L;" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.0"/>
+  <testcase name="Long package name" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.0"/>
+  <testcase name="Reject plain name without L prefix and ; suffix" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.0"/>
+  <testcase name="No package: LFoobar;" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.0"/>
+  <testcase name="Multi-dimensional array: [[Ljava/lang/Object;" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.0"/>
+  <testcase name="Reject array dotted with semicolon" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.0"/>
+  <testcase name="Reject dotted with semicolon but no L" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.0"/>
+  <testcase name="Array class name: [Ljava/lang/Object;" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.001"/>
+  <testcase name="Standard class name: Ljava/lang/Object;" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.0"/>
+  <testcase name="Many array dimensions" classname="com.jandroguard.core.dex.BytecodeUtilTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

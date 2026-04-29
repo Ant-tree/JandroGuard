@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.jandroguard.core.mutf8.Mutf8Test" tests="38" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.015">
+  <properties/>
+  <testcase name="testEncode_surrogatePair_emoji()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.001"/>
+  <testcase name="testDecode_incompleteTwoByteSequence()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_twoByteSequence()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.001"/>
+  <testcase name="testEncode_and_Decode_consistency()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_nullStringParameter()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_surrogatePair_cjk()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_withOffset()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_threeByteUtf8()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_nullCharacterInMiddle()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_maxUnicodeValue()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_multipleCharacters()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_maxUnicodeValue()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testRoundTrip_surrogatePair()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_multipleNullCharacters()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.001"/>
+  <testcase name="testEncode_threeByteChar()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_singleAscii()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.001"/>
+  <testcase name="testDecode_ascii()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testRoundTrip_unicode()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_nullByte()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_surrogatePair_emoji()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_emptyByteArray()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_offsetAndLength()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testRoundTrip_ascii()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_surrogatePair_cjk()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_incompleteThreeByteSequence()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testRoundTrip_mixedContent()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_multipleCharacters()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_ascii()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_nullChar()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_singleAscii()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_longString()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.001"/>
+  <testcase name="testEncode_chineseMandarin()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_nullByteArrayParameterWithOffset()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_latinExtended()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.001"/>
+  <testcase name="testDecode_allAsciiRange()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testDecode_nullByteArrayParameter()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <testcase name="testEncode_emptyString()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.001"/>
+  <testcase name="testRoundTrip_withNull()" classname="com.jandroguard.core.mutf8.Mutf8Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
