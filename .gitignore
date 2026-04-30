@@ -3,4 +3,4 @@
 *.gml
 *.log
 build/
-
+src/test/resources/parity-corpus/*.json
