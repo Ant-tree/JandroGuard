@@ -639,8 +639,15 @@ abstract class AbstractParityTest {
                     int dataStart = i + 8;
                     long dataLen = size * elementWidth;
                     if (dataStart + dataLen > raw.length) break;
-                    List<Double> values = new ArrayList<>((int) size);
-                    for (long n = 0; n < size; n++) {
+                    // Match the python generator's safety cap: only the
+                    // first VALUES_SAMPLE_LIMIT elements are spelled out;
+                    // beyond that the entry carries a {values_truncated:
+                    // true, values_sha256: hex} marker so giant inline
+                    // byte-array blobs don't blow the JSON past 4 GB.
+                    final int VALUES_SAMPLE_LIMIT = 64;
+                    int sampleN = (int) Math.min(size, VALUES_SAMPLE_LIMIT);
+                    List<Double> values = new ArrayList<>(sampleN);
+                    for (long n = 0; n < sampleN; n++) {
                         long v = 0;
                         for (int b = 0; b < elementWidth; b++) {
                             v |= ((long) (raw[dataStart + (int) (n * elementWidth) + b] & 0xff))
@@ -649,13 +656,46 @@ abstract class AbstractParityTest {
                         if (elementWidth == 1 && (v & 0x80) != 0) v |= ~0xffL;
                         if (elementWidth == 2 && (v & 0x8000) != 0) v |= ~0xffffL;
                         if (elementWidth == 4 && (v & 0x80000000L) != 0) v |= ~0xffffffffL;
-                        values.add((double) v);
+                        // For 8-byte payload elements python keeps the
+                        // value unsigned (its int type is arbitrary
+                        // precision and the loop never sign-extends past
+                        // element_width 4).  Java's primitive long is
+                        // signed, so a top-bit-set 8-byte payload comes
+                        // out as a large negative – the parity test then
+                        // saw {expected: 1.3859e19, actual: -4.587e18}
+                        // that differ by exactly 2^64.  Convert to the
+                        // unsigned double representation only for
+                        // element_width 8 to match python.
+                        double dv;
+                        if (elementWidth == 8) {
+                            dv = (double) (v >>> 1) * 2.0 + (v & 1L);
+                        } else {
+                            dv = (double) v;
+                        }
+                        values.add(dv);
                     }
                     Map<String, Object> payload = new LinkedHashMap<>();
                     payload.put("element_width", (double) elementWidth);
                     payload.put("kind", "fill-array-data-payload");
                     payload.put("size", (double) size);
                     payload.put("values", values);
+                    if (size > VALUES_SAMPLE_LIMIT) {
+                        payload.put("values_truncated", Boolean.TRUE);
+                        try {
+                            java.security.MessageDigest md =
+                                    java.security.MessageDigest.getInstance("SHA-256");
+                            md.update(raw, dataStart, (int) dataLen);
+                            byte[] h = md.digest();
+                            StringBuilder sb = new StringBuilder(h.length * 2);
+                            for (byte b : h) {
+                                sb.append(String.format(
+                                        java.util.Locale.ROOT, "%02x", b & 0xFF));
+                            }
+                            payload.put("values_sha256", sb.toString());
+                        } catch (java.security.NoSuchAlgorithmException nse) {
+                            throw new AssertionError("SHA-256 missing", nse);
+                        }
+                    }
                     payloads.add(payload);
                     long payloadBytes = 8 + dataLen;
                     if ((payloadBytes & 1) != 0) payloadBytes++;

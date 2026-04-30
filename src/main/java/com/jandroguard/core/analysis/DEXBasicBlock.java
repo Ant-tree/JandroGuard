@@ -170,6 +170,18 @@ public class DEXBasicBlock {
         return specialIns.get(idx);
     }
 
+    /**
+     * Set the payload instruction associated with a fill-array-data /
+     * packed-switch / sparse-switch at byte offset {@code idx}.  Mirrors
+     * Python's {@code DVMBasicMethodBlock.push}'s effect of populating
+     * {@code self.special_ins[idx] = code.get_ins_off(idx + ref_off*2)}.
+     * Pulled out of {@link #push} because the resolution needs the
+     * method-wide offset map, which only the caller has.
+     */
+    public void setSpecialIns(int idx, Instruction payload) {
+        if (payload != null) specialIns.put(idx, payload);
+    }
+
     // ---- Exception ----
 
     public ExceptionAnalysis getExceptionAnalysis() {

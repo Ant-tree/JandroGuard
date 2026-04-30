@@ -119,10 +119,26 @@ final class ArscCommand implements Subcommand {
         } else if (idStr != null) {
             int id = parseInt(idStr);
             List<Map.Entry<ARSCResTableConfig, ARSCResTableEntry>> configs = parser.getResConfigs(id);
-            body.append(String.format("resource 0x%08x – %d config(s)%n", id, configs.size()));
-            for (Map.Entry<ARSCResTableConfig, ARSCResTableEntry> e : configs) {
-                body.append("  ").append(describeConfig(e.getKey())).append(" → ")
-                    .append(e.getValue()).append('\n');
+            if (configs.isEmpty()) {
+                body.append("Specified resource was not found!\n");
+            } else {
+                // Mirrors python `androguard arsc --id`:
+                //   @<id> resolves to '<name>'
+                //
+                //   <qualifier> = '<value>'
+                //   ...
+                ARSCResTableEntry first = configs.get(0).getValue();
+                body.append(String.format("@%08x resolves to '%s'%n%n", id, first.getValue()));
+                for (Map.Entry<ARSCResTableConfig, ARSCResTableEntry> e : configs) {
+                    ARSCResTableConfig cfg = e.getKey();
+                    String qualifier = (cfg == null || cfg.isDefault())
+                            ? "<default>"
+                            : cfg.getQualifier();
+                    body.append(qualifier)
+                        .append(" = '")
+                        .append(e.getValue().getKeyData())
+                        .append("'\n");
+                }
             }
         } else {
             // Default: a structural dump (package / locale / type / count).

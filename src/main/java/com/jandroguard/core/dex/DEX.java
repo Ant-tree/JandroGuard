@@ -139,7 +139,7 @@ public class DEX {
                 if (m.getCodeOff() != 0) {
                     try {
                         reader.seek(m.getCodeOff());
-                        DalvikCode code = new DalvikCode(reader);
+                        DalvikCode code = new DalvikCode(reader, cm);
                         m.setCode(code);
                     } catch (Exception e) {
                         logger.warn("Failed to parse code for method at offset 0x{}: {}",

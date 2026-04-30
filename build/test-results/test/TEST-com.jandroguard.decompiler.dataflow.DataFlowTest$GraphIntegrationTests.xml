@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Graph Integration Tests" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.007">
-  <properties/>
-  <testcase name="Linear graph: a -&gt; b -&gt; c with simple assignments" classname="com.jandroguard.decompiler.dataflow.DataFlowTest$GraphIntegrationTests" time="0.005"/>
-  <testcase name="Loop graph: variable redefined in loop body" classname="com.jandroguard.decompiler.dataflow.DataFlowTest$GraphIntegrationTests" time="0.0"/>
-  <testcase name="Diamond graph: if-then-else merging" classname="com.jandroguard.decompiler.dataflow.DataFlowTest$GraphIntegrationTests" time="0.001"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

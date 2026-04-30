@@ -21,6 +21,7 @@ public final class Main {
     /** Subcommand registry: token → handler.  Order = help-text order. */
     private static final Map<String, Subcommand> COMMANDS = new LinkedHashMap<>();
     static {
+        COMMANDS.put("apk",         new ApkCommand());
         COMMANDS.put("apkid",       new ApkidCommand());
         COMMANDS.put("arsc",        new ArscCommand());
         COMMANDS.put("axml",        new AxmlCommand());

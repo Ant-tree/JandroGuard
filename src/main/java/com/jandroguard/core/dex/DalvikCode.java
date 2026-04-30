@@ -1,7 +1,9 @@
 package com.jandroguard.core.dex;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Represents a code_item in the DEX file.
@@ -22,8 +24,19 @@ public class DalvikCode {
 
     // Try/catch data (parsed if triesSize > 0)
     private TryItem[] tries;
+    /**
+     * encoded_catch_handler_list parsed result.  Keyed by the
+     * byte-offset from the start of the list (which is what
+     * {@link TryItem#getHandlerOff()} stores).  {@code null} when no
+     * tries exist.
+     */
+    private Map<Integer, EncodedCatchHandler> handlersByOffset;
 
     public DalvikCode(DexReader reader) {
+        this(reader, null);
+    }
+
+    public DalvikCode(DexReader reader, ClassManager cm) {
         this.offset = reader.position();
 
         this.registersSize = reader.readUShort();
@@ -47,8 +60,51 @@ public class DalvikCode {
             for (int i = 0; i < triesSize; i++) {
                 tries[i] = new TryItem(reader);
             }
-            // TODO: parse encoded_catch_handler_list after try items
+            // The encoded_catch_handler_list immediately follows the
+            // try_item array.  Each handler's byte-offset is recorded
+            // relative to the list start so TryItem.handlerOff can be
+            // resolved with a single map lookup.
+            this.handlersByOffset = parseHandlerList(reader, cm);
         }
+    }
+
+    /**
+     * Parse the encoded_catch_handler_list:
+     * <pre>
+     *   uleb128 size;
+     *   encoded_catch_handler list[size];
+     * </pre>
+     * where each handler is
+     * <pre>
+     *   sleb128 handlersSize;     // negative => has catch_all_addr
+     *   encoded_type_addr_pair[abs(handlersSize)];
+     *   uleb128 catch_all_addr;   // only if handlersSize <= 0
+     * </pre>
+     * Mirrors python {@code DalvikCode._handler_data} parsing.
+     */
+    private static Map<Integer, EncodedCatchHandler> parseHandlerList(
+            DexReader reader, ClassManager cm) {
+        int listStart = reader.position();
+        int count = reader.readULEB128();
+        Map<Integer, EncodedCatchHandler> out = new HashMap<>();
+        for (int i = 0; i < count; i++) {
+            int relOff = reader.position() - listStart;
+            int handlersSize = reader.readSLEB128();
+            int realCount = Math.abs(handlersSize);
+            List<TypeAddrPair> handlers = new ArrayList<>(realCount);
+            for (int j = 0; j < realCount; j++) {
+                int typeIdx = reader.readULEB128();
+                int addr    = reader.readULEB128();
+                String typeName = (cm != null) ? cm.getType(typeIdx) : null;
+                handlers.add(new TypeAddrPair(typeName, typeIdx, addr));
+            }
+            int catchAllAddr = -1;
+            if (handlersSize <= 0) {
+                catchAllAddr = reader.readULEB128();
+            }
+            out.put(relOff, new EncodedCatchHandler(handlers, catchAllAddr));
+        }
+        return out;
     }
 
     // --- Getters ---
@@ -61,6 +117,17 @@ public class DalvikCode {
     public int getInsnsSize() { return insnsSize; }
     public byte[] getBytecode() { return bytecode; }
     public TryItem[] getTries() { return tries; }
+
+    /**
+     * Look up the parsed encoded_catch_handler entry that
+     * {@code tryItem.getHandlerOff()} points to.  Returns
+     * {@code null} when the method has no tries or the offset
+     * doesn't match any handler entry (malformed dex).
+     */
+    public EncodedCatchHandler getHandler(int handlerOff) {
+        if (handlersByOffset == null) return null;
+        return handlersByOffset.get(handlerOff);
+    }
 
     public int getOffset() { return offset; }
     public void setOffset(int offset) { this.offset = offset; }
@@ -113,5 +180,43 @@ public class DalvikCode {
         public int getStartAddr() { return startAddr; }
         public int getInsnCount() { return insnCount; }
         public int getHandlerOff() { return handlerOff; }
+    }
+
+    /**
+     * One {@code encoded_type_addr_pair} – a single typed catch
+     * handler.  {@link #typeName} is resolved against the
+     * {@link ClassManager} at parse time when one is supplied; falls
+     * back to {@code null} otherwise so callers can still pretty-print
+     * via the type index.
+     */
+    public static final class TypeAddrPair {
+        private final String typeName;
+        private final int typeIdx;
+        private final int addr;
+        public TypeAddrPair(String typeName, int typeIdx, int addr) {
+            this.typeName = typeName;
+            this.typeIdx = typeIdx;
+            this.addr = addr;
+        }
+        public String getTypeName() { return typeName; }
+        public int getTypeIdx()    { return typeIdx;  }
+        public int getAddr()       { return addr;     }
+    }
+
+    /**
+     * One {@code encoded_catch_handler} entry: a list of typed
+     * handlers plus an optional catch-all address (uleb128, present
+     * only when the original {@code handlersSize} field was {@code <= 0}).
+     */
+    public static final class EncodedCatchHandler {
+        private final List<TypeAddrPair> handlers;
+        /** Catch-all address, or {@code -1} if absent. */
+        private final int catchAllAddr;
+        public EncodedCatchHandler(List<TypeAddrPair> handlers, int catchAllAddr) {
+            this.handlers = handlers;
+            this.catchAllAddr = catchAllAddr;
+        }
+        public List<TypeAddrPair> getHandlers() { return handlers; }
+        public int getCatchAllAddr()           { return catchAllAddr; }
     }
 }

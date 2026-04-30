@@ -362,12 +362,30 @@ def _walk_payloads(bytecode: bytes) -> List[Dict[str, Any]]:
                 if element_width == 4 and (v & 0x80000000):
                     v |= ~0xFFFFFFFF
                 values.append(v)
-            result.append({
+            # Some APKs embed multi-megabyte byte-array blobs (icons,
+            # resources, native data) inline as fill-array-data, which
+            # historically caused this list to balloon to hundreds of
+            # millions of entries and blew the parity JSON past the
+            # 4 GB mark – breaking Gson and exhausting the disk.
+            # Cap to a small sample plus a deterministic full-data hash
+            # so the marker still detects content drift but the JSON
+            # stays bounded.
+            VALUES_SAMPLE_LIMIT = 64
+            entry: Dict[str, Any] = {
                 "kind": "fill-array-data-payload",
                 "element_width": element_width,
                 "size": size,
-                "values": values,
-            })
+                "values": values if size <= VALUES_SAMPLE_LIMIT else values[:VALUES_SAMPLE_LIMIT],
+            }
+            if size > VALUES_SAMPLE_LIMIT:
+                # Hash the original bytes so two payloads with the same
+                # length but different content still diverge.  Using the
+                # raw payload bytes keeps the value identical regardless
+                # of element_width quirks.
+                entry["values_truncated"] = True
+                entry["values_sha256"] = hashlib.sha256(
+                    bytes(bytecode[data_start : data_start + data_len])).hexdigest()
+            result.append(entry)
             payload_bytes = 8 + data_len
             if payload_bytes & 1:
                 payload_bytes += 1
@@ -535,6 +553,159 @@ def _ground_truth_for(path: str) -> Dict[str, Any]:
             "providers": sorted(apk.get_providers() or []),
             "libraries": sorted(apk.get_libraries() or []),
         }
+        out["apk_api"] = _collect_apk_api(apk)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Comprehensive APK-method ("apk_api") snapshot.
+#
+# Goal: call every public no-arg method on AndroGuard's APK object that has a
+# JSON-serialisable, deterministic return, and capture the result so the Java
+# parity test can verify JandroGuard returns the same shape.  Bytes-typed
+# returns are reduced to SHA-256 hex digests so the JSON stays small.
+#
+# Methods that take arguments, return parser objects, or are side-effecting
+# (parse_v2_v3_signature etc.) are deliberately omitted; if a regression in
+# one of them surfaces, it should be added explicitly with the right args.
+# ---------------------------------------------------------------------------
+
+
+def _sha256_hex(data: Optional[bytes]) -> Optional[str]:
+    if data is None:
+        return None
+    if not isinstance(data, (bytes, bytearray)):
+        return None
+    return hashlib.sha256(bytes(data)).hexdigest()
+
+
+def _sha256_list(seq: Optional[Iterable[Any]]) -> List[Optional[str]]:
+    if seq is None:
+        return []
+    out: List[Optional[str]] = []
+    for item in seq:
+        if isinstance(item, (bytes, bytearray)):
+            out.append(_sha256_hex(item))
+        else:
+            out.append(None)
+    return out
+
+
+def _maybe_call(apk: Any, name: str) -> Any:
+    """Resolve `name` on `apk` and invoke it.  If the attribute is missing
+    (older androguard), the call raises, or returns garbage we record a
+    {"__missing__": ...} / {"__error__": ...} marker.  The Java parity
+    test treats both markers as "skip".
+    """
+    if not hasattr(apk, name):
+        return {"__missing__": name}
+    fn = getattr(apk, name)
+    if not callable(fn):
+        return {"__missing__": name + " (not callable)"}
+    try:
+        return fn()
+    except Exception as exc:  # noqa: BLE001 – best-effort, keep going
+        return {"__error__": type(exc).__name__, "message": str(exc)[:200]}
+
+
+def _is_marker(v: Any) -> bool:
+    return isinstance(v, dict) and ("__missing__" in v or "__error__" in v)
+
+
+def _collect_apk_api(apk: Any) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+
+    # Scalar / boolean accessors -------------------------------------------------
+    scalar_methods = [
+        "is_valid_APK",
+        "get_filename",
+        "get_package",
+        "get_androidversion_code",
+        "get_androidversion_name",
+        "get_min_sdk_version",
+        "get_max_sdk_version",
+        "get_target_sdk_version",
+        "get_effective_target_sdk_version",
+        "get_main_activity",
+        "is_wearable",
+        "is_leanback",
+        "is_signed",
+        "is_signed_v1",
+        "is_signed_v2",
+        "is_signed_v3",
+        # is_signed_v31 was added in androguard 4.x; the helper records a
+        # {"__missing__": ...} marker on older versions so the snapshot
+        # still completes.
+        "is_signed_v31",
+        "has_duplicate_apk_signature_ids",
+        "is_multidex",
+        "get_signature_name",
+        # `get_app_name()` triggers the resource-resolution path the
+        # MUTF-8 + getKeyData fixes both touched.  Capture it here so a
+        # regression on either becomes a parity-test failure.
+        "get_app_name",
+    ]
+    for name in scalar_methods:
+        out[name] = _maybe_call(apk, name)
+
+    # Sorted-list accessors ------------------------------------------------------
+    list_methods = [
+        "get_files",
+        "get_dex_names",
+        "get_activities",
+        "get_services",
+        "get_receivers",
+        "get_providers",
+        "get_libraries",
+        "get_features",
+        "get_permissions",
+        "get_declared_permissions",
+        "get_signature_names",
+    ]
+    for name in list_methods:
+        v = _maybe_call(apk, name)
+        if _is_marker(v):
+            out[name] = v
+        else:
+            out[name] = sorted(v or [])
+
+    # Set accessors (sorted to a list) -------------------------------------------
+    for name in ("get_main_activities",):
+        v = _maybe_call(apk, name)
+        if _is_marker(v):
+            out[name] = v
+        else:
+            out[name] = sorted(v or [])
+
+    # Bytes accessors – stored as SHA-256 hex so the JSON stays small ------------
+    for name in ("get_raw", "get_dex", "get_signature"):
+        v = _maybe_call(apk, name)
+        if _is_marker(v):
+            out[name + "_sha256"] = v
+        elif isinstance(v, (bytes, bytearray)):
+            out[name + "_sha256"] = _sha256_hex(bytes(v))
+        else:
+            out[name + "_sha256"] = None
+
+    for name in ("get_all_dex", "get_signatures",
+                 "get_certificates_der_v2", "get_certificates_der_v3",
+                 "get_certificates_der_v31",
+                 "get_public_keys_der_v2", "get_public_keys_der_v3",
+                 "get_public_keys_der_v31"):
+        v = _maybe_call(apk, name)
+        if _is_marker(v):
+            out[name + "_sha256"] = v
+        else:
+            out[name + "_sha256"] = _sha256_list(v or [])
+
+    # files_crc32 returns a {filename: crc} dict – serialise sorted by key.
+    v = _maybe_call(apk, "get_files_crc32")
+    if _is_marker(v):
+        out["get_files_crc32"] = v
+    else:
+        crc = v or {}
+        out["get_files_crc32"] = {k: crc[k] for k in sorted(crc)}
+
     return out
 
 

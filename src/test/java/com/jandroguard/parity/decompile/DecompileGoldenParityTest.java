@@ -47,8 +47,14 @@ class DecompileGoldenParityTest {
 
     private static final Path APK_DIR = Path.of("src/test/resources/data/APK");
     private static final Path GOLDEN_DIR = Path.of("src/test/resources/decompile-golden");
+    /**
+     * Default is strict now that the golden corpus is at 100% parity:
+     * any line drift fails the build.  Pass
+     * {@code -DdecompileGoldenStrict=false} to fall back to the old
+     * fail-soft mode while iterating on a stubborn case.
+     */
     private static final boolean STRICT =
-            Boolean.parseBoolean(System.getProperty("decompileGoldenStrict", "false"));
+            Boolean.parseBoolean(System.getProperty("decompileGoldenStrict", "true"));
 
     /** A single (fixture, expected-class-file) pair. */
     static final class Case {
@@ -126,15 +132,73 @@ class DecompileGoldenParityTest {
         // the DEX class descriptor "L<simple>;" or any class whose simple
         // name (last "/" segment) equals our golden filename.
         ClassAnalysis target = findClass(jg, c.className);
-        String actual = target == null ? "" : jg.decompileClass(target);
+        String actual = (target == null) ? "" : jg.decompileClass(target);
         String expected = Files.readString(c.goldenPath, StandardCharsets.UTF_8);
 
         DiffStats stats = lineDiff(expected, actual);
         recordCase(c, stats, target == null);
 
+        // When the case isn't a perfect match yet, print the offending
+        // lines so the next milestone has a concrete punch list to work
+        // against.  Toggle off via -DdecompileGoldenSilent=true once we
+        // hit 100% across the board.
+        boolean silent = Boolean.parseBoolean(
+                System.getProperty("decompileGoldenSilent", "false"));
+        if (!silent && stats.pctMatching() < 100.0) {
+            printMissingLines(c, expected, actual);
+        }
+
         if (STRICT && stats.pctMatching() < 100.0) {
             fail("Strict-mode mismatch: " + c + " (" + stats + ")"
                  + (target == null ? " [class not found in JandroGuard analysis]" : ""));
+        }
+    }
+
+    /**
+     * Surface the un-matched lines (golden minus actual, and actual
+     * minus golden) so we can see exactly what the next port milestone
+     * needs to touch.  The two bags are filtered through a multiset
+     * subtraction so duplicates count properly.
+     */
+    private static void printMissingLines(Case c, String expected, String actual) {
+        Map<String, Integer> exp = bagLines(expected);
+        Map<String, Integer> act = bagLines(actual);
+
+        List<String> missing = subtractBags(exp, act);
+        List<String> extra   = subtractBags(act, exp);
+
+        int cap = 12;
+        System.out.printf(Locale.ROOT, "    [%s] missing (in golden, not in actual):%n", c);
+        printCapped(missing, cap);
+        System.out.printf(Locale.ROOT, "    [%s] extra   (in actual, not in golden):%n", c);
+        printCapped(extra, cap);
+    }
+
+    private static Map<String, Integer> bagLines(String s) {
+        Map<String, Integer> bag = new HashMap<>();
+        for (String line : s.split("\\R", -1)) {
+            bag.merge(line, 1, Integer::sum);
+        }
+        return bag;
+    }
+
+    private static List<String> subtractBags(Map<String, Integer> a, Map<String, Integer> b) {
+        List<String> diff = new ArrayList<>();
+        for (Map.Entry<String, Integer> e : a.entrySet()) {
+            int aCount = e.getValue();
+            int bCount = b.getOrDefault(e.getKey(), 0);
+            for (int i = bCount; i < aCount; i++) diff.add(e.getKey());
+        }
+        return diff;
+    }
+
+    private static void printCapped(List<String> lines, int cap) {
+        int n = Math.min(lines.size(), cap);
+        for (int i = 0; i < n; i++) {
+            System.out.printf(Locale.ROOT, "      | %s%n", lines.get(i));
+        }
+        if (lines.size() > cap) {
+            System.out.printf(Locale.ROOT, "      | ... %d more%n", lines.size() - cap);
         }
     }
 

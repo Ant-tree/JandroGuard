@@ -1,4 +1,79 @@
 {
+  "apk_api": {
+    "get_activities": [],
+    "get_all_dex_sha256": [
+      "a8f8a64d5032664a872bfd246f4c75da79f12188b9654cb260b02d378792edfa",
+      "e6093ac38f03df0559c1c774a79ca710067a2bf91993305bd8d4185c4c25c610"
+    ],
+    "get_androidversion_code": {
+      "__error__": "KeyError",
+      "message": "'Code'"
+    },
+    "get_androidversion_name": {
+      "__error__": "KeyError",
+      "message": "'Name'"
+    },
+    "get_app_name": "",
+    "get_certificates_der_v2_sha256": [],
+    "get_certificates_der_v31_sha256": {
+      "__missing__": "get_certificates_der_v31"
+    },
+    "get_certificates_der_v3_sha256": [],
+    "get_declared_permissions": [],
+    "get_dex_names": [
+      "classes.dex",
+      "classes2.dex"
+    ],
+    "get_dex_sha256": "a8f8a64d5032664a872bfd246f4c75da79f12188b9654cb260b02d378792edfa",
+    "get_effective_target_sdk_version": 1,
+    "get_features": [],
+    "get_filename": "raw_apk_sha256:b91263e9232c35a01a001b4e7dfb7094494b075c243308d768ff2a459754e79b",
+    "get_files": [
+      "META-INF/MANIFEST.MF",
+      "classes.dex",
+      "classes2.dex"
+    ],
+    "get_files_crc32": {
+      "META-INF/MANIFEST.MF": 1832089648,
+      "classes.dex": 2206214526,
+      "classes2.dex": 2774492694
+    },
+    "get_libraries": [],
+    "get_main_activities": [],
+    "get_main_activity": null,
+    "get_max_sdk_version": null,
+    "get_min_sdk_version": null,
+    "get_package": "",
+    "get_permissions": [],
+    "get_providers": [],
+    "get_public_keys_der_v2_sha256": [],
+    "get_public_keys_der_v31_sha256": {
+      "__missing__": "get_public_keys_der_v31"
+    },
+    "get_public_keys_der_v3_sha256": [],
+    "get_raw_sha256": "b91263e9232c35a01a001b4e7dfb7094494b075c243308d768ff2a459754e79b",
+    "get_receivers": [],
+    "get_services": [],
+    "get_signature_name": null,
+    "get_signature_names": [],
+    "get_signature_sha256": null,
+    "get_signatures_sha256": [],
+    "get_target_sdk_version": null,
+    "has_duplicate_apk_signature_ids": {
+      "__missing__": "has_duplicate_apk_signature_ids"
+    },
+    "is_leanback": false,
+    "is_multidex": true,
+    "is_signed": false,
+    "is_signed_v1": false,
+    "is_signed_v2": false,
+    "is_signed_v3": false,
+    "is_signed_v31": {
+      "__missing__": "is_signed_v31"
+    },
+    "is_valid_APK": false,
+    "is_wearable": false
+  },
   "apk_metadata": {
     "activities": [],
     "libraries": [],

@@ -356,6 +356,127 @@ public class Instruction {
     public int getRefIndex() { return refIndex; }
 
     /**
+     * For {@code fill-array-data-payload} (op 0x0300): the per-element
+     * width in bytes (1 / 2 / 4 / 8).  Mirrors python's {@code value.element_width}.
+     * @return element width, or {@code -1} if not a fill-array payload.
+     */
+    public int getElementWidth() {
+        if (opValue != 0x0300 || rawBytes == null || rawBytes.length < 4) return -1;
+        return (rawBytes[2] & 0xFF) | ((rawBytes[3] & 0xFF) << 8);
+    }
+
+    /**
+     * For {@code fill-array-data-payload} (op 0x0300): the number of
+     * elements.  Mirrors python's {@code value.size}.
+     * @return element count, or {@code -1} if not a fill-array payload.
+     */
+    public int getElementCount() {
+        if (opValue != 0x0300 || rawBytes == null || rawBytes.length < 8) return -1;
+        return (rawBytes[4] & 0xFF)
+                | ((rawBytes[5] & 0xFF) << 8)
+                | ((rawBytes[6] & 0xFF) << 16)
+                | ((rawBytes[7] & 0xFF) << 24);
+    }
+
+    /**
+     * For {@code fill-array-data-payload} (op 0x0300): the raw element
+     * bytes that follow the 8-byte header.  Mirrors python's
+     * {@code value.getData()}.
+     */
+    public byte[] getData() {
+        if (opValue != 0x0300 || rawBytes == null || rawBytes.length <= 8) {
+            return new byte[0];
+        }
+        return Arrays.copyOfRange(rawBytes, 8, rawBytes.length);
+    }
+
+    /**
+     * For {@code packed-switch-payload} (op 0x0100) and
+     * {@code sparse-switch-payload} (op 0x0200): the per-case target
+     * offsets in payload order (raw 16-bit code-unit values, the way
+     * the dex stores them).  Mirrors python's
+     * {@code PackedSwitch.get_targets()} / {@code SparseSwitch.get_targets()}.
+     *
+     * <p>Returns an empty array for any other opcode.</p>
+     */
+    public int[] getSwitchTargets() {
+        if (rawBytes == null) return new int[0];
+        if (opValue == 0x0100) {
+            // packed: ident(2) | size(2) | first_key(4) | targets(4 * size)
+            if (rawBytes.length < 8) return new int[0];
+            int size = (rawBytes[2] & 0xFF) | ((rawBytes[3] & 0xFF) << 8);
+            int avail = (rawBytes.length - 8) / 4;
+            int n = Math.min(size, avail);
+            int[] out = new int[n];
+            for (int i = 0; i < n; i++) {
+                out[i] = readInt32LE(8 + 4 * i);
+            }
+            return out;
+        }
+        if (opValue == 0x0200) {
+            // sparse: ident(2) | size(2) | keys(4*size) | targets(4*size)
+            if (rawBytes.length < 4) return new int[0];
+            int size = (rawBytes[2] & 0xFF) | ((rawBytes[3] & 0xFF) << 8);
+            int targetsOff = 4 + 4 * size;
+            int avail = Math.max(0, (rawBytes.length - targetsOff) / 4);
+            int n = Math.min(size, avail);
+            int[] out = new int[n];
+            for (int i = 0; i < n; i++) {
+                out[i] = readInt32LE(targetsOff + 4 * i);
+            }
+            return out;
+        }
+        return new int[0];
+    }
+
+    /**
+     * For {@code packed-switch-payload} (op 0x0100) and
+     * {@code sparse-switch-payload} (op 0x0200): the case-label keys.
+     * Mirrors python's {@code get_values()} (which delegates to
+     * {@code get_keys()}).
+     *
+     * <ul>
+     *   <li>Packed: {@code [first_key, first_key+1, ...]} of length size.</li>
+     *   <li>Sparse: the keys array stored in the payload.</li>
+     * </ul>
+     *
+     * <p>The dad/ pipeline's {@code SwitchBlock.orderCases} discovers
+     * this method reflectively, mirroring python's duck-typed
+     * {@code switch_.get_values()} call site.</p>
+     */
+    public java.util.List<Integer> getValues() {
+        if (rawBytes == null) return java.util.Collections.emptyList();
+        if (opValue == 0x0100) {
+            if (rawBytes.length < 8) return java.util.Collections.emptyList();
+            int size = (rawBytes[2] & 0xFF) | ((rawBytes[3] & 0xFF) << 8);
+            int firstKey = readInt32LE(4);
+            int n = Math.min(size, (rawBytes.length - 8) / 4);
+            java.util.List<Integer> out = new java.util.ArrayList<>(n);
+            for (int i = 0; i < n; i++) out.add(firstKey + i);
+            return out;
+        }
+        if (opValue == 0x0200) {
+            if (rawBytes.length < 4) return java.util.Collections.emptyList();
+            int size = (rawBytes[2] & 0xFF) | ((rawBytes[3] & 0xFF) << 8);
+            int avail = Math.max(0, (rawBytes.length - 4) / 4);
+            int n = Math.min(size, avail);
+            java.util.List<Integer> out = new java.util.ArrayList<>(n);
+            for (int i = 0; i < n; i++) {
+                out.add(readInt32LE(4 + 4 * i));
+            }
+            return out;
+        }
+        return java.util.Collections.emptyList();
+    }
+
+    private int readInt32LE(int off) {
+        return (rawBytes[off] & 0xFF)
+                | ((rawBytes[off + 1] & 0xFF) << 8)
+                | ((rawBytes[off + 2] & 0xFF) << 16)
+                | ((rawBytes[off + 3] & 0xFF) << 24);
+    }
+
+    /**
      * Get the string referenced by this instruction (for const-string etc).
      */
     public String getString() {
@@ -371,6 +492,28 @@ public class Instruction {
     public String getType() {
         if (kind == Kind.TYPE && cm != null) {
             return cm.getType(refIndex);
+        }
+        return null;
+    }
+
+    /**
+     * Get the field referenced by this instruction (for iget/iput/sget/sput
+     * etc.).  Mirrors Python's {@code ins.cm.get_field_ref(ins.<idx>)}.
+     */
+    public FieldIdItem getField() {
+        if (kind == Kind.FIELD && cm != null) {
+            return cm.getField(refIndex);
+        }
+        return null;
+    }
+
+    /**
+     * Get the method referenced by this instruction (for invoke-* etc.).
+     * Mirrors Python's {@code ins.cm.get_method_ref(ins.<idx>)}.
+     */
+    public MethodIdItem getMethod() {
+        if (kind == Kind.METH && cm != null) {
+            return cm.getMethod(refIndex);
         }
         return null;
     }

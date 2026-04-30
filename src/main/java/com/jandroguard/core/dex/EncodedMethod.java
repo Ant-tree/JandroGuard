@@ -116,6 +116,9 @@ public class EncodedMethod {
     public DalvikCode getCode() { return code; }
     public void setCode(DalvikCode code) { this.code = code; }
 
+    /** The {@link ClassManager} that owns this method's pool indexes. */
+    public ClassManager getClassManager() { return cm; }
+
     /**
      * Check if this method is abstract or native (no code body).
      */

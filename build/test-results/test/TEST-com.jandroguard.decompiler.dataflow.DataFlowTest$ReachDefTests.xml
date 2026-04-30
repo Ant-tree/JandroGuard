@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="Reaching Definition Analysis" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-04-29T09:53:53" hostname="hyunseokui-iMac.local" time="0.001">
-  <properties/>
-  <testcase name="Reach def analysis on GCD function - R (reaching) correct for n8" classname="com.jandroguard.decompiler.dataflow.DataFlowTest$ReachDefTests" time="0.001"/>
-  <testcase name="Reach def analysis on GCD function - defToLoc correct" classname="com.jandroguard.decompiler.dataflow.DataFlowTest$ReachDefTests" time="0.0"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

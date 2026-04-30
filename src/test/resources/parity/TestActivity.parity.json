@@ -1,4 +1,93 @@
 {
+  "apk_api": {
+    "get_activities": [
+      "tests.androguard.TestActivity"
+    ],
+    "get_all_dex_sha256": [
+      "2f24538b3064f1f88d3eb29ee7fbd2146779a4c9144aefa766d18965be8775c7"
+    ],
+    "get_androidversion_code": "1",
+    "get_androidversion_name": "1.0",
+    "get_app_name": "TestsAndroguardApplication",
+    "get_certificates_der_v2_sha256": [],
+    "get_certificates_der_v31_sha256": {
+      "__missing__": "get_certificates_der_v31"
+    },
+    "get_certificates_der_v3_sha256": [],
+    "get_declared_permissions": [],
+    "get_dex_names": [
+      "classes.dex"
+    ],
+    "get_dex_sha256": "2f24538b3064f1f88d3eb29ee7fbd2146779a4c9144aefa766d18965be8775c7",
+    "get_effective_target_sdk_version": 16,
+    "get_features": [],
+    "get_filename": "raw_apk_sha256:3bb32dd50129690bce850124ea120aa334e708eaa7987cf2329fd1ea0467a0eb",
+    "get_files": [
+      "AndroidManifest.xml",
+      "META-INF/CERT.RSA",
+      "META-INF/CERT.SF",
+      "META-INF/MANIFEST.MF",
+      "classes.dex",
+      "res/drawable-hdpi/icon.png",
+      "res/drawable-ldpi/icon.png",
+      "res/drawable-mdpi/icon.png",
+      "res/layout/main.xml",
+      "resources.arsc"
+    ],
+    "get_files_crc32": {
+      "AndroidManifest.xml": 1461805318,
+      "META-INF/CERT.RSA": 1972012357,
+      "META-INF/CERT.SF": 3065717463,
+      "META-INF/MANIFEST.MF": 2480788222,
+      "classes.dex": 3234353469,
+      "res/drawable-hdpi/icon.png": 1007900523,
+      "res/drawable-ldpi/icon.png": 2398586240,
+      "res/drawable-mdpi/icon.png": 2577725707,
+      "res/layout/main.xml": 1976074339,
+      "resources.arsc": 3829195489
+    },
+    "get_libraries": [],
+    "get_main_activities": [
+      "TestActivity"
+    ],
+    "get_main_activity": "tests.androguard.TestActivity",
+    "get_max_sdk_version": null,
+    "get_min_sdk_version": "9",
+    "get_package": "tests.androguard",
+    "get_permissions": [],
+    "get_providers": [],
+    "get_public_keys_der_v2_sha256": [],
+    "get_public_keys_der_v31_sha256": {
+      "__missing__": "get_public_keys_der_v31"
+    },
+    "get_public_keys_der_v3_sha256": [],
+    "get_raw_sha256": "3bb32dd50129690bce850124ea120aa334e708eaa7987cf2329fd1ea0467a0eb",
+    "get_receivers": [],
+    "get_services": [],
+    "get_signature_name": "META-INF/CERT.RSA",
+    "get_signature_names": [
+      "META-INF/CERT.RSA"
+    ],
+    "get_signature_sha256": "fb7d6d0b1df700be562098cad2f5c7f97f0642acc0700857cba95216e852ee35",
+    "get_signatures_sha256": [
+      "fb7d6d0b1df700be562098cad2f5c7f97f0642acc0700857cba95216e852ee35"
+    ],
+    "get_target_sdk_version": "16",
+    "has_duplicate_apk_signature_ids": {
+      "__missing__": "has_duplicate_apk_signature_ids"
+    },
+    "is_leanback": false,
+    "is_multidex": false,
+    "is_signed": true,
+    "is_signed_v1": true,
+    "is_signed_v2": false,
+    "is_signed_v3": false,
+    "is_signed_v31": {
+      "__missing__": "is_signed_v31"
+    },
+    "is_valid_APK": true,
+    "is_wearable": false
+  },
   "apk_metadata": {
     "activities": [
       "tests.androguard.TestActivity"

@@ -132,6 +132,15 @@ public class StringBlock {
      * Decode a UTF-8 encoded string.
      * Format: [utf16_size] [byte_size] [utf8_data] [null]
      * Each size field is 1 or 2 bytes depending on high bit.
+     *
+     * <p>The bytes use Android's modified UTF-8 (a.k.a. MUTF-8 / CESU-8):
+     * supplementary code points are encoded as a UTF-16 surrogate pair
+     * with each surrogate half written as a 3-byte sequence, and NUL is
+     * encoded as the overlong {@code 0xC0 0x80}.  {@link
+     * StandardCharsets#UTF_8} rejects both forms with {@code U+FFFD}
+     * which is why labels with emoji / supplementary characters were
+     * coming back as garbled question marks.  We hand-roll the
+     * decoder so MUTF-8 input round-trips correctly.</p>
      */
     private String decode8(ByteBuffer buf) {
         // Read utf16 char count (not used directly, but must be consumed)
@@ -145,7 +154,110 @@ public class StringBlock {
 
         byte[] strBytes = new byte[byteSize];
         buf.get(strBytes);
-        return new String(strBytes, StandardCharsets.UTF_8);
+        return decodeAndroidUtf8(strBytes);
+    }
+
+    /**
+     * MUTF-8 (Modified UTF-8 / CESU-8) decoder.
+     *
+     * <p>Recognises four sequence shapes:</p>
+     * <ul>
+     *   <li>1-byte ASCII ({@code 0xxxxxxx}).</li>
+     *   <li>2-byte BMP ({@code 110xxxxx 10xxxxxx}), including the
+     *       {@code 0xC0 0x80} overlong encoding of {@code U+0000}.</li>
+     *   <li>3-byte BMP ({@code 1110xxxx 10xxxxxx 10xxxxxx}).  When the
+     *       decoded value is a UTF-16 high surrogate ({@code U+D800-U+DBFF})
+     *       the next 3 bytes are probed; if they decode to a low surrogate,
+     *       the pair is combined into a single Java surrogate pair (i.e.
+     *       2 {@code char}s representing one supplementary code point).</li>
+     *   <li>4-byte standard UTF-8 supplementary
+     *       ({@code 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx}) – emitted as a
+     *       Java surrogate pair via {@link StringBuilder#appendCodePoint}.</li>
+     * </ul>
+     *
+     * <p>Malformed leading bytes or truncated continuations are replaced
+     * with {@code U+FFFD}, mirroring python's
+     * {@code data.decode('utf-8', 'replace')} fallback.</p>
+     */
+    private static String decodeAndroidUtf8(byte[] bytes) {
+        StringBuilder out = new StringBuilder(bytes.length);
+        int i = 0;
+        while (i < bytes.length) {
+            int b0 = bytes[i] & 0xFF;
+            if (b0 < 0x80) {
+                out.append((char) b0);
+                i++;
+            } else if ((b0 & 0xE0) == 0xC0) {
+                if (i + 1 >= bytes.length) { out.append('\uFFFD'); break; }
+                int b1 = bytes[i + 1] & 0xFF;
+                if ((b1 & 0xC0) != 0x80) {
+                    out.append('\uFFFD');
+                    i++;
+                    continue;
+                }
+                int cp = ((b0 & 0x1F) << 6) | (b1 & 0x3F);
+                // 0xC0 0x80 is MUTF-8's overlong NUL.
+                out.append((char) cp);
+                i += 2;
+            } else if ((b0 & 0xF0) == 0xE0) {
+                if (i + 2 >= bytes.length) { out.append('\uFFFD'); break; }
+                int b1 = bytes[i + 1] & 0xFF;
+                int b2 = bytes[i + 2] & 0xFF;
+                if ((b1 & 0xC0) != 0x80 || (b2 & 0xC0) != 0x80) {
+                    out.append('\uFFFD');
+                    i++;
+                    continue;
+                }
+                int cp = ((b0 & 0x0F) << 12) | ((b1 & 0x3F) << 6) | (b2 & 0x3F);
+                if (cp >= 0xD800 && cp <= 0xDBFF && i + 5 < bytes.length) {
+                    // Possible CESU-8 surrogate pair.  Look ahead three bytes.
+                    int c0 = bytes[i + 3] & 0xFF;
+                    int c1 = bytes[i + 4] & 0xFF;
+                    int c2 = bytes[i + 5] & 0xFF;
+                    if ((c0 & 0xF0) == 0xE0
+                            && (c1 & 0xC0) == 0x80
+                            && (c2 & 0xC0) == 0x80) {
+                        int low = ((c0 & 0x0F) << 12) | ((c1 & 0x3F) << 6) | (c2 & 0x3F);
+                        if (low >= 0xDC00 && low <= 0xDFFF) {
+                            out.append((char) cp);
+                            out.append((char) low);
+                            i += 6;
+                            continue;
+                        }
+                    }
+                }
+                // Lone surrogate or normal BMP – java strings tolerate
+                // both shapes, so we emit the raw char.
+                out.append((char) cp);
+                i += 3;
+            } else if ((b0 & 0xF8) == 0xF0) {
+                if (i + 3 >= bytes.length) { out.append('\uFFFD'); break; }
+                int b1 = bytes[i + 1] & 0xFF;
+                int b2 = bytes[i + 2] & 0xFF;
+                int b3 = bytes[i + 3] & 0xFF;
+                if ((b1 & 0xC0) != 0x80
+                        || (b2 & 0xC0) != 0x80
+                        || (b3 & 0xC0) != 0x80) {
+                    out.append('\uFFFD');
+                    i++;
+                    continue;
+                }
+                int cp = ((b0 & 0x07) << 18)
+                        | ((b1 & 0x3F) << 12)
+                        | ((b2 & 0x3F) << 6)
+                        | (b3 & 0x3F);
+                if (cp >= 0x10000 && cp <= 0x10FFFF) {
+                    out.appendCodePoint(cp);
+                } else {
+                    out.append('\uFFFD');
+                }
+                i += 4;
+            } else {
+                out.append('\uFFFD');
+                i++;
+            }
+        }
+        return out.toString();
     }
 
     /**

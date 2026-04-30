@@ -553,7 +553,24 @@ public class APK {
         return Collections.unmodifiableList(usesPermissions);
     }
 
-    public Map<String, Map<String, String>> getDeclaredPermissions() {
+    /**
+     * 1:1 port of python {@code get_declared_permissions()} – returns
+     * just the list of declared permission names.  See
+     * {@link #getDeclaredPermissionsDetails()} for the full
+     * {@code {name: [protection, label, ...]}} map (mirrors python
+     * {@code get_declared_permissions_details()}).
+     */
+    public List<String> getDeclaredPermissions() {
+        return new ArrayList<>(declaredPermissions.keySet());
+    }
+
+    /**
+     * 1:1 port of python {@code get_declared_permissions_details()}.
+     * Returns the full per-permission metadata map.  Replaces the older
+     * {@code getDeclaredPermissions()} signature whose name conflicted
+     * with python's list-returning accessor.
+     */
+    public Map<String, Map<String, String>> getDeclaredPermissionsDetails() {
         return Collections.unmodifiableMap(declaredPermissions);
     }
 
@@ -648,7 +665,14 @@ public class APK {
                 List<Map.Entry<ARSCResTableConfig, ARSCResTableEntry>> configs =
                         resParser.getResConfigs(resId);
                 if (configs != null && !configs.isEmpty()) {
-                    appName = configs.get(0).getValue().getValue();
+                    // ARSCResTableEntry.getValue() returns the resource KEY
+                    // name (the identifier from the key string pool, e.g.
+                    // "app_name") – NOT the resolved data.  getKeyData()
+                    // pulls the actual string from the main string pool,
+                    // which mirrors python's
+                    // `get_resolved_res_configs(res_id, config)[0][1]`
+                    // (tuple element [1] = resolved value).
+                    appName = configs.get(0).getValue().getKeyData();
                 }
             } catch (NumberFormatException e) {
                 logger.warn("Failed to parse resource ID: {}", appName);

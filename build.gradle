@@ -56,14 +56,12 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
     // Keep ./gradlew test snappy:
-    //  - PythonCorpusParityTest walks every APK under TestAPK – run it
-    //    explicitly via testParityCorpus.
-    //  - DecompileGoldenParityTest emits a per-class diff report; today
-    //    the JandroGuard decompiler is still being ported so virtually
-    //    every case fails.  Run it via testDecompileParity so default
-    //    test runs stay green while the DAD pipeline catches up.
+    //  - PythonCorpusParityTest walks every APK under TestAPK – run
+    //    it explicitly via testParityCorpus.
+    //  - DecompileGoldenParityTest is now strict-by-default and at
+    //    100% parity (post-B14), so it joins the default suite.  Its
+    //    fixtures all live in src/test/resources, so it stays fast.
     exclude '**/parity/PythonCorpusParityTest.class'
-    exclude '**/parity/decompile/DecompileGoldenParityTest.class'
 }
 
 tasks.register('testParityCorpus', Test) {
@@ -132,17 +130,27 @@ tasks.register('testDecompileParity', Test) {
     useJUnitPlatform()
     include '**/parity/decompile/DecompileGoldenParityTest.class'
 
-    // Default to fail-soft so the per-class report prints even before
-    // any milestone is reached; bump the system property to flip on
-    // strict mode.
-    if (!project.hasProperty('decompileGoldenStrict')) {
-        ignoreFailures = true
-    } else {
+    // Strict-by-default now that the golden corpus is at 100%
+    // parity.  Pass `-PdecompileGoldenStrict=false` (or the matching
+    // -D system property) when iterating on a regression and you
+    // want to see the per-class diff before the build fails.
+    if (project.hasProperty('decompileGoldenStrict')) {
         systemProperty 'decompileGoldenStrict', project.getProperty('decompileGoldenStrict')
+        if (project.getProperty('decompileGoldenStrict').toString() == 'false') {
+            ignoreFailures = true
+        }
+    }
+
+    // Gradle's -D properties live on the launcher JVM; forward
+    // -DdecompileGoldenSilent through to the forked test JVM so the
+    // per-class missing/extra-line dump can be quieted on CI.
+    if (System.getProperty('decompileGoldenSilent') != null) {
+        systemProperty 'decompileGoldenSilent',
+                System.getProperty('decompileGoldenSilent')
     }
 
     testLogging {
-        events 'standardOut', 'failed'
+        events 'standardOut', 'standardError', 'failed'
         showStandardStreams = true
         exceptionFormat = 'short'
     }

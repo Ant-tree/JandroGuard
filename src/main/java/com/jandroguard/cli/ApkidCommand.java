@@ -11,15 +11,18 @@ import java.util.List;
 /**
  * {@code java -jar JandroGuard.jar apkid <apk> [<apk> ...]}
  *
- * <p>Mirrors {@code androguard apkid}: prints
- * {@code {package, versionCode, versionName}} for each APK as a single
- * JSON document keyed by file path.</p>
+ * <p>Mirrors {@code androguard apkid} but appends the resolved
+ * application label as a fourth element so a single CLI invocation
+ * is enough to round-trip an APK through resource resolution:
+ * {@code [package, versionCode, versionName, label]}.  Python's
+ * {@code androguard apkid} emits a 3-tuple – this is a deliberate,
+ * documented divergence (see the project README's CLI section).</p>
  */
 final class ApkidCommand implements Subcommand {
 
     @Override
     public String shortDescription() {
-        return "Print {packageName, versionCode, versionName} per APK as JSON.";
+        return "Print {packageName, versionCode, versionName, label} per APK as JSON.";
     }
 
     @Override
@@ -55,15 +58,17 @@ final class ApkidCommand implements Subcommand {
         for (int i = 0; i < inputs.size(); i++) {
             String p = inputs.get(i);
             APK apk = new APK(Files.readAllBytes(Paths.get(p)));
-            String pkg  = apk.getPackage();
-            String code = apk.getAndroidVersionCode();
-            String name = apk.getAndroidVersionName();
+            String pkg   = apk.getPackage();
+            String code  = apk.getAndroidVersionCode();
+            String name  = apk.getAndroidVersionName();
+            String label = apk.getAppName();
 
             if (i > 0) sb.append(",");
             sb.append("\n  ").append(jsonString(p)).append(": [")
               .append(jsonString(pkg)).append(", ")
               .append(jsonString(code)).append(", ")
-              .append(jsonString(name)).append("]");
+              .append(jsonString(name)).append(", ")
+              .append(jsonString(label)).append("]");
         }
         sb.append("\n}");
         out.println(sb.toString());
