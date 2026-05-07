@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import platform
 import shutil
 import subprocess
 import sys
@@ -27,6 +28,11 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 JANDROGUARD_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
 DEFAULT_INPUT_DIR = os.path.join(JANDROGUARD_ROOT, "src", "test", "resources", "data", "APK")
 DEFAULT_OUTPUT_DIR = os.path.join(JANDROGUARD_ROOT, "src", "test", "resources", "decompile-golden")
+
+# Suffix for the case-sensitive APFS sparseimage that holds the corpus
+# goldens on macOS.  Sits next to the mount point (e.g. the image at
+# `parity-corpus-goldens.sparseimage` is mounted at `parity-corpus-goldens/`).
+_CASE_SENSITIVE_IMAGE_SUFFIX = ".sparseimage"
 
 
 def _run_androguard(input_path: str, output_dir: str) -> int:
@@ -49,6 +55,120 @@ def _run_androguard(input_path: str, output_dir: str) -> int:
     ]
     proc = subprocess.run(cmd, stdin=subprocess.DEVNULL)
     return proc.returncode
+
+
+def _ensure_case_sensitive_volume(target_dir: str, max_size: str = "30g") -> int:
+    """Make sure {@code target_dir} sits on a case-sensitive filesystem.
+
+    macOS APFS volumes are case-insensitive by default.  d8 / desugar
+    can emit two distinct DEX classes whose simple names differ only in
+    case (e.g. ``Lj$/util/stream/n4;`` vs ``Lj$/util/stream/N4;``);
+    androguard's CLI writes one .java file per class, so on a case-
+    insensitive filesystem the second write silently overwrites the
+    first.  The surviving file ends up with the case of the FIRST
+    creation but the content of the SECOND – every parity comparison
+    against that file then compares two different classes and reports
+    a near-zero match by accident, not because dad/ produced bad
+    output.
+
+    To avoid the collision we mount a case-sensitive APFS sparseimage
+    at ``target_dir``.  The image file lives next to the mount point
+    (e.g. ``parity-corpus-goldens.sparseimage`` for a mount at
+    ``parity-corpus-goldens/``) and is gitignored.  After a reboot
+    the mount disappears – re-running this script (or running
+    ``hdiutil attach`` directly) re-mounts it.
+
+    On non-macOS hosts this function just makes the target directory:
+    ext4, btrfs, and friends are case-sensitive by default so the
+    workaround is unnecessary.
+
+    Returns 0 on success, non-zero exit code on user-visible failure
+    (caller should propagate as the script's own exit code).
+    """
+    if platform.system() != "Darwin":
+        os.makedirs(target_dir, exist_ok=True)
+        return 0
+
+    target_dir = os.path.abspath(target_dir)
+    image_path = target_dir + _CASE_SENSITIVE_IMAGE_SUFFIX
+
+    if os.path.ismount(target_dir):
+        # Already attached – assume it's the right (case-sensitive)
+        # volume.  Cheap to verify by writing a probe file with two
+        # cases, but we keep it simple and trust the user's setup once
+        # the mount exists.
+        return 0
+
+    if os.path.isdir(target_dir) and os.listdir(target_dir):
+        sys.stderr.write(
+            f"error: {target_dir} exists with content but is not a mount point.\n"
+            f"It was likely populated on the host's default case-insensitive\n"
+            f"APFS, where d8/desugar emits case-distinct classes (e.g.\n"
+            f"j$/util/stream/n4 vs N4) that collapse into one .java file with\n"
+            f"the wrong content.  To switch to a case-sensitive volume,\n"
+            f"delete the existing dir and re-run:\n"
+            f"  rm -rf {target_dir}\n"
+            f"This script will then create a case-sensitive APFS sparseimage\n"
+            f"at {image_path} and mount it at {target_dir}.\n"
+        )
+        return 2
+
+    if not os.path.exists(image_path):
+        sys.stderr.write(
+            f"[setup] creating case-sensitive APFS sparseimage "
+            f"{os.path.relpath(image_path, JANDROGUARD_ROOT)} "
+            f"(max {max_size}, sparse – grows on demand)\n"
+        )
+        proc = subprocess.run(
+            [
+                "hdiutil", "create",
+                "-size", max_size,
+                "-fs", "Case-sensitive APFS",
+                "-volname", "parity-corpus-goldens",
+                "-type", "SPARSE",
+                image_path,
+            ],
+            stdin=subprocess.DEVNULL,
+        )
+        if proc.returncode != 0:
+            sys.stderr.write(
+                f"error: hdiutil create failed (exit {proc.returncode}).\n"
+                f"  Confirm hdiutil is on PATH (it ships with macOS).\n"
+            )
+            return proc.returncode
+        # hdiutil with -type SPARSE always names the resulting file
+        # ``<path>.sparseimage``.  We pre-included the suffix in
+        # image_path so the on-disk name matches; assert just in case.
+        if not os.path.exists(image_path):
+            alt = image_path + _CASE_SENSITIVE_IMAGE_SUFFIX
+            if os.path.exists(alt):
+                os.replace(alt, image_path)
+
+    os.makedirs(target_dir, exist_ok=True)
+
+    sys.stderr.write(
+        f"[setup] mounting {os.path.relpath(image_path, JANDROGUARD_ROOT)} "
+        f"at {os.path.relpath(target_dir, JANDROGUARD_ROOT)}\n"
+    )
+    proc = subprocess.run(
+        [
+            "hdiutil", "attach",
+            "-mountpoint", target_dir,
+            "-nobrowse",       # don't show the volume in Finder sidebar
+            "-noverify",       # skip integrity check (large sparseimages are slow)
+            image_path,
+        ],
+        stdin=subprocess.DEVNULL,
+    )
+    if proc.returncode != 0:
+        sys.stderr.write(
+            f"error: hdiutil attach failed (exit {proc.returncode}).\n"
+            f"  Try mounting manually:\n"
+            f"    hdiutil attach -mountpoint {target_dir} -nobrowse {image_path}\n"
+        )
+        return proc.returncode
+
+    return 0
 
 
 def _list_fixtures(inputs_dir: str, only: Optional[Iterable[str]]) -> List[str]:
@@ -87,7 +207,13 @@ def main(argv=None) -> int:
         sys.stderr.write("No matching fixtures.\n")
         return 1
 
-    os.makedirs(args.outputs, exist_ok=True)
+    # macOS: ensure the goldens land on a case-sensitive APFS volume so
+    # d8/desugar's case-distinct class names (e.g. j$/util/stream/n4 vs
+    # N4) don't collapse into one file.  No-op on Linux (default
+    # filesystems are case-sensitive).
+    rc = _ensure_case_sensitive_volume(args.outputs)
+    if rc != 0:
+        return rc
     for fx in inputs:
         stem = os.path.splitext(os.path.basename(fx))[0]
         target_dir = os.path.join(args.outputs, stem)
@@ -97,13 +223,24 @@ def main(argv=None) -> int:
 
         # androguard writes into a directory of its own choosing; run it
         # in a temp dir and then sweep the .java files into our target.
+        #
+        # NOTE: androguard 4.1.x's `decompile` CLI prompts
+        #   "Do you want to clean the directory <path>? (Y/N):"
+        # when the output path already exists – even if it is empty.
+        # ``tempfile.TemporaryDirectory()`` creates an empty directory,
+        # which trips that prompt; combined with our ``stdin=DEVNULL``
+        # (kept on purpose to keep the other CLI hang from coming back)
+        # the prompt EOFs and androguard "Aborted!"s before doing
+        # anything.  Hand it a path one level deeper that does NOT yet
+        # exist so it just creates the directory without prompting.
         with tempfile.TemporaryDirectory() as tmp:
-            rc = _run_androguard(fx, tmp)
+            out = os.path.join(tmp, "androguard-out")
+            rc = _run_androguard(fx, out)
             if rc != 0:
                 sys.stderr.write(f"[fail] {os.path.basename(fx)}: androguard exit {rc}\n")
                 continue
             collected = 0
-            for root, _, files in os.walk(tmp):
+            for root, _, files in os.walk(out):
                 for n in files:
                     if not n.endswith(".java"):
                         continue
@@ -115,7 +252,7 @@ def main(argv=None) -> int:
                     # parity test reconstructs the DEX descriptor from this
                     # relative path (``com/foo/Bar.java`` -> ``Lcom/foo/Bar;``)
                     # so the golden tree shape is the matching contract.
-                    rel = os.path.relpath(src, tmp)
+                    rel = os.path.relpath(src, out)
                     dst = os.path.join(target_dir, rel)
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     shutil.copyfile(src, dst)

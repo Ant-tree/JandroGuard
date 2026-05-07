@@ -8,4 +8,8 @@ src/test/resources/parity-corpus/*.json
 # Tier 2.B (DecompileLineParityCorpusTest) generates per-class
 # androguard goldens for the full TestAPK corpus on demand.  Multi-GB,
 # regenerable via `./gradlew regenerateCorpusGoldens`, never committed.
-/.parity-corpus-goldens/
+# On macOS the goldens live on a case-sensitive APFS sparseimage
+# (next to the mount point) to avoid d8/desugar case-collision; both
+# the mount point and the image file are gitignored.
+/parity-corpus-goldens/
+/parity-corpus-goldens.sparseimage
