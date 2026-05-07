@@ -292,7 +292,14 @@ public class Writer implements Visitor {
     public void visitLoopNode(LoopBlock loop) {
         Node follow = loop.follow.get("loop");
         if (follow == null && !loop.looptype.is_endless) {
-            logger.error("Loop has no follow !");
+            // Demoted from error to debug: loops that exit only via
+            // break/return/throw and have no normal fall-through follow
+            // are common in real-world bytecode (especially obfuscated
+            // / state-machine code).  The writer continues emitting
+            // the loop without the follow link, which is the intended
+            // recovery path; an ERROR-level log here floods the corpus
+            // run alongside the Graph "Multiple exit nodes" message.
+            logger.debug("Loop has no follow !");
         }
         if (loop.looptype.is_pretest) {
             if (loop.true_ == follow) {

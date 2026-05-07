@@ -635,7 +635,14 @@ public class Graph implements Iterable<Node> {
             if (node.type.is_return) lexitNodes.add(node);
         }
         if (lexitNodes.size() > 1) {
-            logger.error("Multiple exit nodes found !");
+            // Demoted from error to debug: multi-return methods (and
+            // throw-on-default switch arms) trip this on virtually every
+            // non-trivial real-world class, so an ERROR-level log floods
+            // the corpus runs without signalling a real problem.  The
+            // structuring fall-back (pick the last RPO node as exit) is
+            // working as intended; mirror the symmetric "No exit node
+            // found" case below at debug.
+            logger.debug("Multiple exit nodes found !");
             graph.exit = graph.rpo.get(graph.rpo.size() - 1);
         } else if (lexitNodes.isEmpty()) {
             logger.debug("No exit node found !");
