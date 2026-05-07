@@ -206,6 +206,14 @@ public class DvClass {
                     } else {
                         emitted = "\"\"";
                     }
+                } else if ("Z".equals(field.getProto())) {
+                    // androguard prints booleans Python-style ("True" /
+                    // "False") rather than Java-style ("true" / "false");
+                    // the goldens use the capitalised form so we mirror it.
+                    boolean b = (value instanceof Boolean)
+                            ? (Boolean) value
+                            : (value instanceof Number && ((Number) value).intValue() != 0);
+                    emitted = b ? "True" : "False";
                 } else if ("B".equals(field.getProto()) && value instanceof Number) {
                     int v = ((Number) value).intValue();
                     int signed = (v << 24) >> 24;
@@ -249,8 +257,13 @@ public class DvClass {
 
     private static Object unwrapInit(Object init) {
         // Python upstream does {@code val = field.init_value.value} – we
-        // accept either a wrapper with a {@code .value} field, or the
-        // raw value if the implementer hands one.
+        // accept either an EncodedValue (the canonical path now that
+        // DEX static_values parsing is wired up), a wrapper with a
+        // public {@code value} field, or the raw value if the
+        // implementer hands one.
+        if (init instanceof com.jandroguard.core.dex.EncodedValue) {
+            return ((com.jandroguard.core.dex.EncodedValue) init).getValue();
+        }
         try {
             return init.getClass().getField("value").get(init);
         } catch (ReflectiveOperationException e) {

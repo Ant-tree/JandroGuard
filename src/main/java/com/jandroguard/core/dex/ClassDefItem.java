@@ -48,7 +48,13 @@ public class ClassDefItem {
     }
 
     /**
-     * Load the class data (fields and methods) if present.
+     * Load the class data (fields and methods) if present.  Also
+     * dispatches the class's {@code static_values_off} encoded array
+     * (when present) onto the parsed static fields so consumers like
+     * the dad/ writer can emit {@code = <constant>} initialisers –
+     * the array is parallel to the static fields in field-index order
+     * and may be SHORTER than the static-field count (trailing fields
+     * with type-default values are omitted by the DEX format).
      */
     public void loadClassData() {
         if (classDataOff != 0 && classDataItem == null) {
@@ -57,6 +63,18 @@ public class ClassDefItem {
             reader.seek(classDataOff);
             classDataItem = new ClassDataItem(reader, cm);
             reader.seek(saved);
+
+            if (staticValuesOff != 0) {
+                EncodedArrayItem staticValues =
+                        EncodedArrayItem.readAt(reader, cm, staticValuesOff);
+                if (staticValues != null) {
+                    List<EncodedField> sfs = classDataItem.getStaticFields();
+                    int n = Math.min(sfs.size(), staticValues.size());
+                    for (int i = 0; i < n; i++) {
+                        sfs.get(i).setInitValue(staticValues.getValues().get(i));
+                    }
+                }
+            }
         }
     }
 
