@@ -13,10 +13,14 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -33,7 +37,7 @@ import java.util.stream.Stream;
  *
  * <p>The golden files are too large to commit (≈ multi-GB across the
  * corpus) so they are generated on demand into
- * {@code .parity-corpus-goldens/} (top-level, gitignored, survives
+ * {@code parity-corpus-goldens/} (top-level, gitignored, survives
  * {@code ./gradlew clean}).  Run the generator once per androguard
  * upgrade or corpus change:</p>
  *
@@ -62,40 +66,34 @@ import java.util.stream.Stream;
  *   <li>{@code -DcorpusApkDir=/path}     override corpus location
  *       (default: {@code ../TestAPK}).</li>
  *   <li>{@code -DcorpusGoldenDir=/path}  override golden location
- *       (default: {@code .parity-corpus-goldens}).</li>
+ *       (default: {@code parity-corpus-goldens}).</li>
  *   <li>{@code -DcorpusApkLimit=N}       only run on the first N APKs
  *       in sorted order – useful for quick iteration.</li>
  *   <li>{@code -DcorpusApkTimeoutMin=N}  per-APK timeout in minutes
  *       (default: 15).</li>
+ *   <li>{@code -DcorpusWorstN=N}         worst-matching classes printed
+ *       in the summary (default: 20, set to 0 to disable).</li>
  * </ul>
+ *
+ * <p>Single-class diagnostics (per-class diff dump, JG-side source
+ * dump) are not part of this baseline test – see
+ * {@link DecompileDiagnosticsTest} for those one-off tools.</p>
  */
 @DisplayName("Decompile line-parity baseline (TestAPK corpus)")
 class DecompileLineParityCorpusTest {
 
-    private static final Path APK_DIR = resolveCorpusDir();
+    private static final Path APK_DIR = CorpusFixtures.APK_DIR;
     private static final Path GOLDEN_DIR = resolveGoldenDir();
-    private static final int APK_LIMIT = parseIntProperty("corpusApkLimit", Integer.MAX_VALUE);
-    private static final int APK_TIMEOUT_MIN = parseIntProperty("corpusApkTimeoutMin", 15);
-
-    private static Path resolveCorpusDir() {
-        String prop = System.getProperty("corpusApkDir");
-        if (prop != null && !prop.isEmpty()) return Path.of(prop);
-        String env = System.getenv("CORPUS_APK_DIR");
-        if (env != null && !env.isEmpty()) return Path.of(env);
-        return Path.of("../TestAPK");
-    }
+    private static final int APK_TIMEOUT_MIN =
+            CorpusFixtures.parseIntProperty("corpusApkTimeoutMin", 15);
+    /** Number of worst-matching classes to dump in the summary; 0 disables. */
+    private static final int WORST_N =
+            CorpusFixtures.parseIntProperty("corpusWorstN", 20);
 
     private static Path resolveGoldenDir() {
         String prop = System.getProperty("corpusGoldenDir");
         if (prop != null && !prop.isEmpty()) return Path.of(prop);
-        return Path.of(".parity-corpus-goldens");
-    }
-
-    private static int parseIntProperty(String key, int fallback) {
-        String v = System.getProperty(key);
-        if (v == null || v.isEmpty()) return fallback;
-        try { return Integer.parseInt(v); }
-        catch (NumberFormatException e) { return fallback; }
+        return Path.of("parity-corpus-goldens");
     }
 
     // ----- Aggregates ---------------------------------------------------------
@@ -109,20 +107,38 @@ class DecompileLineParityCorpusTest {
     private static long totalMatchedLines = 0;
     private static int caseIndex = 0;
 
+    /**
+     * Per-class result captured during {@link #measure}, sorted in
+     * {@link #summary} to surface the worst-matching cases.  One
+     * record per (apk, class) compared; with the full corpus this
+     * peaks at ≈ 250 k records (~30 MB) which fits trivially under
+     * the 4 GB heap.
+     */
+    static final class ClassResult {
+        final String apk;
+        final String descriptor;
+        final int matched;
+        final int expected;
+        ClassResult(String apk, String descriptor, int matched, int expected) {
+            this.apk = apk;
+            this.descriptor = descriptor;
+            this.matched = matched;
+            this.expected = expected;
+        }
+        double pct() { return expected > 0 ? 100.0 * matched / expected : 100.0; }
+    }
+
+    private static final List<ClassResult> ALL_RESULTS =
+            Collections.synchronizedList(new ArrayList<>(1 << 17));
+
+    /** {@code apk filename -> golden relative path(s) with no JG class}. */
+    private static final Map<String, List<String>> NO_CLASS_PATHS =
+            Collections.synchronizedMap(new TreeMap<>());
+
     // ----- Fixture stream -----------------------------------------------------
 
     static Stream<Path> corpusApks() {
-        if (!Files.isDirectory(APK_DIR)) return Stream.empty();
-        try (Stream<Path> entries = Files.list(APK_DIR)) {
-            List<Path> out = entries
-                    .filter(p -> p.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".apk"))
-                    .sorted()
-                    .limit(APK_LIMIT)
-                    .collect(Collectors.toList());
-            return out.stream();
-        } catch (IOException e) {
-            throw new AssertionError("Failed to enumerate corpus dir " + APK_DIR, e);
-        }
+        return CorpusFixtures.corpusApks();
     }
 
     // ----- Per-APK measurement ------------------------------------------------
@@ -196,6 +212,10 @@ class DecompileLineParityCorpusTest {
                 ClassAnalysis ca = byDescriptor.get(descriptor);
                 if (ca == null) {
                     notFound++;
+                    NO_CLASS_PATHS.computeIfAbsent(
+                                    apk.getFileName().toString(),
+                                    k -> Collections.synchronizedList(new ArrayList<>()))
+                            .add(apkGoldenDir.relativize(golden).toString());
                     continue;
                 }
 
@@ -227,6 +247,11 @@ class DecompileLineParityCorpusTest {
                 } else if (st.expectedLines > 0
                         && 2L * st.matchedLines < st.expectedLines) {
                     below50++;
+                }
+                if (WORST_N > 0) {
+                    ALL_RESULTS.add(new ClassResult(
+                            apk.getFileName().toString(), descriptor,
+                            st.matchedLines, st.expectedLines));
                 }
             }
         }
@@ -337,5 +362,59 @@ class DecompileLineParityCorpusTest {
         }
         System.out.println("[line-parity] (baseline – aim for matched/expected and "
                 + "100%-class-count to trend up.)");
+
+        // ----- Worst-N diagnostic ---------------------------------------------
+
+        if (WORST_N > 0 && !ALL_RESULTS.isEmpty()) {
+            List<ClassResult> sorted;
+            synchronized (ALL_RESULTS) {
+                sorted = new ArrayList<>(ALL_RESULTS);
+            }
+            // Order: worst match% first; on ties (e.g. lots of "0 matched
+            // out of N" cases) put the larger expected-line counts first
+            // so we look at the most-impactful gaps before tiny ones.
+            sorted.sort(Comparator
+                    .comparingDouble((ClassResult r) -> r.pct())
+                    .thenComparing(Comparator.comparingInt((ClassResult r) -> r.expected).reversed()));
+            int n = Math.min(WORST_N, sorted.size());
+            System.out.printf(Locale.ROOT,
+                    "%n[line-parity] worst %d classes by match%% (lowest first; "
+                            + "ties broken by larger expected-line count first):%n", n);
+            for (int i = 0; i < n; i++) {
+                ClassResult r = sorted.get(i);
+                System.out.printf(Locale.ROOT,
+                        "  %-50s  %-65s  %5d/%-6d (%6.2f%%)%n",
+                        r.apk, r.descriptor, r.matched, r.expected, r.pct());
+            }
+        }
+
+        // ----- noClass diagnostic --------------------------------------------
+
+        if (!NO_CLASS_PATHS.isEmpty()) {
+            int totalNoClass = 0;
+            synchronized (NO_CLASS_PATHS) {
+                for (List<String> v : NO_CLASS_PATHS.values()) {
+                    synchronized (v) { totalNoClass += v.size(); }
+                }
+            }
+            System.out.printf(Locale.ROOT,
+                    "%n[line-parity] noClass goldens (%d total) – grouped by APK "
+                            + "(file paths relative to that APK's golden dir):%n",
+                    totalNoClass);
+            synchronized (NO_CLASS_PATHS) {
+                for (Map.Entry<String, List<String>> e : NO_CLASS_PATHS.entrySet()) {
+                    List<String> paths;
+                    synchronized (e.getValue()) {
+                        paths = new ArrayList<>(e.getValue());
+                    }
+                    Collections.sort(paths);
+                    System.out.printf(Locale.ROOT, "  %s  (%d):%n",
+                            e.getKey(), paths.size());
+                    for (String p : paths) {
+                        System.out.printf("    %s%n", p);
+                    }
+                }
+            }
+        }
     }
 }

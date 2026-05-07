@@ -11,14 +11,12 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 /**
@@ -67,24 +65,9 @@ import java.util.stream.Stream;
 @DisplayName("Decompile body-density baseline (TestAPK corpus)")
 class DecompileBodyDensityCorpusTest {
 
-    private static final Path APK_DIR = resolveCorpusDir();
-    private static final int APK_LIMIT = parseIntProperty("corpusApkLimit", Integer.MAX_VALUE);
-    private static final int APK_TIMEOUT_MIN = parseIntProperty("corpusApkTimeoutMin", 5);
-
-    private static Path resolveCorpusDir() {
-        String prop = System.getProperty("corpusApkDir");
-        if (prop != null && !prop.isEmpty()) return Path.of(prop);
-        String env = System.getenv("CORPUS_APK_DIR");
-        if (env != null && !env.isEmpty()) return Path.of(env);
-        return Path.of("../TestAPK");
-    }
-
-    private static int parseIntProperty(String key, int fallback) {
-        String v = System.getProperty(key);
-        if (v == null || v.isEmpty()) return fallback;
-        try { return Integer.parseInt(v); }
-        catch (NumberFormatException e) { return fallback; }
-    }
+    private static final Path APK_DIR = CorpusFixtures.APK_DIR;
+    private static final int APK_TIMEOUT_MIN =
+            CorpusFixtures.parseIntProperty("corpusApkTimeoutMin", 5);
 
     // ----- Aggregates ---------------------------------------------------------
 
@@ -105,17 +88,7 @@ class DecompileBodyDensityCorpusTest {
     // ----- Fixture stream -----------------------------------------------------
 
     static Stream<Path> corpusApks() {
-        if (!Files.isDirectory(APK_DIR)) return Stream.empty();
-        try (Stream<Path> entries = Files.list(APK_DIR)) {
-            List<Path> out = entries
-                    .filter(p -> p.getFileName().toString().toLowerCase().endsWith(".apk"))
-                    .sorted()
-                    .limit(APK_LIMIT)
-                    .collect(Collectors.toList());
-            return out.stream();
-        } catch (IOException e) {
-            throw new AssertionError("Failed to enumerate corpus dir " + APK_DIR, e);
-        }
+        return CorpusFixtures.corpusApks();
     }
 
     // ----- Per-APK measurement ------------------------------------------------
