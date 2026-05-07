@@ -247,9 +247,14 @@ public class JSONWriter {
                 // Python: self.visit_node(loop.cond) – LoopBlock wraps a Condition,
                 // not a graph node.  Treat the cond's nested CondBlocks as the
                 // inner walk by visiting both arms via Condition's
-                // sub-conditions when reachable.
-                if (loop.cond != null && loop.cond.cond1 instanceof Node) {
-                    visitNode((Node) loop.cond.cond1);
+                // sub-conditions when reachable.  loop.cond is now duck-typed
+                // (Object) so it may be either a Condition or a raw Node.
+                if (loop.cond instanceof com.jandroguard.decompiler.dad.basicblocks.Condition) {
+                    com.jandroguard.decompiler.dad.basicblocks.Condition c =
+                            (com.jandroguard.decompiler.dad.basicblocks.Condition) loop.cond;
+                    if (c.cond1 instanceof Node) visitNode((Node) c.cond1);
+                } else if (loop.cond instanceof Node) {
+                    visitNode((Node) loop.cond);
                 }
             }
             loop_follow.remove(loop_follow.size() - 1);

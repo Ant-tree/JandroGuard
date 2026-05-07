@@ -25,8 +25,12 @@
  * <p>Anything in the sibling packages
  * {@code com.jandroguard.decompiler.{block,control,dataflow,graph,instruction,node,util,writer}}
  * is <strong>buggy dead code</strong> that is being replaced by this port —
- * see {@code LEGACY_DEAD_CODE.md} at the parent directory.  Production code
- * (i.e. {@link com.jandroguard.JandroGuard#decompileClass}) will switch
- * over to this package at task B14.</p>
+ * see {@code LEGACY_DEAD_CODE.md} at the parent directory.  Production
+ * decompile entry points
+ * ({@link com.jandroguard.JandroGuard#decompileClass},
+ *  {@link com.jandroguard.JandroGuard#decompileMethod},
+ *  {@link com.jandroguard.JandroGuard#decompileMethodAST})
+ * route through this package; the class-level cutover happened at
+ * task B14, the method-level cutover at the dad-integration follow-up.</p>
  */
 package com.jandroguard.decompiler.dad;

@@ -39,6 +39,18 @@ public class IRForm {
     public List<Object> getUsedVars() { return Collections.emptyList(); }
 
     /**
+     * Per-instance reentrancy flag for {@link #getUsedVars}.  After
+     * SSA / propagation a {@code var_map} entry can transitively point
+     * back at the IR that owns it, which makes a naive recursive walk
+     * blow the JVM stack on real-world obfuscated APKs (the corpus
+     * hit ~3 instances per 100k classes).  Subclasses that recurse
+     * through {@code var_map} – {@link InvokeInstruction} and its
+     * children – flip this on entry and clear it in a {@code finally}
+     * so re-entry returns an empty list instead of recursing.
+     */
+    protected transient boolean usedVarsVisiting;
+
+    /**
      * Polymorphic access to the {@code .v} field Python relies on for
      * register-key extraction.  Default is {@code null}; subclasses
      * that carry a {@code .v} field ({@link Variable}, {@link Constant},

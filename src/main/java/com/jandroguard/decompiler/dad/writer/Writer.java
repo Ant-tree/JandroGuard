@@ -253,7 +253,19 @@ public class Writer implements Visitor {
                 || node == top(try_follow)) {
             return;
         }
-        if (!node.type.is_return && visited_nodes.contains(node)) return;
+        // Python's writer skips the visited check for return-typed
+        // nodes so multiple `return` paths through a method all get
+        // emitted.  But if a LoopBlock inherits is_return (e.g. an
+        // obfuscated `while(true) { return X; }` whose body is the
+        // single return block), the bypass turns into an infinite
+        // recursion via visit_loop_node → visit_node → visit_loop_node.
+        // Loops always cycle-break on a re-visit – there is no
+        // is_loop flag on NodeType in our port; LoopBlock-ness is
+        // detected via the runtime type instead.
+        if (visited_nodes.contains(node)
+                && (node instanceof LoopBlock || !node.type.is_return)) {
+            return;
+        }
         visited_nodes.add(node);
         if (node instanceof BasicBlock) {
             BasicBlock bb = (BasicBlock) node;
@@ -306,9 +318,17 @@ public class Writer implements Visitor {
             visitNode(loop.true_);
         } else {
             // Python visits loop.cond – a Condition tree.  Walk through
-            // the cond's first leaf-ish member.
-            if (loop.cond != null && loop.cond.cond1 instanceof Node) {
-                visitNode((Node) loop.cond.cond1);
+            // the cond's first leaf-ish member.  loop.cond is now duck-
+            // typed (Object) – it can be a Condition or a raw Node when
+            // while_block_struct wrapped the original block.
+            if (loop.cond instanceof com.jandroguard.decompiler.dad.basicblocks.Condition) {
+                com.jandroguard.decompiler.dad.basicblocks.Condition c =
+                        (com.jandroguard.decompiler.dad.basicblocks.Condition) loop.cond;
+                if (c.cond1 instanceof Node) {
+                    visitNode((Node) c.cond1);
+                }
+            } else if (loop.cond instanceof Node) {
+                visitNode((Node) loop.cond);
             }
         }
         loop_follow.remove(loop_follow.size() - 1);

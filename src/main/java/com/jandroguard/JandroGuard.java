@@ -1,15 +1,15 @@
 package com.jandroguard;
 
 import com.jandroguard.core.apk.APK;
-import com.jandroguard.core.dex.DalvikCode;
 import com.jandroguard.core.dex.DEX;
-import com.jandroguard.core.dex.EncodedMethod;
-import com.jandroguard.core.dex.Instruction;
 import com.jandroguard.core.analysis.Analysis;
 import com.jandroguard.core.analysis.ClassAnalysis;
 import com.jandroguard.core.analysis.MethodAnalysis;
 import com.jandroguard.core.axml.AXMLParser;
 import com.jandroguard.core.axml.ARSCParser;
+import com.jandroguard.decompiler.dad.Decompiler;
+import com.jandroguard.decompiler.dad.adapter.JandroClassDefItem;
+import com.jandroguard.decompiler.dad.adapter.JandroMethodAnalysis;
 import com.jandroguard.export.CallGraphExporter;
 
 import org.jgrapht.graph.DefaultDirectedGraph;
@@ -222,12 +222,11 @@ public class JandroGuard {
     /**
      * Decompile a method to Java source code.
      *
-     * <p>The DAD decompiler pipeline (control-flow / data-flow analysis,
-     * structuring, code generation) is still being ported from
-     * {@code androguard.decompiler.dad}.  Until the full pipeline is in
-     * place we emit a structured fallback that summarises the bytecode of
-     * the method so callers always get a non-empty, deterministic source
-     * representation.</p>
+     * <p>Routes through the {@code com.jandroguard.decompiler.dad}
+     * pipeline alongside {@link #decompileClass} – the same
+     * {@code DvMethod} code path the class-level decompile uses, so
+     * per-method output matches the per-method slice of the
+     * class-level golden corpus line-for-line.</p>
      *
      * @param method the method analysis object
      * @return Java source code string (never {@code null})
@@ -237,10 +236,8 @@ public class JandroGuard {
             return "";
         }
         try {
-            // Constructors / <clinit> need to know their owning class'
-            // simple name (androguard renders ctors as `ClassName(...)`).
-            String simple = simpleClassName(method.getClassName());
-            return renderMethodSource(method, simple);
+            return new Decompiler().getSourceMethod(
+                    new JandroMethodAnalysis(method));
         } catch (Exception e) {
             logger.warn("Failed to decompile method: {}", method, e);
             return "// Decompilation failed: " + e.getMessage();
@@ -254,7 +251,10 @@ public class JandroGuard {
      * available, mirroring Python's behaviour of yielding an empty body).
      * For concrete methods the returned map always contains a {@code body}
      * entry, matching the contract of androguard's
-     * {@code dad.JSONWriter.get_ast()}.</p>
+     * {@code dad.JSONWriter.get_ast()}.  Routes through the
+     * {@code com.jandroguard.decompiler.dad} pipeline for the actual
+     * AST construction (same {@code DvMethod} the source-level path
+     * uses).</p>
      *
      * @param method the method analysis object
      * @return AST as a Map, or {@code null} when the method has no code body
@@ -263,17 +263,14 @@ public class JandroGuard {
         if (method == null || method.isExternal()) {
             return null;
         }
-        EncodedMethod encoded = method.getMethod();
-        if (encoded == null) {
-            return null;
-        }
         // Native / abstract methods carry no code; Python returns no AST in
         // this case, so we surface that as null too.
-        if (encoded.getCode() == null) {
+        if (method.getMethod() == null || method.getMethod().getCode() == null) {
             return null;
         }
         try {
-            return buildMethodAst(method, encoded);
+            return new Decompiler().getAstMethod(
+                    new JandroMethodAnalysis(method));
         } catch (Exception e) {
             logger.warn("Failed to decompile method AST: {}", method, e);
             return null;
@@ -296,10 +293,11 @@ public class JandroGuard {
             return "";
         }
         try {
-            com.jandroguard.decompiler.dad.adapter.JandroClassDefItem adapter =
-                    new com.jandroguard.decompiler.dad.adapter.JandroClassDefItem(
-                            classAnalysis.getVmClass(), this.analysis);
-            return new com.jandroguard.decompiler.dad.Decompiler().getSourceClass(adapter);
+            JandroClassDefItem adapter = new JandroClassDefItem(
+                    classAnalysis.getVmClass(),
+                    this.analysis
+            );
+            return new Decompiler().getSourceClass(adapter);
         } catch (Exception e) {
             logger.warn("Failed to decompile class: {}", classAnalysis, e);
             return "// Decompilation failed: " + e.getMessage();
@@ -394,332 +392,11 @@ public class JandroGuard {
                 ".*", ".*", ".*", ".*", false);
     }
 
-    // --- Decompilation helpers ----------------------------------------------------
-
-    // M2/M6 baseline `renderClassSource` / `renderFieldSource` were
-    // deleted on the B14 -> C2 cleanup once the dad/ pipeline took
-    // over decompileClass.  Method-level rendering (renderMethodSource
-    // and friends) is still wired into decompileMethod – a follow-up
-    // task will route that through dad/ as well.
-
-    /**
-     * Method signature + body skeleton matching androguard's
-     * {@code writer.py} formatting.  See class javadoc for what is
-     * already faithful and what is still a placeholder.
-     */
-    private String renderMethodSource(MethodAnalysis ma, String simpleClassName) {
-        StringBuilder sb = new StringBuilder();
-        String name = ma.getName();
-        boolean isCtor = "<init>".equals(name);
-        boolean isClinit = "<clinit>".equals(name);
-
-        // Strip "constructor" – androguard hides this implicit modifier.
-        String access = ma.getAccessFlagsString();
-        String visibleAccess = (access == null ? "" : access)
-                .replace("constructor", "")
-                .trim()
-                .replaceAll("\\s+", " ");
-
-        sb.append("    ");
-        if (isClinit) {
-            // androguard renders `<clinit>` as `static <ClassName>(...)`,
-            // collapsing access flags into the leading "static" keyword.
-            if (!visibleAccess.contains("static")) {
-                sb.append("static ");
-            } else {
-                sb.append(visibleAccess).append(' ');
-            }
-            sb.append(simpleClassName);
-        } else if (isCtor) {
-            if (!visibleAccess.isEmpty()) sb.append(visibleAccess).append(' ');
-            sb.append(simpleClassName);
-        } else {
-            if (!visibleAccess.isEmpty()) sb.append(visibleAccess).append(' ');
-            sb.append(prettifyType(extractReturnType(ma.getDescriptor())))
-              .append(' ').append(name);
-        }
-
-        // Parameter list: each "<type> p<reg>" where reg is the register
-        // the param sits in (registers_size - ins_size + this-offset, +
-        // wide types take two registers).
-        sb.append('(');
-        List<String> paramTypes = extractParamTypes(ma.getDescriptor());
-        EncodedMethod m = ma.getMethod();
-        DalvikCode code = m == null ? null : m.getCode();
-        boolean isStatic = visibleAccess.contains("static") || isClinit;
-        int paramReg;
-        if (code != null) {
-            paramReg = code.getRegistersSize() - code.getInsSize();
-        } else {
-            // Without code we still want to render the signature; assume
-            // params live in registers starting at 0/1 like androguard
-            // does for native / abstract methods.
-            paramReg = 0;
-        }
-        if (!isStatic) paramReg += 1; // skip "this"
-
-        for (int i = 0; i < paramTypes.size(); i++) {
-            if (i > 0) sb.append(", ");
-            String pt = paramTypes.get(i);
-            sb.append(prettifyType(pt)).append(" p").append(paramReg);
-            paramReg += isWideType(pt) ? 2 : 1;
-        }
-        sb.append(")\n");
-
-        // Body
-        sb.append("    {\n");
-        sb.append(renderMethodBody(m, ma));
-        sb.append("    }\n");
-        return sb.toString();
-    }
-
-    /**
-     * Body emission for a method (M2 stub).
-     *
-     * <p>Still on the legacy {@code decompileMethod} path – emits an
-     * empty body for native/abstract methods and a single
-     * {@code return;} for any method that contains a return-* opcode.
-     * A follow-up task will route {@code decompileMethod} through the
-     * dad/ pipeline alongside {@link #decompileClass}; until then this
-     * remains as the method-level fallback.</p>
-     */
-    private static String renderMethodBody(EncodedMethod m, MethodAnalysis ma) {
-        if (m == null || m.getCode() == null) {
-            // Native / abstract: androguard emits an empty body.
-            return "";
-        }
-        StringBuilder sb = new StringBuilder();
-        boolean sawReturn = false;
-        for (Instruction ins : m.getInstructions()) {
-            int op = ins.getOpValue();
-            if (op >= 0x0e && op <= 0x11) {
-                sawReturn = true;
-                break;
-            }
-        }
-        if (sawReturn) sb.append("        return;\n");
-        return sb.toString();
-    }
-
-    // ---- type / signature helpers ----
-
-    private static String stripTrailingSemicolon(String dexClassName) {
-        if (dexClassName == null) return "";
-        if (dexClassName.endsWith(";")) {
-            return dexClassName.substring(0, dexClassName.length() - 1);
-        }
-        return dexClassName;
-    }
-
-    /**
-     * Reproduce {@code androguard.decompiler.util.get_type}.  Used for
-     * fields, parameters and return types – the path that strips the
-     * {@code java.lang} prefix via Python's per-character {@code lstrip}.
-     *
-     * <p>Examples (matching upstream byte-for-byte, including the
-     * upstream {@code lstrip} quirk):</p>
-     *
-     * <ul>
-     *   <li>{@code I}                       → {@code int}</li>
-     *   <li>{@code Ljava/lang/String;}     → {@code String}</li>
-     *   <li>{@code Ljava/lang/Object;}     → {@code Object}</li>
-     *   <li>{@code Ljava/util/List;}       → {@code java.util.List}</li>
-     *   <li>{@code [I}                     → {@code int[]}</li>
-     *   <li>{@code [[Ljava/lang/String;}   → {@code String[][]}</li>
-     * </ul>
-     */
-    static String prettifyType(String descriptor) {
-        if (descriptor == null || descriptor.isEmpty()) return "void";
-        int arrayDepth = 0;
-        int i = 0;
-        while (i < descriptor.length() && descriptor.charAt(i) == '[') {
-            arrayDepth++;
-            i++;
-        }
-        String core = descriptor.substring(i);
-        String pretty;
-        switch (core) {
-            case "V": pretty = "void"; break;
-            case "Z": pretty = "boolean"; break;
-            case "B": pretty = "byte"; break;
-            case "S": pretty = "short"; break;
-            case "C": pretty = "char"; break;
-            case "I": pretty = "int"; break;
-            case "J": pretty = "long"; break;
-            case "F": pretty = "float"; break;
-            case "D": pretty = "double"; break;
-            default:
-                if (core.startsWith("L") && core.endsWith(";")) {
-                    String inner = core.substring(1, core.length() - 1);
-                    if (inner.startsWith("java/lang")) {
-                        // androguard does inner.lstrip("java/lang/") which
-                        // strips any prefix character that appears in the
-                        // set {j,a,v,/,l,n,g}.  Replicate the per-char
-                        // behaviour exactly (including the buggy edge
-                        // cases) so output stays byte-identical.
-                        inner = lstripCharSet(inner, "java/lang/");
-                    }
-                    pretty = inner.replace('/', '.');
-                } else {
-                    pretty = core;
-                }
-        }
-        StringBuilder sb = new StringBuilder(pretty);
-        for (int d = 0; d < arrayDepth; d++) sb.append("[]");
-        return sb.toString();
-    }
-
-    /**
-     * Used for {@code extends} and {@code implements} clauses, which
-     * bypass {@link #prettifyType}'s {@code lstrip} shortening – e.g.
-     * {@code Ljava/lang/Exception;} appears as {@code java.lang.Exception},
-     * not {@code Exception}.
-     */
-    private static String descriptorToDottedName(String descriptor) {
-        if (descriptor == null || descriptor.isEmpty()) return "";
-        int i = 0;
-        while (i < descriptor.length() && descriptor.charAt(i) == '[') i++;
-        String core = descriptor.substring(i);
-        if (core.startsWith("L") && core.endsWith(";")) {
-            return core.substring(1, core.length() - 1).replace('/', '.');
-        }
-        return core;
-    }
-
-    /**
-     * Mirror of Python's {@code str.lstrip(chars)} – strip each leading
-     * character that appears in {@code chars} (treated as a set).
-     */
-    private static String lstripCharSet(String s, String chars) {
-        int idx = 0;
-        while (idx < s.length() && chars.indexOf(s.charAt(idx)) >= 0) {
-            idx++;
-        }
-        return s.substring(idx);
-    }
-
-    static String extractReturnType(String descriptor) {
-        if (descriptor == null) return "V";
-        int paren = descriptor.lastIndexOf(')');
-        if (paren < 0 || paren + 1 >= descriptor.length()) return "V";
-        return descriptor.substring(paren + 1).trim();
-    }
-
-    static List<String> extractParamTypes(String descriptor) {
-        List<String> out = new ArrayList<>();
-        if (descriptor == null) return out;
-        int open = descriptor.indexOf('(');
-        int close = descriptor.indexOf(')');
-        if (open < 0 || close < 0 || close <= open + 1) return out;
-        // Tolerate the spaced and unspaced forms used elsewhere in this
-        // codebase.
-        String params = descriptor.substring(open + 1, close).replace(" ", "");
-        int i = 0;
-        while (i < params.length()) {
-            int start = i;
-            while (i < params.length() && params.charAt(i) == '[') i++;
-            if (i >= params.length()) break;
-            char c = params.charAt(i);
-            if (c == 'L') {
-                int semi = params.indexOf(';', i);
-                if (semi < 0) { i = params.length(); break; }
-                i = semi + 1;
-            } else {
-                i++;
-            }
-            out.add(params.substring(start, i));
-        }
-        return out;
-    }
-
-    private static boolean isWideType(String descriptor) {
-        return "J".equals(descriptor) || "D".equals(descriptor);
-    }
-
-    // filterClassModifiers was the M2 access-flag filter; deleted in
-    // C2 cleanup along with renderClassSource.  Class header rendering
-    // now lives in the dad/ writer.
-
-    private Map<String, Object> buildMethodAst(MethodAnalysis ma, EncodedMethod encoded) {
-        Map<String, Object> ast = new LinkedHashMap<>();
-        ast.put("triple", List.of(
-                ma.getClassName() == null ? "" : ma.getClassName(),
-                ma.getName() == null ? "" : ma.getName(),
-                ma.getDescriptor() == null ? "" : ma.getDescriptor()));
-        ast.put("class", ma.getClassName());
-        ast.put("name", ma.getName());
-        ast.put("type", ma.getDescriptor());
-        ast.put("flags", ma.getAccessFlagsString());
-        ast.put("registers", encoded.getCode() != null ? encoded.getCode().getRegistersSize() : 0);
-        ast.put("comments", new ArrayList<>());
-        ast.put("params", new ArrayList<>());
-
-        List<Object> body = new ArrayList<>();
-        for (Instruction ins : encoded.getInstructions()) {
-            Map<String, Object> stmt = new LinkedHashMap<>();
-            stmt.put("op", ins.getName());
-            stmt.put("opcode", ins.getOpValue());
-            stmt.put("offset", ins.getRefOffset());
-            body.add(stmt);
-        }
-        ast.put("body", body);
-        return ast;
-    }
-
-    /**
-     * Walk the raw bytecode looking for {@code fill-array-data-payload}
-     * blocks (pseudo-opcode 0x0300) and extract the integer values they
-     * encode.  This lets us surface the literal initialisers that
-     * {@code fill-array-data} would copy at runtime without depending on
-     * the full instruction decoder for those payloads.
-     */
-    private static List<Long> extractFillArrayPayloadValues(byte[] bytecode) {
-        List<Long> values = new ArrayList<>();
-        if (bytecode == null) return values;
-        int i = 0;
-        while (i + 1 < bytecode.length) {
-            int word = (bytecode[i] & 0xff) | ((bytecode[i + 1] & 0xff) << 8);
-            if (word == 0x0300) {
-                if (i + 8 > bytecode.length) break;
-                int elementWidth = (bytecode[i + 2] & 0xff) | ((bytecode[i + 3] & 0xff) << 8);
-                long size = ((long) (bytecode[i + 4] & 0xff))
-                        | ((long) (bytecode[i + 5] & 0xff) << 8)
-                        | ((long) (bytecode[i + 6] & 0xff) << 16)
-                        | ((long) (bytecode[i + 7] & 0xff) << 24);
-                int dataStart = i + 8;
-                long dataLen = size * elementWidth;
-                if (dataStart + dataLen > bytecode.length) break;
-                for (long n = 0; n < size; n++) {
-                    long v = 0;
-                    for (int b = 0; b < elementWidth; b++) {
-                        v |= ((long) (bytecode[dataStart + (int) (n * elementWidth) + b] & 0xff)) << (8 * b);
-                    }
-                    if (elementWidth == 1 && (v & 0x80) != 0) v |= ~0xffL;
-                    if (elementWidth == 2 && (v & 0x8000) != 0) v |= ~0xffffL;
-                    if (elementWidth == 4 && (v & 0x80000000L) != 0) v |= ~0xffffffffL;
-                    values.add(v);
-                }
-                // align payload size up to a 16-bit code unit
-                long payloadBytes = 8 + dataLen;
-                if ((payloadBytes & 1) != 0) payloadBytes++;
-                i += (int) payloadBytes;
-            } else {
-                i += 2;
-            }
-        }
-        return values;
-    }
-
-    private static String simpleClassName(String descriptor) {
-        if (descriptor == null) return "UnknownClass";
-        String d = descriptor;
-        while (d.startsWith("[")) d = d.substring(1);
-        if (d.startsWith("L") && d.endsWith(";")) d = d.substring(1, d.length() - 1);
-        int slash = d.lastIndexOf('/');
-        if (slash >= 0) d = d.substring(slash + 1);
-        if (d.isEmpty()) return "UnknownClass";
-        return d;
-    }
+    // Decompilation helpers used to live here – method signature
+    // rendering, type prettification, AST construction.  All of that
+    // is now handled by the dad/ pipeline (DvMethod / Writer /
+    // JSONWriter), routed through the public decompileMethod /
+    // decompileMethodAST entry points above.
 
     @Override
     public String toString() {

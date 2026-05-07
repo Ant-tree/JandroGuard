@@ -108,13 +108,22 @@ public class InvokeInstruction extends IRForm {
     }
 
     @Override public List<Object> getUsedVars() {
-        List<Object> lused = new ArrayList<>();
-        for (Object a : args) {
-            lused.addAll(var_map.get(a).getUsedVars());
+        // After SSA / propagation a var_map entry can transitively
+        // point back at this very instruction.  Without a reentrancy
+        // guard that's a stack-blow on real-world obfuscated APKs.
+        if (usedVarsVisiting) return java.util.Collections.emptyList();
+        usedVarsVisiting = true;
+        try {
+            List<Object> lused = new ArrayList<>();
+            for (Object a : args) {
+                lused.addAll(var_map.get(a).getUsedVars());
+            }
+            lused.addAll(var_map.get(base).getUsedVars());
+            Set<Object> dedup = new LinkedHashSet<>(lused);
+            return new ArrayList<>(dedup);
+        } finally {
+            usedVarsVisiting = false;
         }
-        lused.addAll(var_map.get(base).getUsedVars());
-        Set<Object> dedup = new LinkedHashSet<>(lused);
-        return new ArrayList<>(dedup);
     }
 
     @Override public Object visit(Visitor visitor) {

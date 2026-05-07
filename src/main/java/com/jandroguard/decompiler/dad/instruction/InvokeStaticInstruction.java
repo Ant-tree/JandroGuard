@@ -24,11 +24,19 @@ public class InvokeStaticInstruction extends InvokeInstruction {
     }
 
     @Override public List<Object> getUsedVars() {
-        List<Object> lused = new ArrayList<>();
-        for (Object a : args) {
-            lused.addAll(var_map.get(a).getUsedVars());
+        // Same reentrancy guard as InvokeInstruction – cycles in
+        // var_map made the recursion blow up on the corpus.
+        if (usedVarsVisiting) return java.util.Collections.emptyList();
+        usedVarsVisiting = true;
+        try {
+            List<Object> lused = new ArrayList<>();
+            for (Object a : args) {
+                lused.addAll(var_map.get(a).getUsedVars());
+            }
+            Set<Object> dedup = new LinkedHashSet<>(lused);
+            return new ArrayList<>(dedup);
+        } finally {
+            usedVarsVisiting = false;
         }
-        Set<Object> dedup = new LinkedHashSet<>(lused);
-        return new ArrayList<>(dedup);
     }
 }

@@ -29,6 +29,25 @@ When androguard is upgraded or a new fixture lands, regenerate:
 Use `--only <filename>` to refresh just one fixture, and `--clean` to
 wipe the per-fixture subdir before writing.
 
+## Adding a new synthetic fixture
+
+For Tier-4 (control-flow-targeted) fixtures – small hand-written
+.java probes that exercise a specific DAD-pipeline shape – drop
+the source under `scripts/fixtures/sources/<Name>.java` and run:
+
+    ./scripts/fixtures/build_fixtures.sh <Name>
+
+The script compiles the source with javac, packages it via Android
+Build Tools' `d8`, drops the resulting `<Name>.dex` into
+`data/APK/`, and regenerates the matching golden tree.  Once the
+.dex and goldens are committed, `DecompileGoldenParityTest` picks
+the case up automatically – no Java-side wiring needed.
+
+Prereqs (PATH or env var):
+* `javac` from any JDK 11+
+* `d8` from Android Build Tools (or `$ANDROID_BUILD_TOOLS/d8`)
+* `androguard` CLI (`pip install androguard`)
+
 ## How they're consumed
 
 `DecompileGoldenParityTest` runs JandroGuard's `decompileClass` against

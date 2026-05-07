@@ -426,7 +426,12 @@ public final class ControlFlow {
         for (Node node : new ArrayList<>(graph.rpo)) {
             if (node.startloop) {
                 change = true;
-                LoopBlock newNode = new LoopBlock(node.name, null);
+                // Python: new_node = LoopBlock(node.name, node) — the original
+                // block becomes the loop's cond (duck-typed; the LoopBlock
+                // delegating methods now instanceof-dispatch on Condition vs
+                // Node so a CondBlock here works out of the box).  The earlier
+                // port stored null which NPE'd in updateAttributeWith.
+                LoopBlock newNode = new LoopBlock(node.name, node);
                 nodeMap.put(node, newNode);
                 newNode.copyFrom(node);
                 boolean entry = (node == graph.entry);

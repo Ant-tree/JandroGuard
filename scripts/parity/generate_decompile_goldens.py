@@ -30,15 +30,24 @@ DEFAULT_OUTPUT_DIR = os.path.join(JANDROGUARD_ROOT, "src", "test", "resources", 
 
 
 def _run_androguard(input_path: str, output_dir: str) -> int:
-    """Invoke `androguard decompile` and return its exit code."""
+    """Invoke ``androguard decompile`` and return its exit code.
+
+    NOTE: we deliberately do NOT pass ``capture_output=True`` here.
+    androguard 4.1.x's CLI (Click + loguru) hangs indefinitely in some
+    non-TTY scenarios when stdin is inherited but stdout/stderr are
+    captured – ``ps`` shows the child sleeping (S+) at 0% CPU because
+    it's blocked reading from a stdin nobody is going to write to.
+    Two-part fix: redirect stdin to ``/dev/null`` so any read fails
+    fast, and let stdout/stderr stream straight through to the
+    parent's terminal so the user sees per-class progress instead of
+    a silent multi-minute pause that looks like a deadlock.
+    """
     cmd = [
         "androguard", "decompile",
         input_path,
         "-o", output_dir,
     ]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
-    if proc.returncode != 0:
-        sys.stderr.write(proc.stderr)
+    proc = subprocess.run(cmd, stdin=subprocess.DEVNULL)
     return proc.returncode
 
 
@@ -99,7 +108,16 @@ def main(argv=None) -> int:
                     if not n.endswith(".java"):
                         continue
                     src = os.path.join(root, n)
-                    dst = os.path.join(target_dir, n)
+                    # Preserve androguard's package directory layout rather
+                    # than flattening – on real APKs two classes in different
+                    # packages can share a simple name (MainActivity, R, ...)
+                    # and a flat copy silently overwrites them.  The Java-side
+                    # parity test reconstructs the DEX descriptor from this
+                    # relative path (``com/foo/Bar.java`` -> ``Lcom/foo/Bar;``)
+                    # so the golden tree shape is the matching contract.
+                    rel = os.path.relpath(src, tmp)
+                    dst = os.path.join(target_dir, rel)
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
                     shutil.copyfile(src, dst)
                     collected += 1
             print(f"[ok]   {os.path.basename(fx)} -> {os.path.relpath(target_dir, JANDROGUARD_ROOT)}  ({collected} class file(s))")

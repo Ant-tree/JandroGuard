@@ -1,5 +1,6 @@
 package com.jandroguard.decompiler.dad.basicblocks;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -7,21 +8,41 @@ import com.jandroguard.decompiler.dad.Node;
 import com.jandroguard.decompiler.dad.instruction.IRForm;
 import com.jandroguard.decompiler.dad.instruction.Visitor;
 
-/** 1:1 port of {@code basic_blocks.py LoopBlock}. */
+/**
+ * 1:1 port of {@code basic_blocks.py LoopBlock}.
+ *
+ * <p>Python's {@code self.cond} is duck-typed: it can hold either a
+ * {@link Condition} (when constructed from short-circuit folding) or
+ * a raw {@link Node} (when {@code while_block_struct} wraps an
+ * existing block).  We mirror that with an {@code Object cond} and
+ * dispatch the four delegating methods via {@code instanceof}.</p>
+ */
 public class LoopBlock extends CondBlock {
 
-    public Condition cond;
+    public Object cond;
 
-    public LoopBlock(String name, Condition cond) {
+    public LoopBlock(String name, Object cond) {
         super(name, null);
         this.cond = cond;
     }
 
-    @Override public List<IRForm> getIns() { return cond.getIns(); }
+    @Override public List<IRForm> getIns() {
+        if (cond instanceof Condition)  return ((Condition) cond).getIns();
+        if (cond instanceof BasicBlock) return ((BasicBlock) cond).getIns();
+        return Collections.emptyList();
+    }
 
-    @Override public void neg() { cond.neg(); }
+    @Override public void neg() {
+        if (cond instanceof Condition)  { ((Condition) cond).neg();  return; }
+        if (cond instanceof CondBlock)  { ((CondBlock) cond).neg();  return; }
+        // Other shapes have no neg() — match python's AttributeError silently.
+    }
 
-    public List<Object[]> getLocWithInsCond() { return cond.getLocWithIns(); }
+    public List<Object[]> getLocWithInsCond() {
+        if (cond instanceof Condition)  return ((Condition) cond).getLocWithIns();
+        if (cond instanceof BasicBlock) return ((BasicBlock) cond).getLocWithIns();
+        return Collections.emptyList();
+    }
 
     @Override public Object visit(Visitor visitor) { return visitor.visitLoopNode(this); }
 
@@ -29,24 +50,29 @@ public class LoopBlock extends CondBlock {
      * Python: {@code def visit_cond(self, visitor): return self.cond.visit_cond(visitor)}.
      * In our port {@link Condition} doesn't have its own {@code visitCond} – we
      * delegate through {@link Condition#visit(Visitor)} which produces the
-     * same effect (visits the short-circuit chain).
+     * same effect.  When {@code cond} is a {@link Node} we route through
+     * its own {@code visit(Visitor)} – matching python where the wrapped
+     * block's visit decides the IR shape.
      */
     @Override public Object visitCond(Visitor visitor) {
-        return cond.visit(visitor);
+        // Python: self.cond.visit_cond(visitor).  Both Condition and
+        // CondBlock define it in upstream; in our port Condition's
+        // visit(Visitor) plays the role of Python's visit_cond
+        // (delegates into the wrapped cond / chain).  CondBlock has its
+        // own visitCond, which is what we want when while_block_struct
+        // wrapped a real block as the loop's cond.
+        if (cond instanceof Condition) return ((Condition) cond).visit(visitor);
+        if (cond instanceof CondBlock) return ((CondBlock) cond).visitCond(visitor);
+        return null;
     }
 
     @Override public void updateAttributeWith(Map<Node, Node> n_map) {
         super.updateAttributeWith(n_map);
-        // Python: self.cond.update_attribute_with(n_map).  Condition itself
-        // doesn't define this in upstream; the call would AttributeError if
-        // ever taken.  Mirror the call as a reflective best-effort: invoke
-        // the method when present, otherwise no-op.  This keeps us byte-for-
-        // byte aligned with the reachable upstream paths (where Condition
-        // is a CondBlock, which DOES have it).
-        try {
-            cond.getClass().getMethod("updateAttributeWith", Map.class).invoke(cond, n_map);
-        } catch (ReflectiveOperationException ignored) {
-            // Condition class doesn't define it – matches Python AttributeError.
+        // Python: self.cond.update_attribute_with(n_map).  Only the Node
+        // path defines it; Condition class itself doesn't and python would
+        // raise AttributeError.  Mirror with an instanceof guard.
+        if (cond instanceof Node) {
+            ((Node) cond).updateAttributeWith(n_map);
         }
     }
 

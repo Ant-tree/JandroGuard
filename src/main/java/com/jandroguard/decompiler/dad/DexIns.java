@@ -134,9 +134,19 @@ public class DexIns {
         return ins.getLiteral();
     }
 
-    /** {@code NNNN}: register count for invoke-range / filled-array-range. */
+    /**
+     * {@code NNNN} (androguard's name): the LAST register of an
+     * F3rc / F4rcc range, i.e. {@code CCCC + AA - 1}.  Not the count!
+     *
+     * <p>Callers that want the count call {@code ins.getRegisters().length}
+     * directly.  Earlier port returned the count which made
+     * {@code rangeRegs(CCCC(), NNNN())} compute a negative ArrayList
+     * capacity and blow up real-world invoke-virtual/range methods.</p>
+     */
     public int NNNN() {
-        return ins.getRegisters().length;
+        int[] regs = ins.getRegisters();
+        if (regs.length == 0) return -1;
+        return regs[regs.length - 1];
     }
 
     // --- Resolved kind references ------------------------------------
