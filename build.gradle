@@ -35,6 +35,11 @@ dependencies {
     // Test
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    // DecompileCrashCorpusTest attaches a logback ListAppender to
+    // DvClass's logger to capture method-level swallowed warnings;
+    // pull logback-classic onto the *test* compile classpath
+    // (production stays runtimeOnly).
+    testImplementation 'ch.qos.logback:logback-classic:1.5.6'
 }
 
 // ---------------------------------------------------------------------------
@@ -61,7 +66,21 @@ tasks.named('test') {
     //  - DecompileGoldenParityTest is now strict-by-default and at
     //    100% parity (post-B14), so it joins the default suite.  Its
     //    fixtures all live in src/test/resources, so it stays fast.
+    //  - DecompileCrashCorpusTest is a Tier-1 diagnostic that walks
+    //    the full TestAPK corpus and reports a baseline of dad/
+    //    pipeline failures – run it via testDecompileCrashCorpus.
+    //  - DecompileBodyDensityCorpusTest is a Tier-2 diagnostic that
+    //    measures per-method output density (empty / trivial / line
+    //    distribution) across the TestAPK corpus – run it via
+    //    testDecompileBodyDensity.
+    //  - DecompileLineParityCorpusTest is the Tier-2.B Java-vs-Python
+    //    line-parity baseline against on-disk androguard goldens for
+    //    the full corpus – run it via testDecompileLineParity (and
+    //    regenerate the goldens once via regenerateCorpusGoldens).
     exclude '**/parity/PythonCorpusParityTest.class'
+    exclude '**/parity/decompile/DecompileCrashCorpusTest.class'
+    exclude '**/parity/decompile/DecompileBodyDensityCorpusTest.class'
+    exclude '**/parity/decompile/DecompileLineParityCorpusTest.class'
 }
 
 tasks.register('testParityCorpus', Test) {
@@ -78,7 +97,25 @@ tasks.register('testParityCorpus', Test) {
 
     // The corpus is chunky – give the JVM enough room to chew on multidex
     // APKs without thrashing the GC.
-    maxHeapSize = '4g'
+    //
+    // PythonCorpusParityTest's AbstractParityTest base keeps a per-fixture
+    // JandroGuard cache live for the whole run (so all seven parameterised
+    // assertions can share the single parse).  By-method JUnit ordering
+    // means every fixture stays cached until the last test method finishes
+    // the entire corpus – the working set scales linearly with corpus size.
+    //
+    // Empirical per-fixture footprint (current 20-APK corpus):
+    //   * 4g → OOM at fixture 9  (DexReader.readAt during HeaderItem)
+    //   * 8g → OOM at fixture 20 (ClassDataItem.parseMethods)
+    //   * ≈ 400 MB / fixture, so 20 × 0.4 GB ≈ 8 GB hits the wall exactly
+    //     at the last fixture.  12g leaves ~30% headroom and supports up
+    //     to ~28 fixtures before the same wall returns.
+    //
+    // Once the corpus grows past ~28 APKs the right answer is no longer a
+    // bigger heap – it's a fixture-first @TestFactory layout in
+    // AbstractParityTest so the JandroGuard for fixture i can be released
+    // before fixture i+1 loads (see follow-up task in the project tracker).
+    maxHeapSize = '12g'
 
     // Best-effort: keep going on individual APK failures and print the
     // names of every failing fixture at the very end of the run.
@@ -151,6 +188,187 @@ tasks.register('testDecompileParity', Test) {
 
     testLogging {
         events 'standardOut', 'standardError', 'failed'
+        showStandardStreams = true
+        exceptionFormat = 'short'
+    }
+}
+
+// ---------------------------------------------------------------------------
+// `testDecompileCrashCorpus` – Tier-1 dad-pipeline diagnostic.  Walks
+//                              every APK in TestAPK, decompiles every
+//                              internal class, and reports
+//                              (1) top-level Throwables and
+//                              (2) method-level WARN logs that
+//                              DvClass.process silently swallows.
+//                              Prints a baseline summary keyed by the
+//                              exception simple-name.  Doesn't fail
+//                              the build on counts > 0 – it's a
+//                              progress tracker, not a gate.  Once the
+//                              numbers hit zero, flip the suite to
+//                              fail-on-error mode by removing
+//                              ignoreFailures.
+// ---------------------------------------------------------------------------
+tasks.register('testDecompileCrashCorpus', Test) {
+    description = "Hard-fail gate against dad-pipeline decompile crashes across the TestAPK corpus."
+    group = "verification"
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    useJUnitPlatform()
+    include '**/parity/decompile/DecompileCrashCorpusTest.class'
+
+    maxHeapSize = '4g'
+    // After the baseline reached 0/0/0 across 20 APKs / ~250k classes
+    // (Tier-1 graduation), any new decompile crash should fail the
+    // build.  Pass `-PtestDecompileCrashIgnoreFailures=true` to fall
+    // back to the soft baseline mode while iterating on a regression.
+    if (project.hasProperty('testDecompileCrashIgnoreFailures')
+            && project.getProperty('testDecompileCrashIgnoreFailures').toString() == 'true') {
+        ignoreFailures = true
+    }
+
+    // Forward the three tunable knobs to the forked test JVM:
+    //   -DcorpusApkDir=/path           override corpus location
+    //   -DcorpusApkLimit=N             only run on first N APKs (fast iteration)
+    //   -DcorpusApkTimeoutMin=N        per-APK timeout in minutes (default 5)
+    ['corpusApkDir', 'corpusApkLimit', 'corpusApkTimeoutMin'].each { key ->
+        if (System.getProperty(key) != null) {
+            systemProperty key, System.getProperty(key)
+        }
+    }
+
+    testLogging {
+        events 'standardOut', 'failed'
+        showStandardStreams = true
+        exceptionFormat = 'short'
+    }
+}
+
+// ---------------------------------------------------------------------------
+// `testDecompileBodyDensity` – Tier-2 silent-failure baseline.  Walks
+//                               the TestAPK corpus, calls decompileMethod
+//                               on every concrete internal method, and
+//                               prints body-density stats (empty / trivial
+//                               counts, line-count percentiles).  Companion
+//                               to testDecompileCrashCorpus: that one
+//                               catches the loud failures (Throwables and
+//                               swallowed WARNs); this one catches the
+//                               quiet ones (decompile returned an empty
+//                               or near-empty body).  Always succeeds –
+//                               read the run output as the baseline.
+// ---------------------------------------------------------------------------
+tasks.register('testDecompileBodyDensity', Test) {
+    description = "Tier-2 baseline: decompile body density across the TestAPK corpus."
+    group = "verification"
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    useJUnitPlatform()
+    include '**/parity/decompile/DecompileBodyDensityCorpusTest.class'
+
+    // 4 GB matches testDecompileCrashCorpus: the test does not cache
+    // JandroGuard across APKs (one live at a time, GC-eligible after
+    // each parameterised invocation) so memory stays bounded by the
+    // single largest APK regardless of corpus size.
+    maxHeapSize = '4g'
+
+    // Tier-2 is a progress gauge, not a gate – the run prints numbers
+    // and always succeeds.  Promote to fail-on-regression by adding
+    // an asserts-against-committed-baseline pass once the numbers
+    // stabilise.
+    ignoreFailures = true
+
+    // Forward the same tunable knobs as testDecompileCrashCorpus so
+    // operators can iterate on a single APK quickly.
+    ['corpusApkDir', 'corpusApkLimit', 'corpusApkTimeoutMin'].each { key ->
+        if (System.getProperty(key) != null) {
+            systemProperty key, System.getProperty(key)
+        }
+    }
+
+    testLogging {
+        events 'standardOut', 'failed'
+        showStandardStreams = true
+        exceptionFormat = 'short'
+    }
+}
+
+// ---------------------------------------------------------------------------
+// `regenerateCorpusGoldens` – one-off generator for the per-class
+//                              androguard goldens that
+//                              testDecompileLineParity reads.  Wraps
+//                              scripts/parity/generate_decompile_goldens.py
+//                              with the corpus-side defaults.  The
+//                              output (multi-GB) lands under
+//                              `.parity-corpus-goldens/` (top-level,
+//                              gitignored, survives `./gradlew clean`).
+//                              Run this once per androguard upgrade or
+//                              corpus change; testDecompileLineParity
+//                              picks up the result automatically.
+// ---------------------------------------------------------------------------
+tasks.register('regenerateCorpusGoldens', Exec) {
+    description = "Generate per-class androguard goldens for the full TestAPK corpus."
+    group = "verification"
+
+    def apkDir = System.getProperty('corpusApkDir',
+            project.projectDir.toPath().resolve('../TestAPK').toString())
+    def goldenDir = System.getProperty('corpusGoldenDir',
+            project.projectDir.toPath().resolve('.parity-corpus-goldens').toString())
+
+    workingDir project.projectDir
+    commandLine 'python3', 'scripts/parity/generate_decompile_goldens.py',
+            '--inputs', apkDir,
+            '--outputs', goldenDir
+    // No --clean: re-running overwrites the per-fixture subdir contents
+    // anyway, and skipping --clean preserves the partial results when
+    // the user iterates on a single APK via --only.
+}
+
+// ---------------------------------------------------------------------------
+// `testDecompileLineParity` – Tier-2.B parity gauge.  Walks the
+//                              TestAPK corpus, line-diffs every class
+//                              JandroGuard.decompileClass produces
+//                              against the matching androguard golden
+//                              under `.parity-corpus-goldens/`, and
+//                              prints a global matched/expected ratio
+//                              + 100%-class-count baseline.  Goldens
+//                              must be generated first via
+//                              regenerateCorpusGoldens; the test
+//                              skips (Assumptions.abort) any APK
+//                              whose goldens are missing.
+// ---------------------------------------------------------------------------
+tasks.register('testDecompileLineParity', Test) {
+    description = "Tier-2.B baseline: line-level parity against androguard goldens across the TestAPK corpus."
+    group = "verification"
+
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+
+    useJUnitPlatform()
+    include '**/parity/decompile/DecompileLineParityCorpusTest.class'
+
+    // 4 GB matches the other corpus walks – one JandroGuard live at a
+    // time, no cross-APK cache.  Heap pressure here comes from the
+    // golden file reads (large strings) more than from JG itself.
+    maxHeapSize = '4g'
+
+    // Tier-2.B is a progress gauge, not a gate – assertions never
+    // fail.  Promote later by committing a baseline JSON and
+    // asserting against it.
+    ignoreFailures = true
+
+    // Same tunable knobs as the other corpus tasks, plus the golden
+    // location override.
+    ['corpusApkDir', 'corpusGoldenDir', 'corpusApkLimit', 'corpusApkTimeoutMin'].each { key ->
+        if (System.getProperty(key) != null) {
+            systemProperty key, System.getProperty(key)
+        }
+    }
+
+    testLogging {
+        events 'standardOut', 'failed'
         showStandardStreams = true
         exceptionFormat = 'short'
     }

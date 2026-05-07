@@ -4,3 +4,8 @@
 *.log
 build/
 src/test/resources/parity-corpus/*.json
+/.gradle/
+# Tier 2.B (DecompileLineParityCorpusTest) generates per-class
+# androguard goldens for the full TestAPK corpus on demand.  Multi-GB,
+# regenerable via `./gradlew regenerateCorpusGoldens`, never committed.
+/.parity-corpus-goldens/
