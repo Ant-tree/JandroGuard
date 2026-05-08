@@ -1,3 +1,5 @@
+[English](README.md) | [한국어](README_ko.md)
+
 # JandroGuard
 
 [AndroGuard](https://github.com/androguard/androguard) Python 라이브러리의 Java 11 포트입니다. 같은 입력에 같은 출력 — androguard 의 pentest / UI 스택을 제외한 모든 기능에 대해 upstream 과 라인 단위 동일성을 목표로 합니다.
