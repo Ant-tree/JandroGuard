@@ -303,7 +303,14 @@ tasks.register('regenerateCorpusGoldens', Exec) {
     workingDir project.projectDir
     commandLine 'python3', 'scripts/parity/generate_decompile_goldens.py',
             '--inputs', apkDir,
-            '--outputs', goldenDir
+            '--outputs', goldenDir,
+            // Tier 2.B corpus needs case-sensitive output so d8 /
+            // desugar's case-distinct classes (Jd vs jd, n4 vs N4 etc.)
+            // don't collide on macOS APFS.  build_fixtures.sh
+            // intentionally omits this flag because the in-tree
+            // decompile-golden directory is committed and must stay
+            // a regular case-insensitive dir.
+            '--case-sensitive'
     // No --clean: re-running overwrites the per-fixture subdir contents
     // anyway, and skipping --clean preserves the partial results when
     // the user iterates on a single APK via --only.

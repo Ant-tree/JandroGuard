@@ -100,18 +100,29 @@ def _ensure_case_sensitive_volume(target_dir: str, max_size: str = "30g") -> int
         return 0
 
     if os.path.isdir(target_dir) and os.listdir(target_dir):
+        # Existing regular dir with content (likely a previous run on
+        # the host's default case-insensitive APFS).  Move it aside so
+        # we can mount a fresh case-sensitive volume on the same path
+        # without losing the old data.  The user can verify the new
+        # run, then delete the .bak directory at their leisure – we
+        # never auto-delete potentially-useful goldens.
+        import time as _time  # local import: only needed in fallback path
+        backup = f"{target_dir}.bak-{int(_time.time())}"
         sys.stderr.write(
-            f"error: {target_dir} exists with content but is not a mount point.\n"
-            f"It was likely populated on the host's default case-insensitive\n"
-            f"APFS, where d8/desugar emits case-distinct classes (e.g.\n"
-            f"j$/util/stream/n4 vs N4) that collapse into one .java file with\n"
-            f"the wrong content.  To switch to a case-sensitive volume,\n"
-            f"delete the existing dir and re-run:\n"
-            f"  rm -rf {target_dir}\n"
-            f"This script will then create a case-sensitive APFS sparseimage\n"
-            f"at {image_path} and mount it at {target_dir}.\n"
+            f"[setup] {os.path.relpath(target_dir, JANDROGUARD_ROOT)} is a regular "
+            f"directory; moving aside to "
+            f"{os.path.relpath(backup, JANDROGUARD_ROOT)} so a fresh "
+            f"case-sensitive volume can be mounted on the same path "
+            f"(delete the backup once you've verified the new goldens).\n"
         )
-        return 2
+        try:
+            os.rename(target_dir, backup)
+        except OSError as e:
+            sys.stderr.write(
+                f"error: could not move {target_dir} to {backup}: {e}.\n"
+                f"  Manually move or remove the directory and re-run.\n"
+            )
+            return 2
 
     if not os.path.exists(image_path):
         sys.stderr.write(
@@ -207,6 +218,13 @@ def main(argv=None) -> int:
                         help="Restrict to specific input filenames (may be repeated).")
     parser.add_argument("--clean", action="store_true",
                         help="Wipe the per-fixture golden subdir before regenerating.")
+    parser.add_argument("--case-sensitive", action="store_true",
+                        help="On macOS, auto-create + mount a case-sensitive APFS "
+                             "sparseimage at --outputs so d8 / desugar's case-distinct "
+                             "class names don't collapse into one file.  Required for "
+                             "the full TestAPK corpus golden tree but NOT for the small "
+                             "in-tree fixtures (the committed `decompile-golden/` "
+                             "directory must stay a regular dir).")
     args = parser.parse_args(argv)
 
     if shutil.which("androguard") is None:
@@ -220,13 +238,19 @@ def main(argv=None) -> int:
         sys.stderr.write("No matching fixtures.\n")
         return 1
 
-    # macOS: ensure the goldens land on a case-sensitive APFS volume so
-    # d8/desugar's case-distinct class names (e.g. j$/util/stream/n4 vs
-    # N4) don't collapse into one file.  No-op on Linux (default
-    # filesystems are case-sensitive).
-    rc = _ensure_case_sensitive_volume(args.outputs)
-    if rc != 0:
-        return rc
+    # macOS: when explicitly requested via --case-sensitive, ensure the
+    # goldens land on a case-sensitive APFS volume so d8/desugar's
+    # case-distinct class names (e.g. j$/util/stream/n4 vs N4) don't
+    # collapse into one file.  No-op on Linux (default filesystems are
+    # case-sensitive).  Off by default because the small in-tree
+    # fixtures live in a committed regular directory that must NOT be
+    # turned into a mount point.
+    if args.case_sensitive:
+        rc = _ensure_case_sensitive_volume(args.outputs)
+        if rc != 0:
+            return rc
+    else:
+        os.makedirs(args.outputs, exist_ok=True)
     for fx in inputs:
         stem = os.path.splitext(os.path.basename(fx))[0]
         target_dir = os.path.join(args.outputs, stem)
@@ -255,26 +279,30 @@ def main(argv=None) -> int:
         # anything.  Hand it a path one level deeper that does NOT yet
         # exist so it just creates the directory without prompting.
         #
-        # NOTE 2: ``dir=args.outputs`` keeps the tempdir on the same
-        # case-sensitive volume as the goldens.  macOS' system tempdir
-        # (/var/folders/...) is the host's default case-insensitive
-        # APFS, so without this override androguard would emit both
-        # ``Jd.java`` and ``jd.java`` into a case-insensitive scratch
-        # and the second write would overwrite the first BEFORE our
-        # downstream copy ran.  The case-sensitive sparseimage we
-        # mount at args.outputs only protects the final destination;
-        # we have to extend that protection to androguard's working
-        # directory too.
+        # NOTE 2: in --case-sensitive mode we keep the tempdir on the
+        # same case-sensitive volume as the goldens.  macOS' system
+        # tempdir (/var/folders/...) is the host's default
+        # case-insensitive APFS, so without this override androguard
+        # would emit both ``Jd.java`` and ``jd.java`` into a
+        # case-insensitive scratch and the second write would
+        # overwrite the first BEFORE our downstream copy ran.  The
+        # case-sensitive sparseimage we mount at args.outputs only
+        # protects the final destination; we have to extend that
+        # protection to androguard's working directory too.  In
+        # default mode (small in-tree fixtures) the system tempdir is
+        # fine because curated fixtures don't have case-distinct
+        # class pairs.
         #
         # NOTE 3: ``ignore_cleanup_errors=True`` survives sparseimage
         # rmdir flakiness on huge GMS / lifecycle dir trees.  rmtree
         # races with APFS metadata flushes there occasionally
         # ("Directory not empty: 'gms'") even though every visible
-        # entry was already deleted.  The temp dir is on the same
-        # mounted volume so leftover tmp* dirs (rare) don't escape
-        # the gitignored mount.
-        with tempfile.TemporaryDirectory(dir=args.outputs,
-                                         ignore_cleanup_errors=True) as tmp:
+        # entry was already deleted.  Harmless on the smaller default
+        # tempdir, but no reason to keep cleanup strict.
+        tmp_kwargs = {"ignore_cleanup_errors": True}
+        if args.case_sensitive:
+            tmp_kwargs["dir"] = args.outputs
+        with tempfile.TemporaryDirectory(**tmp_kwargs) as tmp:
             out = os.path.join(tmp, "androguard-out")
             rc = _run_androguard(fx, out)
             if rc != 0:

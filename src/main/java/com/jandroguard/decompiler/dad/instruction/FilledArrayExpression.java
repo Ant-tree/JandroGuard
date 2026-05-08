@@ -41,6 +41,27 @@ public class FilledArrayExpression extends ArrayExpression {
         for (Object arg : args) {
             lused.addAll(var_map.get(arg).getUsedVars());
         }
+        // For filled-new-array/range (F3rc) the upstream IR carries
+        // only [c, n] in args – the boundary registers of the range,
+        // not every register c..n that the bytecode actually packs
+        // into the array.  The def-use builder iterates getUsedVars
+        // to mark register-defs as live, so without expanding the
+        // range here the const-string instructions feeding the
+        // middle of the range look unused and the DCE pass strips
+        // them all (observable as worst-N classes that match only
+        // the class shell, with the array literal coming out empty
+        // and the value-source statements gone).
+        //
+        // Range form is detected by {@link #size} being non-Number:
+        // F35c filled-new-array hands a literal int count, only F3rc
+        // filled-new-array/range hands a Variable / IRForm here.
+        if (!(size instanceof Number) && args.size() == 2
+                && args.get(0) instanceof Number
+                && args.get(1) instanceof Number) {
+            int cv = ((Number) args.get(0)).intValue();
+            int nv = ((Number) args.get(1)).intValue();
+            for (int r = cv + 1; r < nv; r++) lused.add(r);
+        }
         Set<Object> dedup = new LinkedHashSet<>(lused);
         return new ArrayList<>(dedup);
     }
