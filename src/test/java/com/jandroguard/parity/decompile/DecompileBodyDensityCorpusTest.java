@@ -51,7 +51,7 @@ import java.util.stream.Stream;
  * the numbers stabilise.</p>
  *
  * <p>Excluded from the default {@code ./gradlew test} suite – run via
- * {@code ./gradlew testDecompileBodyDensity}.  Knobs:</p>
+ * {@code ./gradlew testDecompileBodyDensityCorpus}.  Knobs:</p>
  * <ul>
  *   <li>{@code -DcorpusApkDir=/path} override the corpus location
  *       (default: {@code ../TestAPK}).</li>

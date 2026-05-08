@@ -92,8 +92,8 @@ tasks.named('test') {
     // is opt-in via its own gradle task – see the verification group:
     //   testParityCorpus           – analysis parity, full corpus
     //   testDecompileCrashCorpus   – Tier 1 dad/ crash gate
-    //   testDecompileBodyDensity   – Tier 2.A silent-failure baseline
-    //   testDecompileLineParity    – Tier 2.B line-parity baseline (needs
+    //   testDecompileBodyDensityCorpus   – Tier 2.A silent-failure baseline
+    //   testDecompileLineParityCorpus    – Tier 2.B line-parity baseline (needs
     //                                regenerateCorpusGoldens first)
     //   testDecompileDiagnostics   – single-class diff / JG-dump tools
     // DecompileGoldenParityTest stays in the default suite (small in-tree
@@ -250,7 +250,7 @@ tasks.register('testDecompileCrashCorpus', Test) {
 }
 
 // ---------------------------------------------------------------------------
-// `testDecompileBodyDensity` – Tier-2 silent-failure baseline.  Walks
+// `testDecompileBodyDensityCorpus` – Tier-2 silent-failure baseline.  Walks
 //                               the TestAPK corpus, calls decompileMethod
 //                               on every concrete internal method, and
 //                               prints body-density stats (empty / trivial
@@ -262,7 +262,7 @@ tasks.register('testDecompileCrashCorpus', Test) {
 //                               or near-empty body).  Always succeeds –
 //                               read the run output as the baseline.
 // ---------------------------------------------------------------------------
-tasks.register('testDecompileBodyDensity', Test) {
+tasks.register('testDecompileBodyDensityCorpus', Test) {
     description = "Tier-2 baseline: decompile body density across the TestAPK corpus."
     group = "verification"
 
@@ -281,14 +281,14 @@ tasks.register('testDecompileBodyDensity', Test) {
 // ---------------------------------------------------------------------------
 // `regenerateCorpusGoldens` – one-off generator for the per-class
 //                              androguard goldens that
-//                              testDecompileLineParity reads.  Wraps
+//                              testDecompileLineParityCorpus reads.  Wraps
 //                              scripts/parity/generate_decompile_goldens.py
 //                              with the corpus-side defaults.  The
 //                              output (multi-GB) lands under
 //                              `parity-corpus-goldens/` (top-level,
 //                              gitignored, survives `./gradlew clean`).
 //                              Run this once per androguard upgrade or
-//                              corpus change; testDecompileLineParity
+//                              corpus change; testDecompileLineParityCorpus
 //                              picks up the result automatically.
 // ---------------------------------------------------------------------------
 tasks.register('regenerateCorpusGoldens', Exec) {
@@ -310,7 +310,7 @@ tasks.register('regenerateCorpusGoldens', Exec) {
 }
 
 // ---------------------------------------------------------------------------
-// `testDecompileLineParity` – Tier-2.B parity gauge.  Walks the
+// `testDecompileLineParityCorpus` – Tier-2.B parity gauge.  Walks the
 //                              TestAPK corpus, line-diffs every class
 //                              JandroGuard.decompileClass produces
 //                              against the matching androguard golden
@@ -322,7 +322,7 @@ tasks.register('regenerateCorpusGoldens', Exec) {
 //                              skips (Assumptions.abort) any APK
 //                              whose goldens are missing.
 // ---------------------------------------------------------------------------
-tasks.register('testDecompileLineParity', Test) {
+tasks.register('testDecompileLineParityCorpus', Test) {
     description = "Tier-2.B baseline: line-level parity against androguard goldens across the TestAPK corpus."
     group = "verification"
 
@@ -340,7 +340,7 @@ tasks.register('testDecompileLineParity', Test) {
 
 // ---------------------------------------------------------------------------
 // `testDecompileDiagnostics` – single-class decompile diagnostics that
-//                              used to live inside testDecompileLineParity
+//                              used to live inside testDecompileLineParityCorpus
 //                              (corpusDiffClass / corpusDumpJgClass modes).
 //                              Lifted into its own opt-in task so the
 //                              line-parity baseline test stays focused on

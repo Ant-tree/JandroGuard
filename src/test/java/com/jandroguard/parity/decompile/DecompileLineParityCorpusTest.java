@@ -43,7 +43,7 @@ import java.util.stream.Stream;
  *
  * <pre>{@code
  * ./gradlew regenerateCorpusGoldens     # ~30 min, one-off
- * ./gradlew testDecompileLineParity     # ~10-15 min, every dad/ change
+ * ./gradlew testDecompileLineParityCorpus     # ~10-15 min, every dad/ change
  * }</pre>
  *
  * <p>Reported metrics (in {@code @AfterAll}):</p>
@@ -61,7 +61,7 @@ import java.util.stream.Stream;
  * </ul>
  *
  * <p>Excluded from the default {@code ./gradlew test} – run via
- * {@code ./gradlew testDecompileLineParity}.  Knobs:</p>
+ * {@code ./gradlew testDecompileLineParityCorpus}.  Knobs:</p>
  * <ul>
  *   <li>{@code -DcorpusApkDir=/path}     override corpus location
  *       (default: {@code ../TestAPK}).</li>

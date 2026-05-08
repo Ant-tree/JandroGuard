@@ -171,6 +171,19 @@ def _ensure_case_sensitive_volume(target_dir: str, max_size: str = "30g") -> int
     return 0
 
 
+def _remove_if_empty(path: str) -> None:
+    """Remove ``path`` (and any now-empty parent dirs up to the goldens
+    root) when it is an empty directory.  Used to clean up after a
+    failed or no-output androguard invocation so the parity test sees
+    "no goldens" rather than an empty subdir scoring 0/0.
+    """
+    try:
+        if os.path.isdir(path) and not os.listdir(path):
+            os.rmdir(path)
+    except OSError:
+        pass  # best-effort; leave the dir alone if anything goes wrong
+
+
 def _list_fixtures(inputs_dir: str, only: Optional[Iterable[str]]) -> List[str]:
     out = []
     for name in sorted(os.listdir(inputs_dir)):
@@ -219,12 +232,20 @@ def main(argv=None) -> int:
         target_dir = os.path.join(args.outputs, stem)
         if args.clean and os.path.isdir(target_dir):
             shutil.rmtree(target_dir)
+        elif os.path.isdir(target_dir) and os.listdir(target_dir):
+            # Resume mode: a previous run already populated this APK's
+            # goldens, leave it alone.  Use --clean to force a refresh
+            # (or remove the per-APK subdir manually for surgical
+            # regeneration).
+            print(f"[skip] {os.path.basename(fx)}: goldens already present at "
+                  f"{os.path.relpath(target_dir, JANDROGUARD_ROOT)}")
+            continue
         os.makedirs(target_dir, exist_ok=True)
 
         # androguard writes into a directory of its own choosing; run it
         # in a temp dir and then sweep the .java files into our target.
         #
-        # NOTE: androguard 4.1.x's `decompile` CLI prompts
+        # NOTE 1: androguard 4.1.x's `decompile` CLI prompts
         #   "Do you want to clean the directory <path>? (Y/N):"
         # when the output path already exists – even if it is empty.
         # ``tempfile.TemporaryDirectory()`` creates an empty directory,
@@ -233,11 +254,37 @@ def main(argv=None) -> int:
         # the prompt EOFs and androguard "Aborted!"s before doing
         # anything.  Hand it a path one level deeper that does NOT yet
         # exist so it just creates the directory without prompting.
-        with tempfile.TemporaryDirectory() as tmp:
+        #
+        # NOTE 2: ``dir=args.outputs`` keeps the tempdir on the same
+        # case-sensitive volume as the goldens.  macOS' system tempdir
+        # (/var/folders/...) is the host's default case-insensitive
+        # APFS, so without this override androguard would emit both
+        # ``Jd.java`` and ``jd.java`` into a case-insensitive scratch
+        # and the second write would overwrite the first BEFORE our
+        # downstream copy ran.  The case-sensitive sparseimage we
+        # mount at args.outputs only protects the final destination;
+        # we have to extend that protection to androguard's working
+        # directory too.
+        #
+        # NOTE 3: ``ignore_cleanup_errors=True`` survives sparseimage
+        # rmdir flakiness on huge GMS / lifecycle dir trees.  rmtree
+        # races with APFS metadata flushes there occasionally
+        # ("Directory not empty: 'gms'") even though every visible
+        # entry was already deleted.  The temp dir is on the same
+        # mounted volume so leftover tmp* dirs (rare) don't escape
+        # the gitignored mount.
+        with tempfile.TemporaryDirectory(dir=args.outputs,
+                                         ignore_cleanup_errors=True) as tmp:
             out = os.path.join(tmp, "androguard-out")
             rc = _run_androguard(fx, out)
             if rc != 0:
                 sys.stderr.write(f"[fail] {os.path.basename(fx)}: androguard exit {rc}\n")
+                # We pre-created target_dir above so --clean / overwrite
+                # behaves consistently; remove it again on failure so the
+                # parity test sees "no goldens for this APK" cleanly
+                # (Files.isDirectory() would still be true for an empty
+                # dir and the test would otherwise score the APK 0/0).
+                _remove_if_empty(target_dir)
                 continue
             collected = 0
             for root, _, files in os.walk(out):
@@ -257,6 +304,15 @@ def main(argv=None) -> int:
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     shutil.copyfile(src, dst)
                     collected += 1
+            if collected == 0:
+                # androguard reported success but emitted no .java files
+                # (rare; some packed APKs trip it).  Same cleanup as the
+                # [fail] branch so the parity test treats this APK as
+                # un-measured rather than 0/0.
+                sys.stderr.write(
+                    f"[skip] {os.path.basename(fx)}: androguard produced no .java files\n")
+                _remove_if_empty(target_dir)
+                continue
             print(f"[ok]   {os.path.basename(fx)} -> {os.path.relpath(target_dir, JANDROGUARD_ROOT)}  ({collected} class file(s))")
 
     return 0
