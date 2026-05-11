@@ -371,17 +371,22 @@ public final class OpcodeIns {
         return assignConst(ins.AA(), cst, vmap);
     }
 
-    /** {@code const-wide/16 vAA, #+BBBB} – F21s. */
+    /** {@code const-wide/16 vAA, #+BBBB} – F21s.  Sign-extends a
+     *  16-bit signed literal to 64 bits; reads via the long-returning
+     *  accessor so the wide literal isn't narrowed on the way out. */
     public static AssignExpression constwide16(DexIns ins, Map<Object, IRForm> vmap) {
         logger.debug("ConstWide16 : {}", ins.getOutput());
-        Constant cst = new Constant(ins.BBBB(), "J");
+        Constant cst = new Constant(ins.literalLong(), "J");
         return assignConst(ins.AA(), cst, vmap);
     }
 
-    /** {@code const-wide/32 vAA, #+BBBBBBBB} – F31i. */
+    /** {@code const-wide/32 vAA, #+BBBBBBBB} – F31i.  Sign-extends a
+     *  32-bit signed literal to 64 bits; using {@link DexIns#BBBBBBBB()}
+     *  would sign-flip {@code Integer.MIN_VALUE}-class values when the
+     *  result is then stored as a long. */
     public static AssignExpression constwide32(DexIns ins, Map<Object, IRForm> vmap) {
         logger.debug("ConstWide32 : {}", ins.getOutput());
-        Constant cst = new Constant(ins.BBBBBBBB(), "J");
+        Constant cst = new Constant(ins.literalLong(), "J");
         return assignConst(ins.AA(), cst, vmap);
     }
 
@@ -392,10 +397,16 @@ public final class OpcodeIns {
         return assignConst(ins.AA(), cst, vmap);
     }
 
-    /** {@code const-wide/high16 vAA, #+BBBB000000000000} – F21h. */
+    /** {@code const-wide/high16 vAA, #+BBBB000000000000} – F21h.  The
+     *  dex parser does the {@code BBBB << 48} shift up front (see
+     *  Instruction.java F21h with opcode 0x19), so we just grab the
+     *  resulting 64-bit literal and hand it to {@link Constant}.
+     *  Previously this used {@link DexIns#BBBB()}, whose {@code (int)
+     *  lit} narrowing silently truncated {@code Long.MIN_VALUE}-class
+     *  values to {@code Integer.MIN_VALUE}. */
     public static AssignExpression constwidehigh16(DexIns ins, Map<Object, IRForm> vmap) {
         logger.debug("ConstWideHigh16 : {}", ins.getOutput());
-        Constant cst = new Constant(ins.BBBB(), "J");
+        Constant cst = new Constant(ins.literalLong(), "J");
         return assignConst(ins.AA(), cst, vmap);
     }
 

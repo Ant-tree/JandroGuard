@@ -135,6 +135,21 @@ public class DexIns {
     }
 
     /**
+     * Long-returning literal accessor for opcodes whose value needs
+     * the full 64-bit precision: {@code const-wide/16},
+     * {@code const-wide/32}, {@code const-wide/high16}.  Bypasses
+     * {@link #BBBB()} / {@link #BBBBBBBB()}'s narrowing {@code (int)
+     * lit} cast which silently dropped the upper 32 bits and turned
+     * {@code Long.MIN_VALUE} into {@code Integer.MIN_VALUE} (and
+     * similar arbitrary 64-bit literals into their lower halves)
+     * throughout Google Measurement / protobuf style classes.  Pairs
+     * with the F21h opcode-aware shift fix in {@code Instruction.java}.
+     */
+    public long literalLong() {
+        return ins.getLiteral();
+    }
+
+    /**
      * {@code NNNN} (androguard's name): the LAST register of an
      * F3rc / F4rcc range, i.e. {@code CCCC + AA - 1}.  Not the count!
      *

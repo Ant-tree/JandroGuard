@@ -201,9 +201,22 @@ public class Instruction {
                 break;
             }
             case F21h: {
-                // AA|OP BBBB (high 16 bits)
+                // AA|OP BBBB (high 16 bits).  Two opcodes share this
+                // format and they shift by different amounts:
+                //   0x15  const/high16:        BBBB << 16  (fills upper 16 of int32)
+                //   0x19  const-wide/high16:   BBBB << 48  (fills upper 16 of int64)
+                // Python's dex parser
+                // (androguard/core/dex/__init__.py Instruction21h) does
+                // the same dispatch on the opcode byte; mirroring it
+                // here recovers the 64-bit literals that the previous
+                // single-shift version silently truncated to 32 bits –
+                // e.g. Long.MIN_VALUE (0x8000_0000_0000_0000) was
+                // emitted as Integer.MIN_VALUE (-2147483648) all over
+                // Google Measurement / protobuf style classes.
                 registers = new int[]{buf.get(1) & 0xFF};
-                literal = (long)(buf.getShort(2) & 0xFFFF) << 16;
+                int opcode = buf.get(0) & 0xFF;
+                int shift = (opcode == 0x19) ? 48 : 16;
+                literal = (long)(buf.getShort(2) & 0xFFFF) << shift;
                 break;
             }
             case F21c: {
