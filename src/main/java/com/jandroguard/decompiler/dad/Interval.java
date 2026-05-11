@@ -63,24 +63,48 @@ public class Interval extends Node {
     }
 
     /**
-     * 1:1 port of {@code compute_end(graph)}.
+     * Pick the {@code end} node of this interval — the latch candidate
+     * for any loop that closes back to {@link #head}.
      *
-     * <p>Python's implementation re-assigns {@code self.end} on every
-     * iteration that finds a successor outside the interval – the last
-     * node visited wins – then falls back to {@code self.head} when no
-     * such node exists.  Reproduce that behaviour exactly so the
-     * structured-CFG passes get the same {@code end} they would on
-     * Python.</p>
+     * <p>Upstream androguard's implementation iterates the interval's
+     * content {@link java.util.Set} (un-ordered) and overwrites
+     * {@code self.end} on every node that has an out-of-interval
+     * successor – the <em>last</em> winner is whatever Python's hash
+     * iteration happens to leave standing.  That ordering is
+     * non-deterministic (depends on {@code PYTHONHASHSEED}), but on
+     * the corpus runs we compared against it consistently picks a
+     * {@code CondBlock} when one is available – which is the natural
+     * latch for a {@code do { … } while (cond)} loop and the only
+     * shape {@link com.jandroguard.decompiler.dad.control.ControlFlow#loopType}
+     * classifies as {@code posttest}.  When Java's
+     * {@link java.util.LinkedHashSet} insertion order happened to put
+     * a non-conditional sibling after the CondBlock the same loop
+     * came out as {@code endless} and the writer fell back to
+     * {@code while(true) { … }}, dropping line-parity by tens of
+     * lines per affected method.
+     *
+     * <p>Make the choice deterministic instead of replaying the hash
+     * coincidence: prefer the highest-num CondBlock with an external
+     * successor, otherwise fall back to the highest-num node with one,
+     * otherwise the head.  Reproduces the upstream "happy path" while
+     * remaining stable across runs / platforms.</p>
      */
     public void computeEnd(Util.SuccessorProvider<Node> graph) {
+        Node bestCond = null;
+        Node bestAny = null;
         for (Node n : content) {
+            boolean hasExternal = false;
             for (Node suc : graph.sucs(n)) {
-                if (!content.contains(suc)) {
-                    this.end = n;
-                }
+                if (!content.contains(suc)) { hasExternal = true; break; }
             }
+            if (!hasExternal) continue;
+            if (n.type != null && n.type.is_cond) {
+                if (bestCond == null || n.num > bestCond.num) bestCond = n;
+            }
+            if (bestAny == null || n.num > bestAny.num) bestAny = n;
         }
-        if (this.end == null) this.end = this.head;
+        this.end = bestCond != null ? bestCond
+                : (bestAny != null ? bestAny : this.head);
     }
 
     @Override public Node getEnd() {
