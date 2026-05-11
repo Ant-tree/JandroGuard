@@ -51,15 +51,27 @@ public class BasicReachDef {
         for (int loc = 1; loc <= params.size(); loc++) {
             aEntry.add(-loc);
         }
-        // For each param, register its def location in defs[entry][param]
-        // and def_to_loc[param].
+        // For each param, register its def location in defs[entry][paramKey]
+        // and def_to_loc[paramKey].  Python's `lparams` is a list of
+        // register ints (DvMethod.lparams.append(start)), so the
+        // resulting def_to_loc[reg_int] = {-loc}.  We get IRForm
+        // wrappers (ThisParam / Param) instead, but the rest of the
+        // pipeline (buildDefUse's `ins.getUsedVars()`, splitVariables)
+        // keys off register ints – so we extract the underlying
+        // register int via {@code IRForm.getV()} and use that as the
+        // key here.  Mismatch was visible as missing this/parameter
+        // registers in def_to_loc – e.g. method `b()` showing only
+        // [0] instead of [0, 1] – which then made buildDefUse skip
+        // every {@code (this_reg, loc)} use, dropping subsequent
+        // splitVariables nversions counts by 1 across the corpus.
         for (int i = 0; i < params.size(); i++) {
             IRForm param = params.get(i);
+            Object paramKey = param.getV();
             int loc = -(i + 1);
             defs.computeIfAbsent(entry, k -> new HashMap<>())
-                .computeIfAbsent(param, k -> new HashSet<>())
+                .computeIfAbsent(paramKey, k -> new HashSet<>())
                 .add(loc);
-            def_to_loc.computeIfAbsent(param, k -> new HashSet<>()).add(loc);
+            def_to_loc.computeIfAbsent(paramKey, k -> new HashSet<>()).add(loc);
         }
         // For each non-entry node, walk its instructions and record the
         // {@code lhs}s as def locations.
