@@ -163,6 +163,17 @@ public final class ControlFlow {
         markLoopRec(graph, latch, head.num, latch.num, interval, nodesInLoop);
         head.startloop = true;
         head.latch = latch;
+        if (Boolean.getBoolean("dadMarkLoopTrace")) {
+            String latchCond = (latch.type != null) ? String.valueOf(latch.type.is_cond) : "null";
+            String headCond = (head.type != null) ? String.valueOf(head.type.is_cond) : "null";
+            System.out.printf(java.util.Locale.ROOT,
+                    "  [cfg-java-markloop] start=%s(num=%d,is_cond=%s) end=%s "
+                            + "head=%s(num=%d) latch=%s(num=%d,is_cond=%s)%n",
+                    start.getClass().getSimpleName(), start.num, headCond,
+                    end.getClass().getSimpleName(),
+                    head.getClass().getSimpleName(), head.num,
+                    latch.getClass().getSimpleName(), latch.num, latchCond);
+        }
         return nodesInLoop;
     }
 

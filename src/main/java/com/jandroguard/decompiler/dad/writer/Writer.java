@@ -291,6 +291,18 @@ public class Writer implements Visitor {
 
     public void visitLoopNode(LoopBlock loop) {
         Node follow = loop.follow.get("loop");
+        if (Boolean.getBoolean("dadLoopTypeTrace")) {
+            String flag = loop.looptype.is_endless ? "endless"
+                    : loop.looptype.is_posttest ? "posttest"
+                    : loop.looptype.is_pretest ? "pretest" : "?";
+            Boolean latchIsCond = (loop.latch != null && loop.latch.type != null)
+                    ? loop.latch.type.is_cond : null;
+            System.out.printf(java.util.Locale.ROOT,
+                    "  [cfg-java-loop] LOOP node=%s latch=%s latch.is_cond=%s flag=%s%n",
+                    loop.getClass().getSimpleName(),
+                    loop.latch != null ? loop.latch.getClass().getSimpleName() : null,
+                    latchIsCond, flag);
+        }
         if (follow == null && !loop.looptype.is_endless) {
             // Demoted from error to debug: loops that exit only via
             // break/return/throw and have no normal fall-through follow

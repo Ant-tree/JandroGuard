@@ -337,7 +337,35 @@ tasks.register('testDecompileLineParityCorpus', Test) {
             '**/parity/decompile/DecompileLineParityCorpusTest.class',
             '4g',
             ['corpusApkDir', 'corpusGoldenDir', 'corpusApkLimit',
-             'corpusApkTimeoutMin', 'corpusWorstN'])
+             'corpusApkTimeoutMin', 'corpusWorstN', 'corpusTopImpactN',
+             // Variable-name agnostic mode: collapse vN/vN_M/pN tokens
+             // to position-relative placeholders before the multiset
+             // line-overlap diff.  Splits "real dad/ divergence" from
+             // cosmetic register-renaming noise – see
+             // DecompileLineParityCorpusTest.NORMALISE_VARS javadoc.
+             'parityNormaliseVars',
+             // Indent-agnostic mode: strip leading whitespace before
+             // the multiset diff so "same statement, different
+             // nesting depth" cases stop counting as mismatches.
+             // Useful for narrowing down indent-drift cluster vs
+             // genuine line-content differences.
+             'parityNormaliseIndent',
+             // Switch-table aput normaliser: collapses the two
+             // representations of `arr[Enum.VALUE.ordinal()] = N`
+             // (upstream's scrambled form vs JG's spec-correct form)
+             // to a canonical key.  Use to quantify the ROI of the
+             // enum switch-table cluster without rewriting the writer.
+             'parityNormaliseSwitchTable',
+             // Native-method declaration normaliser: collapses
+             // upstream's argument-stripped `native foo();` to JG's
+             // spec-correct full signature.  SWIG-style JNI bindings
+             // (libtorrent_jni and friends) drop entirely without this.
+             'parityNormaliseNativeDecl',
+             // Null-value normaliser: collapses upstream's leaked
+             // Python `= None;` and JG's spec-correct `= null;` to a
+             // single canonical key.  Nullable static fields are
+             // very common, so this is corpus-wide cosmetic noise.
+             'parityNormaliseNullValue'])
 
     // Tier-2.B is a progress gauge, not a gate – assertions never
     // fail.  Promote later by committing a baseline JSON and
@@ -365,7 +393,46 @@ tasks.register('testDecompileDiagnostics', Test) {
             '**/parity/decompile/DecompileDiagnosticsTest.class',
             '4g',
             ['corpusDiagnosticsApk', 'corpusGoldenDir',
-             'corpusDiffClass', 'corpusDumpJgClass'])
+             'corpusDiffClass', 'corpusDumpJgClass',
+             // dad/ DataFlow.splitVariables one-shot trace flag.
+             // When set to "true" splitVariables prints the lvars / DU /
+             // groupVariables shape it sees per method to stderr, so we
+             // can compare it against the same trace from androguard
+             // python-side and pin down where the SSA renaming
+             // divergence originates.
+             'dadSplitVariablesTrace',
+             // Companion trace for buildDefUse: prints the
+             // BasicReachDef result's def_to_loc int-register set
+             // before the DU/UD chains are computed.  Pairs with the
+             // same dump from androguard's reach_def_analysis to
+             // pinpoint whether a register-loss occurs upstream
+             // (reach-def step) or downstream (chain-building step).
+             'dadBuildDefUseTrace',
+             // Per-method control-flow pipeline trace.  Dumps the
+             // graph.rpo node list at each restructuring stage
+             // (construct / splitIfNodes / simplify / identifyStructures)
+             // so we can compare it 1:1 against androguard's
+             // probe_uf_cfg.py output and find where nesting depth
+             // first diverges.
+             'dadControlFlowTrace',
+             // Per-loop classification trace at writer emit time.
+             // Prints (latch type, looptype flag) for each LoopBlock
+             // the writer visits.  Pairs with probe_uf_cfg.py's
+             // Writer.visit_loop_node hook for pretest / posttest /
+             // endless divergence diagnosis.
+             'dadLoopTypeTrace',
+             // markLoop trace: prints every (start, end, head, latch)
+             // tuple that ControlFlow.markLoop binds.  Pairs with the
+             // same dump on the androguard side to spot where graph
+             // predecessor ordering or interval analysis ends up
+             // picking a different latch node (which is what flips a
+             // posttest do-while into an endless while(true)).
+             'dadMarkLoopTrace',
+             // Normalise vN/vN_M/pN tokens before the missing/extra
+             // diff so register-rename noise drops out and the dump
+             // only shows real structural divergences.  Mirrors the
+             // corpus baseline test's same-named knob.
+             'parityNormaliseVars'])
 
     // Diagnostics never fail the build – Assumptions.abort routes
     // unconfigured runs to "skipped".

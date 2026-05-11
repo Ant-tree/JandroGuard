@@ -178,13 +178,31 @@ class DecompileDiagnosticsTest {
      * many copies are missing from actual and vice versa.  Same
      * primitive {@link DecompileGoldenParityTest} uses for its small-
      * fixture per-class dumps.
+     *
+     * <p>When {@code -DparityNormaliseVars=true} is set, both sides
+     * pass through
+     * {@link DecompileLineParityCorpusTest#normaliseVars(String)} first
+     * so the missing/extra dump only surfaces real divergences and
+     * doesn't get drowned in {@code v0_2} ↔ {@code v17} register-rename
+     * noise – matches the corpus baseline test's behaviour with the
+     * same flag.</p>
      */
     private static void dumpDiff(String apk, String descriptor,
                                  String expected, String actual) {
+        boolean normaliseVars =
+                Boolean.parseBoolean(System.getProperty("parityNormaliseVars", "false"));
         Map<String, Integer> exp = new HashMap<>();
         Map<String, Integer> act = new HashMap<>();
-        for (String l : expected.split("\\R", -1)) exp.merge(l, 1, Integer::sum);
-        for (String l : actual.split("\\R", -1))   act.merge(l, 1, Integer::sum);
+        for (String l : expected.split("\\R", -1)) {
+            exp.merge(normaliseVars
+                    ? DecompileLineParityCorpusTest.normaliseVars(l) : l,
+                    1, Integer::sum);
+        }
+        for (String l : actual.split("\\R", -1)) {
+            act.merge(normaliseVars
+                    ? DecompileLineParityCorpusTest.normaliseVars(l) : l,
+                    1, Integer::sum);
+        }
 
         List<String> missing = new ArrayList<>();
         List<String> extra   = new ArrayList<>();

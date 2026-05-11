@@ -40,6 +40,55 @@ public class DvMethod implements MethodInfo {
 
     private static final Logger logger = LoggerFactory.getLogger(DvMethod.class);
 
+    /**
+     * Per-method ticker used by the optional
+     * {@code -DdadControlFlowTrace=true} probe.  Mirrors the same
+     * counter in {@code probe_uf_cfg.py} so traces from the two sides
+     * line up by method index.
+     */
+    private static final java.util.concurrent.atomic.AtomicInteger CFG_TRACE_IDX =
+            new java.util.concurrent.atomic.AtomicInteger(0);
+
+    /**
+     * Dump the {@code graph.rpo} contents at a given pipeline stage in
+     * the same format as {@code probe_uf_cfg.py}'s {@code [cfg-py #N]}
+     * trace.  Helper used only when {@code -DdadControlFlowTrace=true}.
+     */
+    private static void dumpRpoForCfgTrace(Graph graph, String tag, int idx) {
+        List<Node> rpo = graph.rpo;
+        System.out.printf(java.util.Locale.ROOT,
+                "  [cfg-java #%3d] %s: %d nodes%n", idx, tag, rpo.size());
+        for (int i = 0; i < rpo.size(); i++) {
+            Node node = rpo.get(i);
+            String nodeType = node.getClass().getSimpleName();
+            int nIns = 0;
+            int[] insRange = null;
+            String markers = "";
+            if (node instanceof com.jandroguard.decompiler.dad.basicblocks.BasicBlock) {
+                com.jandroguard.decompiler.dad.basicblocks.BasicBlock bb =
+                        (com.jandroguard.decompiler.dad.basicblocks.BasicBlock) node;
+                nIns = bb.getLocWithIns().size();
+                insRange = bb.ins_range;
+                List<String> marks = new ArrayList<>();
+                if (node.type != null) {
+                    if (node.type.is_cond) marks.add("is_cond=True");
+                    if (node.type.is_switch) marks.add("is_switch=True");
+                    if (node.type.is_return) marks.add("is_return=True");
+                    if (node.type.is_throw) marks.add("is_throw=True");
+                    if (node.type.is_stmt) marks.add("is_stmt=True");
+                }
+                if (node.in_catch) marks.add("in_catch");
+                if (!marks.isEmpty()) markers = " [" + String.join(",", marks) + "]";
+            }
+            String rangeStr = insRange != null
+                    ? "[" + insRange[0] + ", " + insRange[1] + "]"
+                    : "None";
+            System.out.printf(java.util.Locale.ROOT,
+                    "  [cfg-java #%3d]   #%2d %-18s ins=%3d range=%s%s%n",
+                    idx, i, nodeType, nIns, rangeStr, markers);
+        }
+    }
+
     private final MethodAnalysisLike method;
     private final BlockSource start_block;
     private final String cls_name;
@@ -156,14 +205,27 @@ public class DvMethod implements MethodInfo {
         // 5) Variable declaration placement.
         DataFlow.placeDeclarations(graph, var_to_name, def_uses, use_defs);
 
+        // Optional control-flow trace: matches probe_uf_cfg.py's
+        // [cfg-py #N] format so per-method graph evolution at each
+        // pipeline stage can be compared 1:1 against androguard.
+        // Off by default; opt in via -DdadControlFlowTrace=true.
+        int cfgIdx = -1;
+        if (Boolean.getBoolean("dadControlFlowTrace")) {
+            cfgIdx = CFG_TRACE_IDX.incrementAndGet();
+            dumpRpoForCfgTrace(graph, "after construct (pre-split)", cfgIdx);
+        }
+
         // 6) Restructure: split if-nodes + simplify graph.
         Graph.splitIfNodes(graph);
+        if (cfgIdx > 0) dumpRpoForCfgTrace(graph, "after splitIfNodes", cfgIdx);
         Graph.simplify(graph);
+        if (cfgIdx > 0) dumpRpoForCfgTrace(graph, "after simplify", cfgIdx);
         graph.computeRpo();
 
         // 7) Control-flow structuring.
         Map<Node, Node> idoms = graph.immediateDominators();
         ControlFlow.identifyStructures(graph, idoms);
+        if (cfgIdx > 0) dumpRpoForCfgTrace(graph, "after identifyStructures", cfgIdx);
 
         // 8) Emit source or AST.
         if (doAST) {

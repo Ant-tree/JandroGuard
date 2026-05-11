@@ -371,6 +371,28 @@ public final class DataFlow {
                                       Map<VarLoc, List<Integer>> DU,
                                       Map<VarLoc, List<Integer>> UD) {
         Map<Object, List<Object[]>> variables = groupVariables(lvars, DU, UD);
+        // Optional one-shot probe for parity-corpus diagnostics – pass
+        // -DdadSplitVariablesTrace=true and the per-method lvars / DU /
+        // groupVariables shape will be dumped to stdout.  Off by
+        // default; intentionally cheap when disabled.
+        if (Boolean.getBoolean("dadSplitVariablesTrace")) {
+            java.util.Set<Object> intRegs = new java.util.TreeSet<>(
+                    java.util.Comparator.comparing(Object::toString));
+            for (Object k : lvars.keySet()) if (k instanceof Integer) intRegs.add(k);
+            System.out.println("  [trace-java] lvars(int): " + intRegs);
+            java.util.Set<Object> duRegs = new java.util.TreeSet<>(
+                    java.util.Comparator.comparing(Object::toString));
+            for (VarLoc k : DU.keySet()) if (k.var instanceof Integer) duRegs.add(k.var);
+            System.out.println("  [trace-java] DU regs:    " + duRegs);
+            System.out.println("  [trace-java] variables (groupVariables) entries: "
+                    + variables.size());
+            for (Map.Entry<Object, List<Object[]>> e : variables.entrySet()) {
+                int nv = e.getValue().size();
+                String marker = nv > 1 ? "  SPLIT" : "  keep ";
+                System.out.println("  [trace-java] " + marker + " reg=" + e.getKey()
+                        + " nversions=" + nv);
+            }
+        }
         int nb_vars = 0;
         if (!lvars.isEmpty()) {
             // Python: nb_vars = max(lvars) + 1 – assumes integer keys for
@@ -462,6 +484,18 @@ public final class DataFlow {
     /** 1:1 port of {@code build_def_use(graph, lparams)} – returns {@code (UD, DU)}. */
     public static Map<VarLoc, List<Integer>>[] buildDefUse(Graph graph, List<? extends IRForm> lparams) {
         BasicReachDef analysis = reachDefAnalysis(graph, lparams);
+
+        // Optional Step 1 trace for parity-corpus diagnostics: dump the
+        // BasicReachDef result's def_to_loc int-register set so we can
+        // line it up against the same trace from androguard's
+        // reach_def_analysis.  Off by default.
+        if (Boolean.getBoolean("dadBuildDefUseTrace")) {
+            java.util.Set<Integer> intRegs = new java.util.TreeSet<>();
+            for (Object k : analysis.def_to_loc.keySet()) {
+                if (k instanceof Integer) intRegs.add((Integer) k);
+            }
+            System.out.println("  [trace-java-rda] def_to_loc int regs: " + intRegs);
+        }
 
         Map<VarLoc, List<Integer>> UD = new HashMap<>();
         for (Node node : graph.rpo) {

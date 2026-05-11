@@ -17,11 +17,14 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -89,6 +92,86 @@ class DecompileLineParityCorpusTest {
     /** Number of worst-matching classes to dump in the summary; 0 disables. */
     private static final int WORST_N =
             CorpusFixtures.parseIntProperty("corpusWorstN", 20);
+
+    /**
+     * Number of top-impact classes (sorted by absolute missing-line
+     * count, not match-%) to additionally dump in the summary.  Useful
+     * for finding mid-tier divergences that the match-% rank misses –
+     * e.g. a 300-line class at 88 % match drops 36 lines into the
+     * mismatch pile, which a 30-line class at 50 % match cannot match.
+     * Set to 0 to disable.
+     */
+    private static final int TOP_IMPACT_N =
+            CorpusFixtures.parseIntProperty("corpusTopImpactN", 0);
+
+    /**
+     * When {@code true}, normalise per-register variable names
+     * ({@code v0_2}, {@code v17}, {@code p3_1} …) to position-relative
+     * placeholders before the multiset line-overlap diff.  Splits the
+     * "real dad/ divergence vs cosmetic register-renaming noise"
+     * question that {@code uf}-style classes (variable-heavy method
+     * bodies) introduce into the global parity number.  Off by default
+     * – the headline metric still measures byte-for-byte parity – so
+     * adding this knob doesn't change the historical baseline.
+     * Enable with {@code -DparityNormaliseVars=true}.
+     */
+    private static final boolean NORMALISE_VARS =
+            Boolean.parseBoolean(System.getProperty("parityNormaliseVars", "false"));
+
+    /**
+     * Strip leading whitespace from every line before the multiset
+     * line-overlap diff.  Splits "the lines are the same but the
+     * nesting depth is different" cases from "the lines are actually
+     * different" cases – useful for narrowing down the long-tail of
+     * worst-N classes where {@code uf}-style indent drift is suspected
+     * to dominate.  Off by default to preserve the strict baseline;
+     * enable with {@code -DparityNormaliseIndent=true}.
+     */
+    private static final boolean NORMALISE_INDENT =
+            Boolean.parseBoolean(System.getProperty("parityNormaliseIndent", "false"));
+
+    /**
+     * Collapse the two syntactically-different representations of an
+     * enum switch-table {@code aput} (the static initializer pattern
+     * {@code javac} generates for {@code switch (enum) {}}) to a
+     * canonical key before the multiset diff.  Upstream emits the
+     * scrambled {@code Enum.VALUE.ordinal()[int v_reg] = N;}; JG
+     * emits the spec-correct {@code arr[Enum.VALUE.ordinal()] = N;}.
+     * Both encode the same {@code (enum-value, ordinal-target)} fact;
+     * with this flag set the two collapse to a single key so the
+     * line-parity number doesn't penalise JG for being more
+     * correct.  Off by default to preserve the strict baseline;
+     * enable with {@code -DparityNormaliseSwitchTable=true}.
+     */
+    private static final boolean NORMALISE_SWITCH_TABLE =
+            Boolean.parseBoolean(System.getProperty("parityNormaliseSwitchTable", "false"));
+
+    /**
+     * Collapse the two representations of {@code native} method
+     * declarations to a canonical key.  Upstream emits the broken
+     * {@code public static final native T foo();} (parameter list
+     * silently dropped); JG emits the spec-correct
+     * {@code public static final native T foo(long p1, …);}.  Both
+     * encode the same {@code method-id, return-type} fact; with this
+     * flag set the two collapse so SWIG-style JNI bindings (libtorrent,
+     * dex2jar, …) stop dominating the top-impact list.  Off by
+     * default; enable with {@code -DparityNormaliseNativeDecl=true}.
+     */
+    private static final boolean NORMALISE_NATIVE_DECL =
+            Boolean.parseBoolean(System.getProperty("parityNormaliseNativeDecl", "false"));
+
+    /**
+     * Collapse {@code = None;} / {@code = null;} static-field
+     * initialisers to a canonical key.  Upstream's decompiler leaks
+     * the Python source-language {@code None} literal into Java output
+     * whenever a nullable reference field's DEX-stored init value is
+     * null; JG emits the spec-correct {@code null}.  Same line
+     * everywhere except for the literal token, so collapsing the two
+     * lets the corpus diff see the field declarations as identical.
+     * Off by default; enable with {@code -DparityNormaliseNullValue=true}.
+     */
+    private static final boolean NORMALISE_NULL_VALUE =
+            Boolean.parseBoolean(System.getProperty("parityNormaliseNullValue", "false"));
 
     private static Path resolveGoldenDir() {
         String prop = System.getProperty("corpusGoldenDir");
@@ -248,11 +331,14 @@ class DecompileLineParityCorpusTest {
                         && 2L * st.matchedLines < st.expectedLines) {
                     below50++;
                 }
-                if (WORST_N > 0) {
-                    ALL_RESULTS.add(new ClassResult(
-                            apk.getFileName().toString(), descriptor,
-                            st.matchedLines, st.expectedLines));
-                }
+                // Always record the per-class result – three different
+                // summary sections (match-% distribution, worst-N,
+                // top-impact-N) each consume {@link #ALL_RESULTS} and
+                // gating on WORST_N alone meant setting it to zero
+                // silently killed the distribution histogram too.
+                ALL_RESULTS.add(new ClassResult(
+                        apk.getFileName().toString(), descriptor,
+                        st.matchedLines, st.expectedLines));
             }
         }
 
@@ -306,22 +392,159 @@ class DecompileLineParityCorpusTest {
      * {@link com.jandroguard.parity.decompile.DecompileGoldenParityTest}
      * uses on small fixtures: cheap to compute, robust against trivial
      * re-ordering, and sensitive enough to catch real regressions.
+     *
+     * <p>When {@link #NORMALISE_VARS} is set, every line is run through
+     * {@link #normaliseVars} before being inserted into / looked up in
+     * the bag, so {@code v17_2} / {@code v41_0} / {@code p3} divergences
+     * collapse to position-relative placeholders.  See the field's
+     * javadoc for why this exists.</p>
      */
     private static DiffStats lineDiff(String expected, String actual) {
         DiffStats s = new DiffStats();
         Map<String, Integer> bag = new HashMap<>();
         for (String line : actual.split("\\R", -1)) {
-            bag.merge(line, 1, Integer::sum);
+            bag.merge(normaliseLine(line), 1, Integer::sum);
         }
         for (String line : expected.split("\\R", -1)) {
             s.expectedLines++;
-            Integer cnt = bag.get(line);
+            String key = normaliseLine(line);
+            Integer cnt = bag.get(key);
             if (cnt != null && cnt > 0) {
                 s.matchedLines++;
-                bag.put(line, cnt - 1);
+                bag.put(key, cnt - 1);
             }
         }
         return s;
+    }
+
+    /** Apply the active normalisation flags to a single source line. */
+    private static String normaliseLine(String line) {
+        String s = line;
+        if (NORMALISE_NATIVE_DECL)  s = normaliseNativeDecl(s);
+        if (NORMALISE_SWITCH_TABLE) s = normaliseSwitchTable(s);
+        if (NORMALISE_NULL_VALUE)   s = normaliseNullValue(s);
+        if (NORMALISE_VARS)         s = normaliseVars(s);
+        if (NORMALISE_INDENT)       s = s.replaceFirst("^\\s+", "");
+        return s;
+    }
+
+    /**
+     * Pattern matching field-initialiser tail of the form
+     * {@code = None;} or {@code = null;} (possibly with trailing
+     * whitespace, no other characters between the token and the
+     * semicolon).  We deliberately don't try to recognise the whole
+     * field declaration – a leaf substitution on the rhs of {@code =}
+     * is enough to collapse the two representations, and keeps the
+     * pattern safe against other lines containing {@code null}
+     * inside expressions.
+     */
+    static final Pattern NULL_OR_NONE_INIT =
+            Pattern.compile("=\\s*(None|null)\\s*;\\s*$");
+
+    /** Map {@code = None;} / {@code = null;} to a single canonical key. */
+    static String normaliseNullValue(String line) {
+        Matcher m = NULL_OR_NONE_INIT.matcher(line);
+        if (!m.find()) return line;
+        return line.substring(0, m.start()) + "= @null;";
+    }
+
+    /**
+     * Pattern for a {@code native} method declaration's prototype.
+     * Captures: leading-whitespace, modifiers-and-return-type, method
+     * name; the rest (parameter list and trailing semicolon) is
+     * discarded.  The pattern intentionally requires {@code native} to
+     * appear in the modifier list so we don't accidentally collapse
+     * concrete prototypes that share the same signature shape.
+     */
+    static final Pattern NATIVE_DECL = Pattern.compile(
+            "^(\\s*)([A-Za-z_][A-Za-z0-9_\\.$\\[\\]<> ,?]*\\bnative\\b[A-Za-z0-9_\\.$\\[\\]<> ,?]*\\s+)"
+                    + "([A-Za-z_][A-Za-z0-9_$]*)\\s*\\(.*\\)\\s*;\\s*$");
+
+    /**
+     * Collapse upstream's argument-stripped {@code native foo();} and
+     * JG's full-signature {@code native foo(long p1, …);} to the same
+     * canonical key {@code @native-decl <modifiers-and-return> <name>}.
+     */
+    static String normaliseNativeDecl(String line) {
+        Matcher m = NATIVE_DECL.matcher(line);
+        if (!m.matches()) return line;
+        return m.group(1) + "@native-decl " + m.group(2).trim() + " " + m.group(3);
+    }
+
+    /**
+     * Pattern for the scrambled upstream emit:
+     * {@code     Some.Enum.VALUE.ordinal()[int v17_3] = 4;}
+     * (no group escapes – ordinary class identifiers, an int register
+     * literal subscript, and a numeric value.)
+     */
+    static final Pattern SWITCH_TABLE_GOLDEN = Pattern.compile(
+            "^(\\s*)([\\w\\.$]+)\\.ordinal\\(\\)\\[int [vp]\\d+(?:_\\d+)?\\]\\s*=\\s*(\\d+);\\s*$");
+
+    /**
+     * Pattern for the JG / spec-correct emit:
+     * {@code     com.foo.X.b[Some.Enum.VALUE.ordinal()] = 4;}
+     * The array identifier may itself include {@code $} (inner-class
+     * marker) and dots; we match it as a single chunk and recover the
+     * enum-value identifier on the inside.
+     */
+    static final Pattern SWITCH_TABLE_JG = Pattern.compile(
+            "^(\\s*)[\\w\\.$\\[\\]]+\\[([\\w\\.$]+)\\.ordinal\\(\\)\\]\\s*=\\s*(\\d+);\\s*$");
+
+    /**
+     * Collapse the two switch-table {@code aput} representations to a
+     * canonical key so that {@code parityNormaliseSwitchTable=true}
+     * lines them up across the multiset diff.
+     */
+    static String normaliseSwitchTable(String line) {
+        Matcher m = SWITCH_TABLE_GOLDEN.matcher(line);
+        if (m.matches()) {
+            return m.group(1) + "@switch-table["
+                    + m.group(2) + "]=" + m.group(3);
+        }
+        m = SWITCH_TABLE_JG.matcher(line);
+        if (m.matches()) {
+            return m.group(1) + "@switch-table["
+                    + m.group(2) + "]=" + m.group(3);
+        }
+        return line;
+    }
+
+    /**
+     * Variable-name agnostic line normaliser.  Replaces every register
+     * token ({@code v\d+(?:_\d+)?}) and parameter token
+     * ({@code p\d+(?:_\d+)?}) with a position-relative placeholder
+     * ({@code @v0}, {@code @v1}, … and {@code @p0}, {@code @p1}, …)
+     * assigned in order of first appearance within the line.  Two
+     * lines that differ only in register IDs collapse to the same
+     * normalised key, while lines that genuinely differ keep different
+     * keys (because two distinct golden tokens still get two distinct
+     * placeholders).  Cheap – allocates a small per-line map only when
+     * a token actually fires; lines with no register tokens (most
+     * declarations, braces, etc.) round-trip with no changes.
+     */
+    static final Pattern VAR_TOKEN = Pattern.compile(
+            "\\b(?:v\\d+(?:_\\d+)?|p\\d+(?:_\\d+)?)\\b");
+
+    static String normaliseVars(String line) {
+        Matcher m = VAR_TOKEN.matcher(line);
+        if (!m.find()) return line;
+        StringBuilder out = new StringBuilder(line.length() + 8);
+        Map<String, String> mapping = new LinkedHashMap<>();
+        int vCount = 0, pCount = 0;
+        int last = 0;
+        do {
+            out.append(line, last, m.start());
+            String tok = m.group();
+            String norm = mapping.get(tok);
+            if (norm == null) {
+                norm = tok.charAt(0) == 'v' ? "@v" + (vCount++) : "@p" + (pCount++);
+                mapping.put(tok, norm);
+            }
+            out.append(norm);
+            last = m.end();
+        } while (m.find());
+        out.append(line, last, line.length());
+        return out.toString();
     }
 
     // ----- Baseline summary ---------------------------------------------------
@@ -337,9 +560,16 @@ class DecompileLineParityCorpusTest {
         long denom = Math.max(1, totalExpectedLines);
         double pct = 100.0 * totalMatchedLines / denom;
 
+        java.util.List<String> flags = new ArrayList<>();
+        if (NORMALISE_VARS)         flags.add("variable-name");
+        if (NORMALISE_INDENT)       flags.add("indent");
+        if (NORMALISE_SWITCH_TABLE) flags.add("switch-table");
+        if (NORMALISE_NATIVE_DECL)  flags.add("native-decl");
+        if (NORMALISE_NULL_VALUE)   flags.add("null-value");
+        String normLabel = flags.isEmpty() ? "" : " (" + String.join(" + ", flags) + " normalised)";
         System.out.printf(Locale.ROOT,
-                "%n[line-parity] BASELINE — %d APK(s), %d class(es) compared%n",
-                totalApks, totalClasses);
+                "%n[line-parity] BASELINE%s — %d APK(s), %d class(es) compared%n",
+                normLabel, totalApks, totalClasses);
         System.out.printf(Locale.ROOT,
                 "[line-parity]   total expected lines      : %d%n", totalExpectedLines);
         System.out.printf(Locale.ROOT,
@@ -363,6 +593,39 @@ class DecompileLineParityCorpusTest {
         System.out.println("[line-parity] (baseline – aim for matched/expected and "
                 + "100%-class-count to trend up.)");
 
+        // ----- Match-% distribution diagnostic --------------------------------
+        //
+        // Bucket every compared class by its match-% so we can see at
+        // a glance where the residual mismatch lives.  The worst-N
+        // dump above surfaces individual offenders; this section
+        // shows the long-tail shape (e.g. "lots of 80-90% classes"
+        // versus "everything's 100% or near-zero").
+
+        if (!ALL_RESULTS.isEmpty()) {
+            int[] buckets = new int[11];     // 0=[0,10), 1=[10,20), ..., 9=[90,100), 10=[100,100]
+            long[] missingPerBucket = new long[11];
+            synchronized (ALL_RESULTS) {
+                for (ClassResult r : ALL_RESULTS) {
+                    double p = r.pct();
+                    int idx = p >= 100.0 ? 10 : Math.min(9, (int) (p / 10.0));
+                    buckets[idx]++;
+                    missingPerBucket[idx] += (r.expected - r.matched);
+                }
+            }
+            System.out.println();
+            System.out.println("[line-parity] match-% distribution (classes × missing-lines per bucket):");
+            String[] labels = {
+                    "[ 0, 10)", "[10, 20)", "[20, 30)", "[30, 40)", "[40, 50)",
+                    "[50, 60)", "[60, 70)", "[70, 80)", "[80, 90)", "[90,100)", "[100]   "
+            };
+            for (int i = 0; i < 11; i++) {
+                if (buckets[i] == 0 && missingPerBucket[i] == 0) continue;
+                System.out.printf(Locale.ROOT,
+                        "  %s  classes=%6d   missing-lines=%8d%n",
+                        labels[i], buckets[i], missingPerBucket[i]);
+            }
+        }
+
         // ----- Worst-N diagnostic ---------------------------------------------
 
         if (WORST_N > 0 && !ALL_RESULTS.isEmpty()) {
@@ -385,6 +648,36 @@ class DecompileLineParityCorpusTest {
                 System.out.printf(Locale.ROOT,
                         "  %-50s  %-65s  %5d/%-6d (%6.2f%%)%n",
                         r.apk, r.descriptor, r.matched, r.expected, r.pct());
+            }
+        }
+
+        // ----- Top-impact diagnostic (mid-tier divergence finder) -------------
+        //
+        // Sort by absolute missing-line count instead of match-%.  This
+        // surfaces classes the worst-N filter doesn't catch – e.g. a
+        // 300-line class stuck at 88 % is 36 lines of mismatch, which
+        // a 30-line class at 50 % can't compete with on rank but
+        // contributes more to the global parity gap.  Off by default;
+        // enable with -DcorpusTopImpactN=N.
+
+        if (TOP_IMPACT_N > 0 && !ALL_RESULTS.isEmpty()) {
+            List<ClassResult> sorted;
+            synchronized (ALL_RESULTS) {
+                sorted = new ArrayList<>(ALL_RESULTS);
+            }
+            sorted.sort(Comparator
+                    .comparingInt((ClassResult r) -> -(r.expected - r.matched)));
+            int n = Math.min(TOP_IMPACT_N, sorted.size());
+            System.out.printf(Locale.ROOT,
+                    "%n[line-parity] top %d classes by absolute missing lines "
+                            + "(largest first):%n", n);
+            for (int i = 0; i < n; i++) {
+                ClassResult r = sorted.get(i);
+                int miss = r.expected - r.matched;
+                if (miss <= 0) break;
+                System.out.printf(Locale.ROOT,
+                        "  %-50s  %-65s  miss=%-5d  %5d/%-6d (%6.2f%%)%n",
+                        r.apk, r.descriptor, miss, r.matched, r.expected, r.pct());
             }
         }
 
