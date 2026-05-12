@@ -13,3 +13,10 @@ src/test/resources/parity-corpus/*.json
 # the mount point and the image file are gitignored.
 /parity-corpus-goldens/
 /parity-corpus-goldens.sparseimage
+upstream-patches/
+parity-corpus-goldens/
+
+# androguard cache
+androguard.db
+androguard.db-shm
+androguard.db-wal
