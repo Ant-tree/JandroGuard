@@ -218,6 +218,17 @@ class DecompileLineParityCorpusTest {
     private static final Map<String, List<String>> NO_CLASS_PATHS =
             Collections.synchronizedMap(new TreeMap<>());
 
+    /**
+     * Cross-APK tally of noClass failures by classification category
+     * (see {@link #classifyNoClass}).  Surfaces the dominant failure
+     * mode at a glance once the corpus diverges from the heuristic –
+     * the original baseline ran with all 11 measured APKs at
+     * {@code noClass=0}, so anything non-empty here is a regression
+     * signal worth reading.
+     */
+    private static final Map<String, Integer> NO_CLASS_BY_CATEGORY =
+            Collections.synchronizedMap(new TreeMap<>());
+
     // ----- Fixture stream -----------------------------------------------------
 
     static Stream<Path> corpusApks() {
@@ -236,21 +247,33 @@ class DecompileLineParityCorpusTest {
             caseNumber = ++caseIndex;
         }
 
-        String stem = stripExt(apk.getFileName().toString());
+        String fileName = apk.getFileName().toString();
+        String stem = stripExt(fileName);
         Path apkGoldenDir = GOLDEN_DIR.resolve(stem);
         if (!Files.isDirectory(apkGoldenDir)) {
-            // Don't fail the build – the test is opt-in, and the user
-            // running it for the first time should be told what to run
-            // rather than handed a stack trace.
-            Assumptions.abort(String.format(Locale.ROOT,
-                    "[line-parity] goldens missing for %s (expected at %s).%n"
-                            + "Generate once via:%n"
-                            + "    ./gradlew regenerateCorpusGoldens%n"
-                            + "or directly:%n"
-                            + "    python3 scripts/parity/generate_decompile_goldens.py "
-                            + "--inputs %s --outputs %s",
-                    stem, apkGoldenDir, APK_DIR, GOLDEN_DIR));
-            return;
+            // Legacy fallback: older runs of generate_decompile_goldens.py
+            // emitted the per-APK subdir with the .apk extension included
+            // in the name (e.g. `net.cj.cjhv.gs.tving.apk/` instead of
+            // `net.cj.cjhv.gs.tving/`).  The current generator strips the
+            // extension, but we still want to pick up trees produced by
+            // those older runs without forcing a full regenerate.
+            Path withExt = GOLDEN_DIR.resolve(fileName);
+            if (Files.isDirectory(withExt)) {
+                apkGoldenDir = withExt;
+            } else {
+                // Don't fail the build – the test is opt-in, and the user
+                // running it for the first time should be told what to run
+                // rather than handed a stack trace.
+                Assumptions.abort(String.format(Locale.ROOT,
+                        "[line-parity] goldens missing for %s (expected at %s).%n"
+                                + "Generate once via:%n"
+                                + "    ./gradlew regenerateCorpusGoldens%n"
+                                + "or directly:%n"
+                                + "    python3 scripts/parity/generate_decompile_goldens.py "
+                                + "--inputs %s --outputs %s",
+                        stem, apkGoldenDir, APK_DIR, GOLDEN_DIR));
+                return;
+            }
         }
 
         long perApkDeadline = System.currentTimeMillis()
@@ -295,10 +318,14 @@ class DecompileLineParityCorpusTest {
                 ClassAnalysis ca = byDescriptor.get(descriptor);
                 if (ca == null) {
                     notFound++;
+                    String category = classifyNoClass(descriptor, byDescriptor);
+                    synchronized (NO_CLASS_BY_CATEGORY) {
+                        NO_CLASS_BY_CATEGORY.merge(category, 1, Integer::sum);
+                    }
                     NO_CLASS_PATHS.computeIfAbsent(
                                     apk.getFileName().toString(),
                                     k -> Collections.synchronizedList(new ArrayList<>()))
-                            .add(apkGoldenDir.relativize(golden).toString());
+                            .add("[" + category + "] " + apkGoldenDir.relativize(golden));
                     continue;
                 }
 
@@ -379,6 +406,46 @@ class DecompileLineParityCorpusTest {
         String s = rel.toString().replace('\\', '/');
         if (s.endsWith(".java")) s = s.substring(0, s.length() - ".java".length());
         return "L" + s + ";";
+    }
+
+    /**
+     * Categorise a {@code pathToDescriptor} result that didn't resolve
+     * in {@code byDescriptor}.  Returns a short tag the summary uses
+     * to break the {@code noClass} count down by failure mode.  The
+     * categories form a hierarchy and the first match wins:
+     *
+     * <ul>
+     *   <li>{@code case-mismatch} – a case-insensitive equal exists in
+     *       {@code byDescriptor}.  Signals that the golden tree was
+     *       generated on a case-insensitive APFS volume and two case-
+     *       distinct DEX classes (typical d8 / desugar output:
+     *       {@code j$/util/stream/n4} vs {@code N4}) collapsed into one
+     *       file.  Fix: pass {@code --case-sensitive} to
+     *       {@code generate_decompile_goldens.py}.</li>
+     *   <li>{@code inner-only-mismatch} – the descriptor contains
+     *       {@code $} and the outer class (everything up to the first
+     *       {@code $}) IS in {@code byDescriptor}.  Signals that the
+     *       inner class was elided by JG's class enumeration but the
+     *       outer class is still there.  Worth pinning – an honest
+     *       enumeration parity gap.</li>
+     *   <li>{@code orphan} – none of the above.  Genuinely no JG class
+     *       anywhere near this descriptor.  Suggests the golden was
+     *       emitted for a DEX class that JG.getClasses() did not
+     *       surface at all, or that {@code pathToDescriptor} mis-spelt
+     *       the descriptor in a way the case / inner-class checks
+     *       cannot recover.</li>
+     * </ul>
+     */
+    static String classifyNoClass(String descriptor, Map<String, ClassAnalysis> byDescriptor) {
+        for (String key : byDescriptor.keySet()) {
+            if (key.equalsIgnoreCase(descriptor)) return "case-mismatch";
+        }
+        int dollar = descriptor.indexOf('$');
+        if (dollar > 0 && descriptor.endsWith(";")) {
+            String outer = descriptor.substring(0, dollar) + ";";
+            if (byDescriptor.containsKey(outer)) return "inner-only-mismatch";
+        }
+        return "orphan";
     }
 
     /** Line-overlap stats between an expected and an actual source. */
@@ -692,8 +759,22 @@ class DecompileLineParityCorpusTest {
             }
             System.out.printf(Locale.ROOT,
                     "%n[line-parity] noClass goldens (%d total) – grouped by APK "
-                            + "(file paths relative to that APK's golden dir):%n",
+                            + "(file paths relative to that APK's golden dir, "
+                            + "prefixed by failure category – see classifyNoClass "
+                            + "javadoc for definitions):%n",
                     totalNoClass);
+            // Headline category breakdown first so the dominant failure
+            // mode is visible at a glance before the per-APK dump.
+            synchronized (NO_CLASS_BY_CATEGORY) {
+                if (!NO_CLASS_BY_CATEGORY.isEmpty()) {
+                    System.out.println("[line-parity]   categories:");
+                    for (Map.Entry<String, Integer> e
+                            : NO_CLASS_BY_CATEGORY.entrySet()) {
+                        System.out.printf(Locale.ROOT,
+                                "    %-22s  %d%n", e.getKey(), e.getValue());
+                    }
+                }
+            }
             synchronized (NO_CLASS_PATHS) {
                 for (Map.Entry<String, List<String>> e : NO_CLASS_PATHS.entrySet()) {
                     List<String> paths;
