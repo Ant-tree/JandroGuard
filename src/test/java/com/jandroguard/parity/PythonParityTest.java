@@ -26,13 +26,20 @@ class PythonParityTest extends AbstractParityTest {
     }
 
     /**
-     * Static feed for {@link org.junit.jupiter.params.provider.MethodSource}.
-     * JUnit Jupiter resolves {@code @MethodSource("fixtures")} declared on
-     * {@link AbstractParityTest} against the concrete subclass, so each
-     * subclass exposes its own static method here.
+     * Fixture source for the per-subclass {@code everyInputHasGroundTruth}
+     * {@code @Test} <em>and</em> the abstract {@code @TestFactory} (via
+     * {@link #provideFixtures()}).  Kept as a {@code static} so the
+     * {@code @Test} can call it without instantiating, and the override
+     * below trivially delegates so the {@code @TestFactory} can resolve it
+     * through {@link AbstractParityTest#provideFixtures()}.
      */
     static Stream<Fixture> fixtures() {
         return loadFixtures(Path.of("src/test/resources/parity"), "parity/");
+    }
+
+    @Override
+    protected Stream<Fixture> provideFixtures() {
+        return fixtures();
     }
 
     @Test

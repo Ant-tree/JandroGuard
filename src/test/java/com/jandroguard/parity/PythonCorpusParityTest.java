@@ -35,6 +35,24 @@ class PythonCorpusParityTest extends AbstractParityTest {
             "parityCorpusJsonDir", Path.of("src/test/resources/parity-corpus"));
     private static final String JSON_RESOURCE_PREFIX = "parity-corpus/";
 
+    /**
+     * Optional fixture-count cap.  Sorts the parity JSONs and keeps only
+     * the first {@code N}.  Matches the same-named knob the decompile
+     * corpus tests advertise (see {@link
+     * com.jandroguard.parity.decompile.CorpusFixtures#APK_LIMIT}); the
+     * primary use case is "quickly verify a refactor on the first two
+     * fixtures without paying for the full corpus run".  Defaults to
+     * {@link Integer#MAX_VALUE} (no cap).
+     */
+    private static final int APK_LIMIT = parseLimit("parityCorpusApkLimit");
+
+    private static int parseLimit(String prop) {
+        String v = System.getProperty(prop);
+        if (v == null || v.isEmpty()) return Integer.MAX_VALUE;
+        try { return Integer.parseInt(v); }
+        catch (NumberFormatException e) { return Integer.MAX_VALUE; }
+    }
+
     private static Path resolvePath(String prop, Path fallback) {
         String v = System.getProperty(prop);
         if (v == null || v.isEmpty()) return fallback;
@@ -47,7 +65,13 @@ class PythonCorpusParityTest extends AbstractParityTest {
     }
 
     static Stream<Fixture> fixtures() {
-        return loadFixtures(JSON_DIR, JSON_RESOURCE_PREFIX);
+        Stream<Fixture> all = loadFixtures(JSON_DIR, JSON_RESOURCE_PREFIX);
+        return APK_LIMIT == Integer.MAX_VALUE ? all : all.limit(APK_LIMIT);
+    }
+
+    @Override
+    protected Stream<Fixture> provideFixtures() {
+        return fixtures();
     }
 
     @Test

@@ -13,10 +13,12 @@ import com.jandroguard.core.dex.Instruction;
 import com.jandroguard.core.dex.StringDataItem;
 import org.jgrapht.graph.DefaultDirectedGraph;
 import org.jgrapht.graph.DefaultEdge;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.api.DynamicContainer;
+import org.junit.jupiter.api.DynamicNode;
+import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.TestFactory;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -37,7 +39,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -49,9 +50,16 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * <ul>
  *   <li>the directory holding the APK / DEX inputs (via {@link #getApkDir()});</li>
- *   <li>a static {@code fixtures()} method that {@link MethodSource} can pick
- *       up, returning the parity ground-truth JSON entries for that suite.</li>
+ *   <li>a {@link #provideFixtures()} implementation returning the parity
+ *       ground-truth JSON entries for that suite.</li>
  * </ul>
+ *
+ * <p>Test execution uses a single {@code @TestFactory}
+ * ({@link #parityAspectsPerFixture()}) that emits one
+ * {@link DynamicContainer} per fixture so the {@link JandroGuard} parse
+ * for fixture {@code i} can be released before fixture {@code i+1} loads.
+ * This caps heap usage to a single fixture at a time and lets the corpus
+ * grow without scaling the {@code -Xmx} setting linearly with it.</p>
  *
  * <p>Test results are reported with the originating fixture's display name
  * so failures are easy to triage when the suite contains hundreds of APKs.</p>
@@ -88,6 +96,16 @@ abstract class AbstractParityTest {
      * this directory.
      */
     protected abstract Path getApkDir();
+
+    /**
+     * Fixture stream the {@link #parityAspectsPerFixture()} {@code @TestFactory}
+     * iterates over.  Subclasses typically delegate to their own static
+     * {@code fixtures()} (which doubles as the source for the
+     * {@code everyInputHasGroundTruth} {@code @Test}); the indirection lets
+     * the abstract test-factory call back into the concrete subclass without
+     * dragging {@code @MethodSource} into the design.
+     */
+    protected abstract Stream<Fixture> provideFixtures();
 
     // ----- Fixture loading ---------------------------------------------------
 
@@ -138,23 +156,40 @@ abstract class AbstractParityTest {
     }
 
     /**
-     * Parse the APK / DEX once per fixture and cache the result so all six
-     * parameterised tests for the same fixture share the work.  The cache
-     * key is the absolute path of the input so two suites can run side-by-
-     * side without colliding.
+     * Per-fixture {@link JandroGuard} holder used by
+     * {@link #parityAspectsPerFixture()}.  The fixture-first
+     * {@code @TestFactory} layout creates one holder per fixture,
+     * lazily loads the APK / DEX on first aspect-test, lets all seven
+     * aspect-tests share the parse, then drops the strong reference in
+     * the final {@code Release} dynamic test.  This is what bounds the
+     * heap to a single fixture at a time instead of the linear growth
+     * the old {@code JG_CACHE} pattern produced (every aspect-test
+     * iterated all fixtures, keeping the whole corpus live for the
+     * duration of the run).
      */
-    private static final Map<String, JandroGuard> JG_CACHE = new ConcurrentHashMap<>();
+    static final class FixtureJg {
+        private final Path apkDir;
+        private final Fixture fixture;
+        private JandroGuard jg;
 
-    protected JandroGuard load(Fixture f) throws IOException {
-        Path input = getApkDir().resolve(f.inputFile).toAbsolutePath();
-        String key = input.toString();
-        JandroGuard cached = JG_CACHE.get(key);
-        if (cached != null) return cached;
-        JandroGuard jg = "apk".equals(f.type)
-                ? JandroGuard.fromAPK(input)
-                : JandroGuard.fromDEX(input);
-        JG_CACHE.put(key, jg);
-        return jg;
+        FixtureJg(Path apkDir, Fixture fixture) {
+            this.apkDir = apkDir;
+            this.fixture = fixture;
+        }
+
+        JandroGuard get() throws IOException {
+            if (jg != null) return jg;
+            Path input = apkDir.resolve(fixture.inputFile).toAbsolutePath();
+            jg = "apk".equals(fixture.type)
+                    ? JandroGuard.fromAPK(input)
+                    : JandroGuard.fromDEX(input);
+            return jg;
+        }
+
+        /** Drop the strong reference so the next fixture's load doesn't pile up. */
+        void release() {
+            jg = null;
+        }
     }
 
     /**
@@ -196,12 +231,76 @@ abstract class AbstractParityTest {
     }
 
     // ----- Tests -------------------------------------------------------------
+    //
+    // Fixture-first {@code @TestFactory} layout.  The old design pinned one
+    // {@code @ParameterizedTest} per aspect (seven methods × N fixtures), so
+    // JUnit's by-method ordering iterated every fixture inside each aspect,
+    // keeping the whole corpus's {@link JandroGuard} parse-trees live for
+    // the run.  That bound the suite to ~28 APKs at 12g (∼400 MB/fixture).
+    //
+    // The factory below emits one {@link DynamicContainer} per fixture and
+    // a final "Release" {@link DynamicTest} that nulls the holder, so JUnit
+    // GCs the previous fixture's parse before the next one starts loading.
+    // Heap usage is now bounded by the largest single fixture rather than
+    // by corpus size – {@code testParityCorpus} runs comfortably at 4g
+    // regardless of how many APKs sit in {@code TestAPK/}.
 
-    @ParameterizedTest(name = "{0}")
-    @MethodSource("fixtures")
-    @DisplayName("Class population")
-    void classCounts(Fixture f) throws Exception {
-        JandroGuard jg = load(f);
+    @TestFactory
+    @DisplayName("Parity aspects per fixture")
+    Stream<DynamicNode> parityAspectsPerFixture() {
+        Path apkDir = getApkDir();
+        return provideFixtures().map(f -> {
+            Path apkPath = apkDir.resolve(f.inputFile).toAbsolutePath();
+            if (!Files.exists(apkPath)) {
+                // The parity-corpus JSON set is the canonical reference,
+                // but real machines often only have a subset of the
+                // referenced APKs on disk (large binaries are gitignored
+                // and pulled on demand).  Skip the whole container with
+                // a single Assumptions.abort dynamic test rather than
+                // failing every aspect 7×.  Matches the
+                // partial-corpus-on-this-machine pattern
+                // DecompileLineParityCorpusTest already uses for missing
+                // goldens.
+                return DynamicContainer.dynamicContainer(f.inputFile, Stream.of(
+                        DynamicTest.dynamicTest(
+                                "Skipped (APK missing on this machine)",
+                                () -> Assumptions.abort(
+                                        "APK not present at " + apkPath
+                                                + " – drop the file into "
+                                                + apkDir
+                                                + "/ or narrow the suite "
+                                                + "via -DparityCorpusApkLimit."))));
+            }
+            FixtureJg holder = new FixtureJg(apkDir, f);
+            return DynamicContainer.dynamicContainer(f.inputFile, Stream.of(
+                    DynamicTest.dynamicTest("Class population",
+                            () -> aspectClassCounts(holder.get(), f)),
+                    DynamicTest.dynamicTest("Call graph (default + filtered)",
+                            () -> aspectCallGraph(holder.get(), f)),
+                    DynamicTest.dynamicTest("findMethods filter parity",
+                            () -> aspectFindMethods(holder.get(), f)),
+                    DynamicTest.dynamicTest("Xref totals + string pool",
+                            () -> aspectXrefSummary(holder.get(), f)),
+                    DynamicTest.dynamicTest("Permissions per API level (APK only)",
+                            () -> aspectPermissions(holder.get(), f)),
+                    DynamicTest.dynamicTest("APK manifest parity",
+                            () -> aspectManifest(holder.get(), f)),
+                    DynamicTest.dynamicTest("Decompiler structural markers",
+                            () -> aspectDecompiler(holder.get(), f)),
+                    // Drop the JandroGuard reference so the next fixture's
+                    // load doesn't pile up.  Keeping this as a separate
+                    // DynamicTest (rather than burying it in a Stream.onClose
+                    // handler) makes the heap-release step visible in the
+                    // JUnit report; any future regression that re-creates
+                    // the linear-growth pattern will show up as the wrong
+                    // node ordering or a missing "Release" entry.
+                    DynamicTest.dynamicTest(
+                            "Release fixture (free JandroGuard heap)",
+                            holder::release)));
+        });
+    }
+
+    void aspectClassCounts(JandroGuard jg, Fixture f) throws Exception {
         Analysis dx = jg.getAnalysis();
         long total = dx.getClasses().size();
         long internal = dx.getClasses().stream().filter(c -> !c.isExternal()).count();
@@ -212,11 +311,7 @@ abstract class AbstractParityTest {
         assertEquals(asLong(f.data, "classes_external"), external, "classes_external");
     }
 
-    @ParameterizedTest(name = "{0}")
-    @MethodSource("fixtures")
-    @DisplayName("Call graph (default + filtered)")
-    void callGraphParity(Fixture f) throws Exception {
-        JandroGuard jg = load(f);
+    void aspectCallGraph(JandroGuard jg, Fixture f) throws Exception {
         Analysis dx = jg.getAnalysis();
 
         Map<String, Object> cg = asMap(f.data, "call_graph");
@@ -234,11 +329,7 @@ abstract class AbstractParityTest {
         }
     }
 
-    @ParameterizedTest(name = "{0}")
-    @MethodSource("fixtures")
-    @DisplayName("findMethods filter parity")
-    void findMethodsParity(Fixture f) throws Exception {
-        JandroGuard jg = load(f);
+    void aspectFindMethods(JandroGuard jg, Fixture f) throws Exception {
         Analysis dx = jg.getAnalysis();
 
         @SuppressWarnings("unchecked")
@@ -268,11 +359,7 @@ abstract class AbstractParityTest {
         }
     }
 
-    @ParameterizedTest(name = "{0}")
-    @MethodSource("fixtures")
-    @DisplayName("Xref totals + string pool")
-    void xrefSummaryParity(Fixture f) throws Exception {
-        JandroGuard jg = load(f);
+    void aspectXrefSummary(JandroGuard jg, Fixture f) throws Exception {
         Analysis dx = jg.getAnalysis();
 
         Map<String, Object> ref = asMap(f.data, "xref_summary");
@@ -326,15 +413,11 @@ abstract class AbstractParityTest {
                 "string_pool_raw_sample_last");
     }
 
-    @ParameterizedTest(name = "{0}")
-    @MethodSource("fixtures")
-    @DisplayName("Permissions per API level (APK only)")
-    void permissionsParity(Fixture f) throws Exception {
+    void aspectPermissions(JandroGuard jg, Fixture f) throws Exception {
         Object permissionsObj = f.data.get("permissions");
         if (permissionsObj == null) {
             return;
         }
-        JandroGuard jg = load(f);
         Analysis dx = jg.getAnalysis();
 
         @SuppressWarnings("unchecked")
@@ -394,15 +477,11 @@ abstract class AbstractParityTest {
         }
     }
 
-    @ParameterizedTest(name = "{0}")
-    @MethodSource("fixtures")
-    @DisplayName("APK manifest parity")
-    void manifestParity(Fixture f) throws Exception {
+    void aspectManifest(JandroGuard jg, Fixture f) throws Exception {
         Object metaObj = f.data.get("apk_metadata");
         if (metaObj == null) {
             return;  // DEX-only fixture
         }
-        JandroGuard jg = load(f);
         APK apk = jg.getAPK();
         assertNotNull(apk, "APK metadata recorded but JandroGuard.getAPK() is null");
 
@@ -432,12 +511,7 @@ abstract class AbstractParityTest {
                 "apk_metadata.libraries");
     }
 
-    @ParameterizedTest(name = "{0}")
-    @MethodSource("fixtures")
-    @DisplayName("Decompiler structural markers")
-    void decompilerParity(Fixture f) throws Exception {
-        JandroGuard jg = load(f);
-
+    void aspectDecompiler(JandroGuard jg, Fixture f) throws Exception {
         Map<String, Object> ref = asMap(f.data, "decompiler");
 
         int classCount = 0;

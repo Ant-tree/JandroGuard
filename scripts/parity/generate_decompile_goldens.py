@@ -298,8 +298,14 @@ def main(argv=None) -> int:
         # races with APFS metadata flushes there occasionally
         # ("Directory not empty: 'gms'") even though every visible
         # entry was already deleted.  Harmless on the smaller default
-        # tempdir, but no reason to keep cleanup strict.
-        tmp_kwargs = {"ignore_cleanup_errors": True}
+        # tempdir, but no reason to keep cleanup strict.  Only set on
+        # Python >= 3.10 – the kwarg doesn't exist before that and
+        # passing it crashes the constructor.  Pre-3.10 hosts retain
+        # the strict-cleanup behaviour; the only consequence is an
+        # occasional teardown-time error on the largest fixtures.
+        tmp_kwargs = {}
+        if sys.version_info >= (3, 10):
+            tmp_kwargs["ignore_cleanup_errors"] = True
         if args.case_sensitive:
             tmp_kwargs["dir"] = args.outputs
         with tempfile.TemporaryDirectory(**tmp_kwargs) as tmp:

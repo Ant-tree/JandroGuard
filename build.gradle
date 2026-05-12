@@ -73,6 +73,15 @@ def applyCorpusTestDefaults = { Test t, String includePattern, String heap,
     t.useJUnitPlatform()
     t.include includePattern
     t.maxHeapSize = heap
+    // Corpus-walking tests depend on the contents of external
+    // directories (../TestAPK, parity-corpus-goldens/) that Gradle
+    // does not track as task inputs.  Without this opt-out,
+    // regenerating goldens or dropping new APKs into TestAPK/
+    // silently produces "5 actionable tasks: 5 up-to-date" instead
+    // of re-measuring.  Caching gives us nothing here anyway – every
+    // corpus run is a fresh diagnostic, not a build artefact – so we
+    // always rerun.
+    t.outputs.upToDateWhen { false }
     sysProps.each { key ->
         if (System.getProperty(key) != null) {
             t.systemProperty key, System.getProperty(key)
@@ -117,27 +126,37 @@ tasks.register('testParityCorpus', Test) {
     useJUnitPlatform()
     include '**/parity/PythonCorpusParityTest.class'
 
-    // The corpus is chunky – give the JVM enough room to chew on multidex
-    // APKs without thrashing the GC.
+    // Same external-directory caveat as applyCorpusTestDefaults – the
+    // corpus lives in ../TestAPK (or wherever -DparityCorpusApkDir
+    // points), which Gradle doesn't track as a task input.  Always
+    // rerun so APK additions / golden regenerations are picked up.
+    outputs.upToDateWhen { false }
+
+    // Forward the parity-corpus knobs that PythonCorpusParityTest reads.
+    // Gradle -D props live on the launcher JVM; without this block they
+    // never reach the forked test JVM and the test silently runs with
+    // its defaults (full corpus, default APK/JSON dirs).
+    ['parityCorpusApkDir', 'parityCorpusJsonDir', 'parityCorpusApkLimit'].each { key ->
+        if (System.getProperty(key) != null) {
+            systemProperty key, System.getProperty(key)
+        }
+    }
+
+    // AbstractParityTest uses a fixture-first @TestFactory layout (one
+    // DynamicContainer per fixture + a final "Release" DynamicTest that
+    // nulls the JandroGuard holder), so the working set is bounded by
+    // the largest single fixture (~400 MB) rather than by corpus size.
+    // 4g leaves comfortable headroom for the dad/ runtime, jgrapht
+    // graphs, and the JIT, and the same number worked for the other
+    // corpus-walking tests (testDecompileCrashCorpus, …) which already
+    // had per-APK release semantics.
     //
-    // PythonCorpusParityTest's AbstractParityTest base keeps a per-fixture
-    // JandroGuard cache live for the whole run (so all seven parameterised
-    // assertions can share the single parse).  By-method JUnit ordering
-    // means every fixture stays cached until the last test method finishes
-    // the entire corpus – the working set scales linearly with corpus size.
-    //
-    // Empirical per-fixture footprint (current 20-APK corpus):
-    //   * 4g → OOM at fixture 9  (DexReader.readAt during HeaderItem)
-    //   * 8g → OOM at fixture 20 (ClassDataItem.parseMethods)
-    //   * ≈ 400 MB / fixture, so 20 × 0.4 GB ≈ 8 GB hits the wall exactly
-    //     at the last fixture.  12g leaves ~30% headroom and supports up
-    //     to ~28 fixtures before the same wall returns.
-    //
-    // Once the corpus grows past ~28 APKs the right answer is no longer a
-    // bigger heap – it's a fixture-first @TestFactory layout in
-    // AbstractParityTest so the JandroGuard for fixture i can be released
-    // before fixture i+1 loads (see follow-up task in the project tracker).
-    maxHeapSize = '12g'
+    // Historical context: the previous design used a long-lived
+    // JG_CACHE that kept every fixture parsed until the suite finished,
+    // so the heap requirement scaled linearly (4g OOM'd at fixture 9,
+    // 8g at fixture 20, 12g at fixture 28).  See AbstractParityTest's
+    // class javadoc for the new layout.
+    maxHeapSize = '4g'
 
     // Best-effort: keep going on individual APK failures and print the
     // names of every failing fixture at the very end of the run.
